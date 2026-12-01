@@ -280,6 +280,8 @@ hide:
   }
   .topic-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-bottom: 0.75rem; transition: transform 0.3s ease; }
   .topic-card:hover .topic-icon { transform: scale(1.15); }
+  img.docker-topic-logo { filter: invert(1); }
+  [data-md-color-scheme="slate"] img.docker-topic-logo { filter: none; }
   .topic-name { font-weight: 700; font-size: 1.1rem; color: var(--hp-text-title); }
 
   /* Utilities */
@@ -460,7 +462,7 @@ hide:
   </a>
   <a href="docker/" class="topic-card">
     <div class="topic-icon">
-      <img src="assets/icons/docker.svg" alt="Docker Logo" width="44" height="44" style="object-fit: contain;" />
+      <img src="assets/icons/docker.svg" alt="Docker Logo" width="44" height="44" class="docker-topic-logo" style="object-fit: contain;" />
     </div>
     <span class="topic-name">Docker</span>
   </a>
