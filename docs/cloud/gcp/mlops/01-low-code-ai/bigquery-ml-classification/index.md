@@ -1,6 +1,6 @@
 ---
 title: "BigQuery ML Hands-On Lab: Multiclass Classification"
-description: "Train, evaluate, and use a multiclass logistic regression model with BigQuery ML and Google's public Iris dataset."
+description: "Build, train, evaluate, and use a multiclass logistic regression model with BigQuery ML and the public Iris dataset using gcloud and bq."
 ---
 
 # BigQuery ML Hands-On Lab: Multiclass Classification
@@ -10,21 +10,24 @@ description: "Train, evaluate, and use a multiclass logistic regression model wi
 **Exam mapping:** Domain 1 — Architecting low-code AI solutions (~13%); objective 1.1 — developing ML models using BigQuery ML or AutoML on Gemini Enterprise Agent Platform.
 
 **Estimated time:** 45–60 minutes  
-**Environment:** Google Skills temporary Google Cloud project  
+**Environment:** Your own Google Cloud project or an authorized training project  
 **Services:** BigQuery and BigQuery ML  
-**Dataset:** `bigquery-public-data.ml_datasets.iris`
+**Dataset:** `bigquery-public-data.ml_datasets.iris`  
+**Tools:** Google Cloud CLI (`gcloud`) and BigQuery CLI (`bq`)
 
 ## 1. Learning objectives
 
 By the end of this lab, you will be able to:
 
-- Identify a supervised classification problem, its features, and its label.
-- Inspect a public BigQuery dataset.
-- Create a BigQuery dataset in the correct location.
-- Train a multiclass logistic regression model with SQL.
+- Configure a Google Cloud project for BigQuery ML.
+- Authenticate with the Google Cloud CLI and select a project.
+- Enable the BigQuery API and create a BigQuery dataset in the correct location.
+- Inspect a public BigQuery dataset using the `bq` command-line tool.
+- Train a multiclass logistic regression model with BigQuery ML SQL.
 - Evaluate classification metrics on held-out data.
 - Generate predictions for new examples.
-- Explain when BigQuery ML is a suitable low-code option.
+- Compare a logistic regression model with a boosted tree classifier.
+- Clean up the BigQuery resources created during the lab.
 
 This is an introductory practical exercise for objective 1.1. It does **not** cover all of Domain 1. You must also study regression, forecasting, clustering, feature engineering, AutoML, Gemini fine-tuning with BigQuery, AI APIs, Model Garden, and application optimization.
 
@@ -43,67 +46,185 @@ This is a supervised **multiclass classification** problem:
 
 ```mermaid
 graph TD
-    A["Public Iris Dataset"] --> B["BigQuery"]
-    B --> C["BigQuery ML Model"]
-    C --> D["Evaluation Metrics"]
-    C --> E["Predicted Species"]
+    A["BigQuery public Iris dataset"] --> B["BigQuery query job"]
+    B --> C["BigQuery ML model"]
+    C --> D["Evaluation metrics"]
+    C --> E["Predicted species"]
 
-    classDef client   fill:#dbeafe,stroke:#93c5fd,color:#1e3a5f
-    classDef gateway  fill:#ede9fe,stroke:#a78bfa,color:#3b1f6e
-    classDef route    fill:#fef9c3,stroke:#fbbf24,color:#78350f
-    classDef service  fill:#dcfce7,stroke:#86efac,color:#14532d
-    classDef pods     fill:#ffedd5,stroke:#fdba74,color:#7c2d12
-    classDef storage  fill:#fce7f3,stroke:#f9a8d4,color:#831843
-    classDef external fill:#f1f5f9,stroke:#94a3b8,color:#1e293b
+    classDef client fill:#dbeafe,stroke:#93c5fd,color:#1e3a5f
+    classDef service fill:#dcfce7,stroke:#86efac,color:#14532d
+    classDef storage fill:#fce7f3,stroke:#f9a8d4,color:#831843
 
-    class A external
-    class B service
-    class C storage
-    class D,E service
+    class A storage
+    class B,C,D,E service
 ```
 
-## 3. Start the Google Skills lab
+## 3. Prerequisites and project setup
 
-1. Open the [Google Skills Professional Machine Learning Engineer learning path](https://www.skills.google/paths/17).
-2. Sign in and review the available activities. Start a BigQuery or BigQuery ML activity that provides a temporary Google Cloud project.
-3. Start the lab timer and read the lab-specific instructions.
-4. Open the Google Cloud Console using the link supplied by Google Skills.
-5. In the project selector, confirm that the **temporary lab project** is active.
-6. Open BigQuery and select the SQL query editor.
+You need:
 
-!!! important "Use the lab project only"
-    Copy the project ID from the active Google Skills lab. Do not use a project ID from another lab session or your personal Google Cloud account. Google Skills activities can have different permissions, quotas, and cleanup rules.
+- A Google Cloud account and an existing Google Cloud project.
+- Billing enabled on that project. BigQuery public data is hosted by Google, but query jobs in your project can incur charges. Review the [BigQuery pricing page](https://cloud.google.com/bigquery/pricing).
+- Permission to enable APIs, or an administrator who can enable the BigQuery API.
+- BigQuery permissions:
+  - **BigQuery User** (`roles/bigquery.user`) on the project, to create datasets and run query jobs.
+  - **BigQuery Data Editor** (`roles/bigquery.dataEditor`) on the lab dataset, to create and manage BigQuery ML models.
+- Google Cloud CLI installed if you are using your local terminal. Cloud Shell already includes the CLI and BigQuery CLI.
 
-!!! note "If this exact activity is not in the current Skills path"
-    The learning path is updated over time and contains 17 activities, not a fixed set of one-to-one exam labs. Launch a BigQuery ML lab from Google Skills that grants BigQuery model-creation permissions. If no suitable lab is available in your account, do not assume the temporary project has the required permissions; use the official BigQuery ML documentation as a reference and resume this exercise in a permitted lab environment.
+The BigQuery Data Editor role can be granted on the lab dataset rather than across the whole project. If you do not have these permissions, ask your Google Cloud administrator to grant them. Do not grant yourself additional IAM roles unless you are authorized to administer the project.
 
-## 4. Inspect the source data
+### 3.1 Install or open the Google Cloud CLI
 
-In the BigQuery SQL editor, run:
+**Option A — Cloud Shell**
 
-```sql
-SELECT
-  *
-FROM
-  `bigquery-public-data.ml_datasets.iris`
-LIMIT 10;
+Open [Google Cloud Console](https://console.cloud.google.com/), select your project, and activate Cloud Shell. The `gcloud` and `bq` commands are already available and Cloud Shell is authenticated.
+
+**Option B — Local terminal**
+
+Install the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) for your operating system. Then initialize it:
+
+```bash
+gcloud init
 ```
 
-You should see the four measurement columns and a `species` column.
+The initialization flow signs you in and lets you select a project. If you are using a remote terminal without a browser, run `gcloud init --console-only` and complete the displayed authorization flow in a browser.
 
-Check the number of records per species:
+Check that both commands are available:
 
-```sql
-SELECT
-  species,
-  COUNT(*) AS row_count
-FROM
-  `bigquery-public-data.ml_datasets.iris`
-GROUP BY
-  species
-ORDER BY
-  species;
+```bash
+gcloud version
+bq version
 ```
+
+### 3.2 Authenticate and select your project
+
+For a local installation, `gcloud init` normally signs you in. If you need to sign in again:
+
+```bash
+gcloud auth login
+```
+
+List the authenticated accounts:
+
+```bash
+gcloud auth list
+```
+
+Set the project ID. Replace the value with your actual Google Cloud project ID:
+
+```bash
+export PROJECT_ID="YOUR_PROJECT_ID"
+export DATASET_ID="pmle_lab"
+export LOCATION="US"
+
+gcloud config set project "$PROJECT_ID"
+```
+
+Verify the active project:
+
+```bash
+gcloud config get-value project
+gcloud projects describe "$PROJECT_ID" --format="value(projectId,name,projectNumber)"
+```
+
+The project ID is not the project display name or project number. Use the project ID in all commands.
+
+!!! warning "Use a project you are authorized to use"
+    This lab creates a BigQuery dataset and trains ML models. Use a dedicated learning project where you have permission to create resources. Do not run the cleanup commands against a shared or production dataset.
+
+## 4. Enable the BigQuery API
+
+Enable the BigQuery API in the selected project:
+
+```bash
+gcloud services enable bigquery.googleapis.com --project="$PROJECT_ID"
+```
+
+Verify that it is enabled:
+
+```bash
+gcloud services list \
+  --enabled \
+  --project="$PROJECT_ID" \
+  --filter="config.name:bigquery.googleapis.com" \
+  --format="value(config.name)"
+```
+
+Expected output:
+
+```text
+bigquery.googleapis.com
+```
+
+If the command returns a permission error, ask a project administrator to enable the API. The account running the lab must also have an active billing account linked to the project.
+
+## 5. Create the BigQuery dataset
+
+The public Iris table is stored in the US multi-region. Create the destination dataset in the same location so that the training query can read the source table and create the model in a compatible location.
+
+Create the dataset:
+
+```bash
+bq mk \
+  --dataset \
+  --location="$LOCATION" \
+  --description="PMLE BigQuery ML hands-on lab dataset" \
+  "$PROJECT_ID:$DATASET_ID"
+```
+
+Verify that the dataset exists:
+
+```bash
+bq ls --datasets=true --project_id="$PROJECT_ID"
+```
+
+Inspect the dataset metadata:
+
+```bash
+bq show --format=prettyjson "$PROJECT_ID:$DATASET_ID"
+```
+
+Confirm that the dataset location is `US`.
+
+!!! note "Dataset location matters"
+    BigQuery does not let a query job freely combine datasets from incompatible locations. The source table `bigquery-public-data.ml_datasets.iris` is in the US multi-region, so this lab uses `LOCATION=US`. If you choose a different source table in another region, create your destination dataset in a compatible location.
+
+## 6. Inspect the source data
+
+Use `bq query` to run GoogleSQL from your terminal. The `--project_id` flag sets the project where the query job runs; the public table remains in Google's public dataset.
+
+Preview the first ten rows:
+
+```bash
+bq query \
+  --project_id="$PROJECT_ID" \
+  --location="$LOCATION" \
+  --use_legacy_sql=false \
+  '
+  SELECT *
+  FROM `bigquery-public-data.ml_datasets.iris`
+  LIMIT 10;
+  '
+```
+
+Count the records for each species:
+
+```bash
+bq query \
+  --project_id="$PROJECT_ID" \
+  --location="$LOCATION" \
+  --use_legacy_sql=false \
+  '
+  SELECT
+    species,
+    COUNT(*) AS row_count
+  FROM `bigquery-public-data.ml_datasets.iris`
+  GROUP BY species
+  ORDER BY species;
+  '
+```
+
+You should see three species classes in the dataset.
 
 ### Understand the ML problem
 
@@ -117,27 +238,16 @@ ORDER BY
 
 Because the label contains more than two possible classes, this is multiclass classification.
 
-## 5. Create a dataset for the model
+## 7. Train a multiclass logistic regression model
 
-Copy the project ID from the Google Skills lab details and replace `YOUR_PROJECT_ID` in the following statement:
+Run the following command. The SQL is passed to `bq query` through a quoted here-document, so the shell does not modify the SQL before BigQuery receives it.
 
-```sql
-CREATE SCHEMA IF NOT EXISTS `YOUR_PROJECT_ID.pmle_lab`
-OPTIONS (
-  location = 'US'
-);
-```
-
-The public Iris table is in the US multi-region. Create the destination dataset in the US location so that the model-training query can read the source table and write the model in a compatible location.
-
-If the lab already provides a dataset, use the lab-provided dataset and location instead of creating another one.
-
-## 6. Train a multiclass logistic regression model
-
-Run the following query after replacing the project ID:
-
-```sql
-CREATE OR REPLACE MODEL `YOUR_PROJECT_ID.pmle_lab.iris_logistic_model`
+```bash
+bq query \
+  --project_id="$PROJECT_ID" \
+  --location="$LOCATION" \
+  --use_legacy_sql=false <<'SQL'
+CREATE OR REPLACE MODEL `pmle_lab.iris_logistic_model`
 OPTIONS (
   MODEL_TYPE = 'LOGISTIC_REG',
   INPUT_LABEL_COLS = ['species'],
@@ -152,9 +262,23 @@ SELECT
   species
 FROM
   `bigquery-public-data.ml_datasets.iris`;
+SQL
 ```
 
-Wait for the query job to complete. In the BigQuery Explorer, expand your project, the `pmle_lab` dataset, and Models. You should find `iris_logistic_model`.
+The query job trains the model. Wait for it to finish successfully before moving to the next step.
+
+List the models in the dataset:
+
+```bash
+bq ls -m "$PROJECT_ID:$DATASET_ID"
+```
+
+Inspect the model metadata:
+
+```bash
+bq show --model --format=prettyjson \
+  "$PROJECT_ID:$DATASET_ID.iris_logistic_model"
+```
 
 ### Understand the SQL
 
@@ -171,20 +295,23 @@ BigQuery ML determines whether logistic regression is binary or multiclass from 
 !!! tip "Why start with BigQuery ML?"
     BigQuery ML is useful when data is already in BigQuery and the task can be handled by a supported model type. It lets you create and use models with SQL without first exporting the training data to a separate custom training environment. It is not automatically the best option for every ML workload.
 
-## 7. Evaluate the model
+## 8. Evaluate the model
 
-Run:
+Run `ML.EVALUATE` against the model. Because the model was created with an automatic data split, BigQuery ML uses the reserved evaluation data when no separate evaluation table or query is supplied.
 
-```sql
+```bash
+bq query \
+  --project_id="$PROJECT_ID" \
+  --location="$LOCATION" \
+  --use_legacy_sql=false <<'SQL'
 SELECT
   *
 FROM
   ML.EVALUATE(
-    MODEL `YOUR_PROJECT_ID.pmle_lab.iris_logistic_model`
+    MODEL `pmle_lab.iris_logistic_model`
   );
+SQL
 ```
-
-Because the model was created with an automatic data split, BigQuery ML evaluates it using the reserved evaluation data.
 
 For classification, review the metrics returned by `ML.EVALUATE`:
 
@@ -195,20 +322,23 @@ For classification, review the metrics returned by `ML.EVALUATE`:
 | Recall | Correct positive predictions divided by all actual positive examples | Important when false negatives are costly |
 | F1 score | Harmonic mean of precision and recall | Useful when balancing precision and recall |
 | Log loss | Penalizes incorrect and overconfident probability predictions | Lower is generally better |
-| ROC AUC | Measures ranking quality | Interpret in the context of the classification task and averaging method |
 
-Do not memorize a target score for this small dataset. Focus on what each metric means and which business consequence it represents. Accuracy alone is not enough when classes are imbalanced or the cost of errors differs by class.
+The exact metrics returned depend on the model type and evaluation task. Do not memorize a target score for this small dataset. Focus on what each metric means and which business consequence it represents. Accuracy alone is not enough when classes are imbalanced or the cost of errors differs by class.
 
-## 8. Generate a prediction
+## 9. Generate a prediction
 
 Run a prediction for a new flower measurement:
 
-```sql
+```bash
+bq query \
+  --project_id="$PROJECT_ID" \
+  --location="$LOCATION" \
+  --use_legacy_sql=false <<'SQL'
 SELECT
   *
 FROM
   ML.PREDICT(
-    MODEL `YOUR_PROJECT_ID.pmle_lab.iris_logistic_model`,
+    MODEL `pmle_lab.iris_logistic_model`,
     (
       SELECT
         5.1 AS sepal_length,
@@ -217,6 +347,7 @@ FROM
         0.2 AS petal_width
     )
   );
+SQL
 ```
 
 Inspect the returned columns:
@@ -227,12 +358,16 @@ Inspect the returned columns:
 
 A probability is a model estimate, not a guarantee that the prediction is correct.
 
-## 9. Optional extension: compare another classifier
+## 10. Optional extension: compare another classifier
 
 Create a boosted tree classifier using the same source data:
 
-```sql
-CREATE OR REPLACE MODEL `YOUR_PROJECT_ID.pmle_lab.iris_boosted_tree`
+```bash
+bq query \
+  --project_id="$PROJECT_ID" \
+  --location="$LOCATION" \
+  --use_legacy_sql=false <<'SQL'
+CREATE OR REPLACE MODEL `pmle_lab.iris_boosted_tree`
 OPTIONS (
   MODEL_TYPE = 'BOOSTED_TREE_CLASSIFIER',
   INPUT_LABEL_COLS = ['species'],
@@ -247,43 +382,70 @@ SELECT
   species
 FROM
   `bigquery-public-data.ml_datasets.iris`;
+SQL
 ```
 
 Evaluate the second model:
 
-```sql
+```bash
+bq query \
+  --project_id="$PROJECT_ID" \
+  --location="$LOCATION" \
+  --use_legacy_sql=false <<'SQL'
 SELECT
   *
 FROM
   ML.EVALUATE(
-    MODEL `YOUR_PROJECT_ID.pmle_lab.iris_boosted_tree`
+    MODEL `pmle_lab.iris_boosted_tree`
   );
+SQL
 ```
 
 Compare the metrics and training characteristics. Do not choose a model based on a single metric alone. In a real project, use representative data, a split strategy that reflects the production use case, and a validation process that avoids leakage.
 
-## 10. Troubleshooting
+## 11. Troubleshooting
 
 | Problem | What to check |
 |---|---|
-| Access denied when creating a model | Confirm that the active Skills lab grants BigQuery model-creation permissions |
+| `gcloud` or `bq` command not found | Install the Google Cloud CLI, or use Cloud Shell |
+| Wrong project selected | Run `gcloud config get-value project` and set `PROJECT_ID` again |
+| API not enabled | Enable `bigquery.googleapis.com` and verify the active project |
+| Access denied when creating a dataset | Confirm `bigquery.datasets.create` permission; ask for BigQuery User or an appropriate custom role |
+| Access denied when creating a model | Confirm `bigquery.jobs.create` and model permissions; ask for BigQuery Data Editor on the lab dataset |
 | Dataset location error | Create the destination dataset in US, matching the public source table location |
-| Project not found | Use the project ID from the currently active Skills lab |
-| Model not visible | Refresh BigQuery Explorer and expand the correct project and dataset |
-| SQL syntax error | Confirm GoogleSQL is selected and replace every `YOUR_PROJECT_ID` placeholder |
-| Lab quota or timeout | Follow the active lab's quota and timer instructions; avoid repeatedly launching training jobs |
+| Project not found | Check that `PROJECT_ID` is the project ID, not its display name |
+| Model not visible | Run `bq ls -m "$PROJECT_ID:$DATASET_ID"` and confirm the query job succeeded |
+| SQL syntax error | Confirm `--use_legacy_sql=false` is set and the SQL here-document ends with `SQL` on its own line |
+| Billing or quota error | Check project billing, quotas, and BigQuery job details; avoid repeatedly launching training jobs |
 
-## 11. Cleanup
+To list recent BigQuery jobs for the active project:
 
-If you created the dataset in a project you control, delete it after the exercise:
-
-```sql
-DROP SCHEMA `YOUR_PROJECT_ID.pmle_lab` CASCADE;
+```bash
+bq ls -j --project_id="$PROJECT_ID" --max_results=10
 ```
 
-If you are using a Google Skills temporary project, follow that lab's cleanup instructions. Do not delete resources outside your lab scope.
+## 12. Cleanup
 
-## 12. Quick Quiz — BigQuery ML Classification
+Delete the dataset only after you have finished the lab and confirmed it contains no resources you need. The command below removes the dataset and its contents, including both models created in this exercise.
+
+```bash
+bq rm \
+  --recursive \
+  --force \
+  --dataset \
+  "$PROJECT_ID:$DATASET_ID"
+```
+
+Verify that the dataset no longer appears:
+
+```bash
+bq ls --datasets=true --project_id="$PROJECT_ID"
+```
+
+!!! danger "Destructive command"
+    The recursive dataset removal command permanently deletes the dataset and its contents. Double-check `PROJECT_ID` and `DATASET_ID` before running it. Do not run it against a shared or production dataset.
+
+## 13. Quick Quiz — BigQuery ML Classification
 
 <quiz>
 ### Question 1
@@ -320,19 +482,21 @@ Which BigQuery ML function generates predictions from a trained model?
 
 Continue with the [DevOpsPilot quiz hub](../../../../../quiz/index.md). The certification-specific PMLE question bank will be expanded as the course grows.
 
-## 13. Completion checklist
+## 14. Completion checklist
 
-- [ ] Started a Google Skills lab with BigQuery access.
-- [ ] Confirmed the active temporary project ID.
+- [ ] Installed or opened Cloud Shell with `gcloud` and `bq`.
+- [ ] Authenticated and selected the correct Google Cloud project.
+- [ ] Enabled the BigQuery API.
+- [ ] Created the dataset in the US location.
 - [ ] Inspected the public Iris dataset and its label distribution.
-- [ ] Created a dataset in the US location.
 - [ ] Trained the logistic regression classifier.
 - [ ] Evaluated the model on held-out data.
 - [ ] Generated a prediction.
+- [ ] Optionally trained and evaluated the boosted tree classifier.
 - [ ] Completed the knowledge check.
-- [ ] Cleaned up resources or confirmed the lab's expiry process.
+- [ ] Deleted the lab dataset after confirming it was safe to remove.
 
-## 14. What to remember for the exam
+## 15. What to remember for the exam
 
 1. BigQuery ML is a good fit when the data is in BigQuery and a supported SQL-based model meets the requirement.
 2. Logistic regression can perform binary and multiclass classification.
@@ -343,12 +507,16 @@ Continue with the [DevOpsPilot quiz hub](../../../../../quiz/index.md). The cert
 
 ## Official references
 
-- [PMLE exam guide — June 1, 2026](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf)
-- [Google Skills PMLE learning path](https://www.skills.google/paths/17)
+- [Install the Google Cloud CLI](https://cloud.google.com/sdk/docs/install)
+- [Initialize the Google Cloud CLI](https://cloud.google.com/sdk/docs/initializing)
+- [BigQuery command-line tool reference](https://cloud.google.com/bigquery/docs/reference/bq-cli-reference)
+- [Use the bq tool](https://cloud.google.com/bigquery/docs/quickstarts/load-data-bq)
 - [Create a BigQuery ML model using SQL](https://cloud.google.com/bigquery/docs/create-machine-learning-model)
 - [BigQuery ML model types](https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create)
-- [BigQuery ML evaluation overview](https://cloud.google.com/bigquery/docs/evaluate-overview)
+- [BigQuery ML evaluation function](https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate)
 - [BigQuery ML prediction function](https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-predict)
+- [BigQuery IAM roles and permissions](https://cloud.google.com/bigquery/docs/access-control)
+- [BigQuery pricing](https://cloud.google.com/bigquery/pricing)
 
 ---
 
