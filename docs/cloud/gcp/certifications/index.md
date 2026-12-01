@@ -1,15 +1,15 @@
 ---
 title: "Google Cloud Certifications"
-description: "Explore Google Cloud foundational, associate, and professional certifications, official exam guides, Google Skills learning paths, and DevOpsPilot study guides."
+description: "Explore Google Cloud foundational, associate, and professional certifications, official exam guides, and DevOpsPilot preparation tracks."
 ---
 
 # Google Cloud Certifications
 
 ← [Back to Google Cloud](../index.md)
 
-Explore Google Cloud certifications by level and use the official Google Cloud certification catalog as the source of truth for current exam availability, requirements, exam guides, and registration.
+Explore Google Cloud certifications by level. Use the official Google Cloud certification catalog as the source of truth for current exam availability, requirements, exam guides, and registration.
 
-[Official Google Cloud certification catalog](https://cloud.google.com/learn/certification) · [Google Skills learning platform](https://www.skills.google/)
+[Official Google Cloud certification catalog](https://cloud.google.com/learn/certification)
 
 !!! note "Keep this catalog current"
     Google updates certification names, exam guides, and available credentials as products evolve. Always verify the current exam guide and certification page before starting a preparation plan. The list below reflects the catalog available when this page was last reviewed (November 2026).
@@ -44,27 +44,27 @@ Validate advanced role-based skills in designing, implementing, and managing Goo
 - **Professional Machine Learning Engineer**
 - **Professional Security Operations Engineer**
 
-For the current descriptions, recommended experience, exam duration, renewal rules, and registration links, use the [official certification catalog](https://cloud.google.com/learn/certification).
+For current descriptions, recommended experience, exam duration, renewal rules, and registration links, use the [official certification catalog](https://cloud.google.com/learn/certification).
 
 ## DevOpsPilot certification preparation
 
-Our guided preparation material is organized around the official exam guides. Each certification track should include objective mapping, practical labs, validation steps, troubleshooting, and exam-style questions.
+Our guided preparation material is organized around official exam guides. Each certification track should include objective mapping, practical labs, validation steps, troubleshooting, and exam-style questions.
 
 ### Professional Machine Learning Engineer (PMLE)
 
 <badge color="success">Learning path started</badge>
 
-Prepare for the PMLE exam with our domain-by-domain course, official Google Skills links, exam objective map, and hands-on BigQuery ML lab.
+Prepare for the PMLE exam with our domain-by-domain course, exam objective map, and command-line hands-on BigQuery ML lab.
 
 - [Open the DevOpsPilot PMLE learning path](../mlops/index.md)
-- [Official Google Skills PMLE learning path](https://www.skills.google/paths/17)
 - [Official PMLE exam guide](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf)
+- [Official PMLE certification page](https://cloud.google.com/learn/certification/machine-learning-engineer)
 
-Additional certification preparation tracks will be added as their guides and labs are developed.
+Additional certification preparation tracks will be added as their exam guides and practical labs are developed.
 
 ## Certification vs. certificate vs. skill badge
 
-These Google Cloud credentials are different:
+These credentials demonstrate different levels and types of achievement:
 
 | Credential | How it is earned | What it demonstrates |
 |---|---|---|
@@ -72,16 +72,15 @@ These Google Cloud credentials are different:
 | Certificate | Complete the designated certificate learning program | Structured learning for a career-oriented skill area |
 | Skill badge | Complete the required learning activities and hands-on assessment | Practical ability in a focused Google Cloud product or task |
 
-Read Google's [credential overview](https://cloud.google.com/learn/training/credentials) for details. A Google Skills skill badge is valuable hands-on evidence, but it is not the same as passing a Google Cloud certification exam.
+A skill badge can be useful evidence of hands-on practice, but it is not the same as passing a Google Cloud certification exam.
 
 ## Recommended preparation workflow
 
 1. Choose a certification based on your target role and current experience.
 2. Read the latest official exam guide and note every objective.
-3. Follow the corresponding Google Skills learning path.
-4. Practise the services in a temporary lab project or a controlled personal project.
-5. Use DevOpsPilot guides to reinforce implementation, verification, troubleshooting, and cleanup.
-6. Revisit the exam guide before booking the exam; product names and objectives can change.
+3. Practise the services in a dedicated Google Cloud project or an authorized training project.
+4. Use DevOpsPilot guides to reinforce implementation, validation, troubleshooting, and cleanup.
+5. Revisit the official exam guide before booking the exam; product names and objectives can change.
 
 ---
 
