@@ -19,8 +19,7 @@ description: "Build, train, evaluate, and use a multiclass logistic regression m
 
 By the end of this lab, you will be able to:
 
-- Configure a Google Cloud project for BigQuery ML.
-- Authenticate with the Google Cloud CLI and select a project.
+- Enable the BigQuery API and create a BigQuery dataset in the correct location.
 - Enable the BigQuery API and create a BigQuery dataset in the correct location.
 - Inspect a public BigQuery dataset using the `bq` command-line tool.
 - Train a multiclass logistic regression model with BigQuery ML SQL.
@@ -69,65 +68,23 @@ You need:
 - BigQuery permissions:
   - **BigQuery User** (`roles/bigquery.user`) on the project, to create datasets and run query jobs.
   - **BigQuery Data Editor** (`roles/bigquery.dataEditor`) on the lab dataset, to create and manage BigQuery ML models.
-- Google Cloud CLI installed if you are using your local terminal. Cloud Shell already includes the CLI and BigQuery CLI.
-
 The BigQuery Data Editor role can be granted on the lab dataset rather than across the whole project. If you do not have these permissions, ask your Google Cloud administrator to grant them. Do not grant yourself additional IAM roles unless you are authorized to administer the project.
 
-### 3.1 Install or open the Google Cloud CLI
+Your Google Cloud CLI (`gcloud`) and BigQuery CLI (`bq`) are assumed to be installed, authenticated, and configured to use the project where you will run this lab. You do not need to initialize the CLI, sign in, or set the active project again.
 
-**Option A — Cloud Shell**
-
-Open [Google Cloud Console](https://console.cloud.google.com/), select your project, and activate Cloud Shell. The `gcloud` and `bq` commands are already available and Cloud Shell is authenticated.
-
-**Option B — Local terminal**
-
-Install the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) for your operating system. Then initialize it:
+Set the lab variables using your already configured project:
 
 ```bash
-gcloud init
-```
-
-The initialization flow signs you in and lets you select a project. If you are using a remote terminal without a browser, run `gcloud init --console-only` and complete the displayed authorization flow in a browser.
-
-Check that both commands are available:
-
-```bash
-gcloud version
-bq version
-```
-
-### 3.2 Authenticate and select your project
-
-For a local installation, `gcloud init` normally signs you in. If you need to sign in again:
-
-```bash
-gcloud auth login
-```
-
-List the authenticated accounts:
-
-```bash
-gcloud auth list
-```
-
-Set the project ID. Replace the value with your actual Google Cloud project ID:
-
-```bash
-export PROJECT_ID="YOUR_PROJECT_ID"
+export PROJECT_ID="$(gcloud config get-value project)"
 export DATASET_ID="pmle_lab"
 export LOCATION="US"
-
-gcloud config set project "$PROJECT_ID"
 ```
 
-Verify the active project:
+Check that `PROJECT_ID` contains your intended project ID before continuing:
 
 ```bash
-gcloud config get-value project
-gcloud projects describe "$PROJECT_ID" --format="value(projectId,name,projectNumber)"
+echo "$PROJECT_ID"
 ```
-
-The project ID is not the project display name or project number. Use the project ID in all commands.
 
 !!! warning "Use a project you are authorized to use"
     This lab creates a BigQuery dataset and trains ML models. Use a dedicated learning project where you have permission to create resources. Do not run the cleanup commands against a shared or production dataset.
@@ -407,8 +364,7 @@ Compare the metrics and training characteristics. Do not choose a model based on
 
 | Problem | What to check |
 |---|---|
-| `gcloud` or `bq` command not found | Install the Google Cloud CLI, or use Cloud Shell |
-| Wrong project selected | Run `gcloud config get-value project` and set `PROJECT_ID` again |
+| Wrong project selected | Confirm `gcloud config get-value project` points to the project you intend to use, then refresh `PROJECT_ID` |
 | API not enabled | Enable `bigquery.googleapis.com` and verify the active project |
 | Access denied when creating a dataset | Confirm `bigquery.datasets.create` permission; ask for BigQuery User or an appropriate custom role |
 | Access denied when creating a model | Confirm `bigquery.jobs.create` and model permissions; ask for BigQuery Data Editor on the lab dataset |
@@ -484,8 +440,7 @@ Continue with the [DevOpsPilot quiz hub](../../../../../quiz/index.md). The cert
 
 ## 14. Completion checklist
 
-- [ ] Installed or opened Cloud Shell with `gcloud` and `bq`.
-- [ ] Authenticated and selected the correct Google Cloud project.
+- [ ] Confirmed the preconfigured Google Cloud project is the intended project.
 - [ ] Enabled the BigQuery API.
 - [ ] Created the dataset in the US location.
 - [ ] Inspected the public Iris dataset and its label distribution.
@@ -507,8 +462,6 @@ Continue with the [DevOpsPilot quiz hub](../../../../../quiz/index.md). The cert
 
 ## Official references
 
-- [Install the Google Cloud CLI](https://cloud.google.com/sdk/docs/install)
-- [Initialize the Google Cloud CLI](https://cloud.google.com/sdk/docs/initializing)
 - [BigQuery command-line tool reference](https://cloud.google.com/bigquery/docs/reference/bq-cli-reference)
 - [Use the bq tool](https://cloud.google.com/bigquery/docs/quickstarts/load-data-bq)
 - [Create a BigQuery ML model using SQL](https://cloud.google.com/bigquery/docs/create-machine-learning-model)
