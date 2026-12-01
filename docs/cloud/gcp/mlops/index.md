@@ -1,6 +1,6 @@
 ---
 title: "Google Cloud Professional Machine Learning Engineer Learning Path"
-description: "A practical, exam-aligned Google Cloud Professional Machine Learning Engineer course with guided labs, Google Skills resources, and scenario-based practice."
+description: "A practical, exam-aligned Google Cloud Professional Machine Learning Engineer course with guided command-line labs and scenario-based practice."
 ---
 
 # Google Cloud Professional Machine Learning Engineer
@@ -16,11 +16,10 @@ The course follows Google's **Professional Machine Learning Engineer exam guide 
 
 ## Official certification resources
 
-- **[Google Skills — Professional Machine Learning Engineer learning path](https://www.skills.google/paths/17)** — 17 activities managed by Google Cloud, including courses, labs, and skill badges.
-- **[Official PMLE certification page](https://cloud.google.com/learn/certification/machine-learning-engineer)** — exam format, registration, recommended experience, and preparation links.
+- **[Official PMLE certification page](https://cloud.google.com/learn/certification/machine-learning-engineer)** — exam format, registration, recommended experience, and preparation information.
 - **[Official exam guide — June 1, 2026](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf)** — authoritative list of exam domains and objectives.
 
-Google Skills activities are supporting learning resources; they are not a one-to-one substitute for the exam guide. Use the objective map below to make sure every exam objective is covered.
+Use the official exam guide as the source of truth for exam coverage. The DevOpsPilot material provides practical implementation walkthroughs and validation steps for selected objectives.
 
 ## Course structure
 
@@ -37,15 +36,14 @@ Google Skills activities are supporting learning resources; they are not a one-t
 
 1. Read the [exam objective map](exam-guide/index.md) before starting.
 2. Complete the [first BigQuery ML classification lab](01-low-code-ai/bigquery-ml-classification/index.md).
-3. Follow the relevant activities in the Google Skills learning path.
-4. Complete the remaining guided labs as they are added to each domain.
-5. Practise scenario-based questions and explain why the selected service or design is appropriate.
+3. Complete the remaining guided labs as they are added to each domain.
+4. Practise scenario-based questions and explain why the selected service or design is appropriate.
 
 ## Lab environment and cost
 
-This course links to Google Skills as the primary guided lab environment. Start the relevant activity and use the temporary project and credentials supplied by that lab. Do not substitute a personal project ID or credentials.
+The practical labs use Google Cloud services directly. Unless a chapter says otherwise, use your own dedicated learning project or an authorized training project, and follow the commands and resource names shown in each lab. Do not use production projects or shared datasets.
 
-Some exam topics require real managed Google Cloud services; local emulators do not reproduce the full behavior of managed training, serving, pipeline, IAM, or monitoring services. Follow the lab's resource limits and cleanup instructions. If you choose to practise in your own project, review pricing and delete billable resources after each exercise.
+Some exam topics require real managed Google Cloud services; local emulators do not reproduce the full behavior of managed training, serving, pipeline, IAM, or monitoring services. Review pricing before running a lab, follow resource limits, and delete billable resources after each exercise.
 
 ## How each guided lab is structured
 
@@ -63,7 +61,7 @@ Each practical chapter aims to include:
 
 [Build a multiclass classification model with BigQuery ML](01-low-code-ai/bigquery-ml-classification/index.md)
 
-This lab introduces SQL-based model creation, evaluation, and prediction using a public dataset. It is an introductory exercise for Domain 1.1, not a substitute for the broader AutoML, forecasting, clustering, and Gemini fine-tuning objectives.
+This lab introduces SQL-based model creation, evaluation, and prediction using a public dataset through the `gcloud` and `bq` command-line tools. It is an introductory exercise for Domain 1.1, not a substitute for the broader AutoML, forecasting, clustering, and Gemini fine-tuning objectives.
 
 ---
 
