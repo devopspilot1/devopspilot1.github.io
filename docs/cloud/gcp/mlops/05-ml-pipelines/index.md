@@ -9,6 +9,20 @@ description: "PMLE Domain 5 guide to data and model validation, pipeline orchest
 
 <small>Official exam weight: approximately 18%</small>
 
+## Before you start: prerequisites
+
+Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md), particularly the end-to-end ML workflow and the distinction between training, evaluation, and inference.
+
+You should also understand:
+
+- What a repeatable script or automated task does.
+- Basic Python scripts, functions, and command-line execution.
+- The idea of a dependency: one step may need the output of an earlier step.
+- Basic YAML or JSON configuration.
+- CI/CD fundamentals such as source control, build, test, and deployment.
+
+You do not need prior experience with an ML pipeline product. This domain introduces orchestration and continuous training step by step.
+
 ## Official objectives
 
 ### 5.1 Develop end-to-end ML pipelines

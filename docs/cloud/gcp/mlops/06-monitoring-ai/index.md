@@ -9,6 +9,21 @@ description: "PMLE Domain 6 guide to AI security, responsible AI, explainability
 
 <small>Official exam weight: approximately 13%</small>
 
+## Before you start: prerequisites
+
+Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md), especially its sections on classification/regression metrics, model evaluation, and the ML lifecycle.
+
+Review these concepts before the monitoring lessons:
+
+- Mean, percentages, distributions, and why data values can change over time.
+- Accuracy, precision, recall, and the difference between a model error and an infrastructure error.
+- **Bias:** systematic differences in model outcomes across groups.
+- **Data drift:** a change in the input data distribution.
+- **Training-serving skew:** a mismatch between the data used for training and the data supplied at prediction time.
+- Basic security ideas such as sensitive data, access control, and prompt injection.
+
+The domain lessons explain how to identify and respond to these risks in AI systems.
+
 ## Official objectives
 
 ### 6.1 Identify risks to AI solutions

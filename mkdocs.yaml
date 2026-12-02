@@ -331,6 +331,7 @@ nav:
         - Overview: cloud/gcp/certifications/index.md
         - Professional Machine Learning Engineer (PMLE):
           - Course Overview: cloud/gcp/mlops/index.md
+          - Machine Learning Fundamentals (Beginner): cloud/gcp/mlops/prerequisites/index.md
           - Exam Guide and Objective Map: cloud/gcp/mlops/exam-guide/index.md
           - 1. Architecting Low-Code AI Solutions:
             - Domain Overview: cloud/gcp/mlops/01-low-code-ai/index.md
