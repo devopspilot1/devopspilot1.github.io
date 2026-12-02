@@ -9,6 +9,20 @@ description: "PMLE Domain 4 guide to batch and online inference, model packaging
 
 <small>Official exam weight: approximately 20%</small>
 
+## Before you start: prerequisites
+
+Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md). Make sure you can explain the difference between training a model and using it to make predictions (inference).
+
+Also review these concepts:
+
+- **Batch inference:** process a collection of prediction requests together.
+- **Online inference:** return a prediction in response to an individual request.
+- Basic HTTP/API concepts: request, response, endpoint, and status code.
+- What a container image is and why an application may be packaged in a container.
+- The meaning of latency, throughput, availability, and scaling.
+
+You can learn the Google Cloud serving products and deployment options inside this domain.
+
 ## Official objectives
 
 ### 4.1 Serving models
