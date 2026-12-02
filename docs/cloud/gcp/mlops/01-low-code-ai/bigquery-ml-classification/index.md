@@ -7,6 +7,9 @@ description: "Build, train, evaluate, and use a multiclass logistic regression m
 
 ← [Back to Domain 1](../index.md) | [Back to PMLE Learning Path](../../index.md)
 
+!!! tip "New to machine learning?"
+    Complete the [Machine Learning Fundamentals for Complete Beginners](../../prerequisites/index.md) guide first. It explains features, labels, classification, model training, evaluation, and prediction with a small Iris example. You can then follow this BigQuery ML lab; no prior ML experience is required.
+
 **Exam mapping:** Domain 1 — Architecting low-code AI solutions (~13%); objective 1.1 — developing ML models using BigQuery ML or AutoML on Gemini Enterprise Agent Platform.
 
 **Estimated time:** 45–60 minutes  
