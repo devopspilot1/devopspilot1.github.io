@@ -32,6 +32,12 @@ Use the official exam guide as the source of truth for exam coverage. The DevOps
 | [5. Automating and orchestrating ML pipelines](05-ml-pipelines/index.md) | ~18% | Validation, orchestration, preprocessing consistency, retraining, CI/CD/CT |
 | [6. Monitoring AI solutions](06-monitoring-ai/index.md) | ~13% | AI security, responsible AI, explainability, drift, skew, GenAI evaluation |
 
+## Start here if you are new to machine learning
+
+If you are starting from zero, begin with the **[Machine Learning Fundamentals for Complete Beginners](prerequisites/index.md)** guide before studying the exam domains. It introduces Python and data basics, the essential ML vocabulary, beginner-level mathematics, the model lifecycle, evaluation metrics, and a complete local Iris classification example.
+
+You do not need to be a data scientist before starting. Complete the beginner guide, then follow the six domains in order. Each domain also includes a short list of additional prerequisites relevant to that topic.
+
 ## Recommended learning sequence
 
 1. Read the [exam objective map](exam-guide/index.md) before starting.
