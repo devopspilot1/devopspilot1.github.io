@@ -11,6 +11,17 @@ description: "Prepare for PMLE exam Domain 1 with BigQuery ML, Agent Platform Au
 
 This domain tests your ability to choose and build low-code AI solutions that fit a business problem. It is broader than MLOps: you must recognize when SQL-based ML, AutoML, a prebuilt AI API, or a foundation model is the right approach.
 
+## Before you start: prerequisites
+
+Start with the [common Machine Learning Fundamentals guide](../prerequisites/index.md). In particular, understand:
+
+- Classification (predicting a category) versus regression (predicting a number).
+- The meaning of features, labels, training, evaluation, and prediction.
+- The difference between classification, forecasting, and clustering.
+- Basic SQL concepts: SELECT, FROM, WHERE, GROUP BY, and working with tables.
+
+**For the BigQuery ML lab:** your Google Cloud CLI and project are assumed to be already configured. You will use BigQuery SQL and the `bq` command-line tool. No previous ML model-building experience is required.
+
 ## Official objectives
 
 ### 1.1 BigQuery ML and AutoML on Gemini Enterprise Agent Platform
