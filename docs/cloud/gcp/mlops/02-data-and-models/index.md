@@ -9,6 +9,20 @@ description: "PMLE Domain 2 guide to data exploration, preprocessing, Feature St
 
 <small>Official exam weight: approximately 16%</small>
 
+## Before you start: prerequisites
+
+Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md), especially the sections on datasets, features, labels, and train/test splits.
+
+You should also be familiar with:
+
+- Rows, columns, numerical and categorical data, and common data formats such as CSV.
+- Basic Python variables, lists, functions, and package imports.
+- Basic SQL filtering and aggregation.
+- Missing values, duplicate records, and why training data must represent the real problem.
+- The reason training and serving transformations must be consistent.
+
+You can learn pandas, Dataflow, Spark, and managed feature services as you work through the relevant chapters; you do not need to master them beforehand.
+
 ## Official objectives
 
 ### 2.1 Exploring and preprocessing data for ML
