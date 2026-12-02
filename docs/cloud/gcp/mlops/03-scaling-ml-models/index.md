@@ -9,6 +9,20 @@ description: "PMLE Domain 3 guide to model selection, custom training, hyperpara
 
 <small>Official exam weight: approximately 21% — the highest-weighted domain.</small>
 
+## Before you start: prerequisites
+
+Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md), including the hands-on Iris classification example.
+
+Before working through custom training and tuning, be comfortable with:
+
+- Writing and running small Python scripts and functions.
+- Separating input features from the target label.
+- Training a model and evaluating it on data it has not seen.
+- The meaning of overfitting, underfitting, and hyperparameters.
+- The high-level difference between CPU, GPU, and TPU hardware.
+
+You do not need to implement neural networks or derive gradient-descent equations from scratch. Learn tensors, distributed training, and accelerator details in the relevant lessons.
+
 ## Official objectives
 
 ### 3.1 Build models for cost, complexity, latency, and scalability
