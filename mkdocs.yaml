@@ -279,6 +279,18 @@ nav:
       - Managed Agents Hands-on: terraform/anthropic-provider/managed-agents/index.md
       - CI/CD and Security: terraform/anthropic-provider/ci-cd-security/index.md
       - Real-World Projects: terraform/anthropic-provider/use-cases/index.md
+    - GitHub Terraform Provider:
+      - Overview and Use Cases: terraform/github-provider/index.md
+      - Beginner Setup: terraform/github-provider/getting-started/index.md
+      - Repository Governance: terraform/github-provider/repository-governance/index.md
+      - Actions and Security: terraform/github-provider/actions-security/index.md
+      - Real-World Projects: terraform/github-provider/use-cases/index.md
+    - JFrog Terraform Providers:
+      - Overview and Use Cases: terraform/jfrog-provider/index.md
+      - Beginner Setup: terraform/jfrog-provider/getting-started/index.md
+      - Repositories and Projects: terraform/jfrog-provider/repositories-projects/index.md
+      - Xray Security: terraform/jfrog-provider/xray-security/index.md
+      - CI/CD and Terraform Registry: terraform/jfrog-provider/ci-cd-registry/index.md
     - Basics: terraform/basics/index.md
     - Intermediate: terraform/intermediate/index.md
     - Advanced: terraform/advanced/index.md
