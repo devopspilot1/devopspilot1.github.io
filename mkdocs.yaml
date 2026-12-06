@@ -273,6 +273,12 @@ nav:
     - Commands: helm/commands/index.md
   - Terraform:
     - Overview: terraform/index.md
+    - Anthropic Terraform Provider:
+      - Overview and Use Cases: terraform/anthropic-provider/index.md
+      - Beginner Setup: terraform/anthropic-provider/getting-started/index.md
+      - Managed Agents Hands-on: terraform/anthropic-provider/managed-agents/index.md
+      - CI/CD and Security: terraform/anthropic-provider/ci-cd-security/index.md
+      - Real-World Projects: terraform/anthropic-provider/use-cases/index.md
     - Basics: terraform/basics/index.md
     - Intermediate: terraform/intermediate/index.md
     - Advanced: terraform/advanced/index.md
