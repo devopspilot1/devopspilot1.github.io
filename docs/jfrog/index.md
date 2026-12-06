@@ -68,6 +68,16 @@ Step-by-step tutorials from getting started on JFrog SaaS to advanced artifact m
 
 ---
 
+### Terraform Provider Management (Infrastructure as Code)
+
+Manage JFrog Cloud configuration using Terraform: Artifactory repositories, JFrog Projects, access permissions, Xray policies, and CI/CD identity.
+
+Start here: [JFrog Terraform Providers — beginner-to-advanced hands-on tutorials](../terraform/jfrog-provider/index.md).
+
+This learning path complements the JFrog UI and CLI tutorials. It focuses on managing JFrog configuration declaratively, while the existing [Terraform Repositories tutorial](./tutorials/terraform-repositories/index.md) explains how to store and consume Terraform modules and providers in Artifactory.
+
+---
+
 ### [AI & ML](./ai-ml/index.md)
 JFrog as the backbone for your MLOps pipeline — store, version, secure, and distribute AI/ML models and packages.
 
