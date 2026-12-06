@@ -70,6 +70,26 @@ The learning path covers first-time setup, workspace management, Managed Agents,
 
 ---
 
+## GitHub Terraform Provider
+
+Use the GitHub Terraform provider to manage repositories, teams, repository permissions, branch protection, rulesets, and selected GitHub Actions configuration as code.
+
+Start here: [GitHub Terraform Provider – Overview and Hands-on Tutorials](github-provider/index.md).
+
+The learning path includes provider setup, creating a repository, team access, branch governance, Actions security, and practical repository automation projects.
+
+---
+
+## JFrog Terraform Providers
+
+JFrog provides separate Terraform providers for Artifactory, Projects, Xray, and Platform configuration. Use them to manage artifact repositories, project membership and permissions, security and license policies, and supported platform settings.
+
+Start here: [JFrog Terraform Providers – Overview and Hands-on Tutorials](jfrog-provider/index.md).
+
+The learning path covers JFrog Cloud authentication, creating repositories, managing projects, Xray policies, CI/CD integration, and using Artifactory as a private Terraform module/provider registry.
+
+---
+
 ## 🛠 Real-World Use Cases
 
 * Creating CI/CD infrastructure with Terraform
