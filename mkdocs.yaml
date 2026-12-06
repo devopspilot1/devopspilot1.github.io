@@ -637,6 +637,12 @@ nav:
     - Overview: jfrog/index.md
     - Tutorials:
       - Overview: jfrog/tutorials/index.md
+    - Terraform Provider Management (IaC):
+      - Overview: terraform/jfrog-provider/index.md
+      - Beginner Setup: terraform/jfrog-provider/getting-started/index.md
+      - Repositories and Projects: terraform/jfrog-provider/repositories-projects/index.md
+      - Xray Security: terraform/jfrog-provider/xray-security/index.md
+      - CI/CD and Terraform Registry: terraform/jfrog-provider/ci-cd-registry/index.md
       - What is JFrog Artifactory?: jfrog/tutorials/what-is-jfrog/index.md
       - Key Concepts (Local, Remote, Virtual): jfrog/tutorials/key-concepts/index.md
       - Getting Started with JFrog SaaS: jfrog/tutorials/getting-started-saas/index.md
