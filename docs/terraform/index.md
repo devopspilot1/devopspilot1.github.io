@@ -60,6 +60,16 @@ Project-based Terraform examples on GCP:
 
 ---
 
+## Anthropic Terraform Provider
+
+Anthropic now provides an official Terraform provider for managing supported Claude Platform organisation resources and Claude Managed Agents. It is currently in public beta.
+
+Start here: [Anthropic Terraform Provider – Overview and Hands-on Tutorials](anthropic-provider/index.md).
+
+The learning path covers first-time setup, workspace management, Managed Agents, CI/CD federation, state security, and real-world platform engineering use cases.
+
+---
+
 ## 🛠 Real-World Use Cases
 
 * Creating CI/CD infrastructure with Terraform
