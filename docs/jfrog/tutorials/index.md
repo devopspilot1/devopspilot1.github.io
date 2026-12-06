@@ -36,6 +36,16 @@ This series takes you from zero to confident with **JFrog Artifactory on SaaS**.
 
 ---
 
+## Manage JFrog Configuration with Terraform
+
+The tutorials above explain how to use Artifactory repositories and package formats. If you want to manage JFrog itself as infrastructure/configuration as code, continue with the separate [JFrog Terraform Providers learning path](../../terraform/jfrog-provider/index.md).
+
+It covers the `jfrog/artifactory`, `jfrog/project`, `jfrog/xray`, and `jfrog/platform` providers, including hands-on setup, repository and project management, Xray policies, and CI/CD authentication.
+
+> **Related but different:** [Terraform Repositories](./terraform-repositories/index.md) teaches how Artifactory stores Terraform modules and providers. The Terraform provider tutorials teach how Terraform manages JFrog Platform resources.
+
+---
+
 ## Repository Types at a Glance
 
 ```mermaid
