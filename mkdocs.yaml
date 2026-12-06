@@ -375,6 +375,13 @@ nav:
   #           - Deploy DCR MCP AgentCore: https://raw.githubusercontent.com/awslabs/amazon-bedrock-agentcore-samples/refs/heads/main/01-tutorials/01-AgentCore-runtime/07-mcp-dynamic-client-registration/deploy_dcr_mcp_agentcore.ipynb
   - SSL:
     - Overview: ssl/index.md
+    - Post-Quantum Cryptography (PQC): ssl/pqc/index.md
+    - CBOMkit:
+      - Overview and Types: ssl/cbomkit/index.md
+      - SonarQube Integration: ssl/cbomkit-sonarqube/index.md
+      - GitHub Actions Integration: ssl/cbomkit-github-actions/index.md
+      - Centralised Dashboard: ssl/cbomkit-central-dashboard/index.md
+    - Overview: ssl/index.md
     - Self Signed Certificate: ssl/self-signed-certificate/index.md
     - Letsencrypt SSL with Nginx: ssl/letsencrypt-nginx/index.md
     - Letsencrypt SSL Wildcard Certificate: ssl/letsencrypt-wildcard-nginx/index.md
