@@ -81,25 +81,6 @@
     border-color: #94a3b8;
     transform: translateY(-2px);
   }
-  .sleek-promo {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid #f1f5f9;
-    font-size: 0.8rem;
-    color: #64748b;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .sleek-promo-badge {
-    background: #fef3c7;
-    color: #d97706;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-  }
 </style>
 
 <div class="sleek-callout">
@@ -124,8 +105,4 @@
     </a>
   </div>
 
-  <div class="sleek-promo-docker">
-    <span class="sleek-badge-docker">EARLY ACCESS</span>
-    <span><strong>Get all Linux labs for FREE during Early Access!</strong> (No Credit Card Required)</span>
-  </div>
 </div>
