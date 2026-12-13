@@ -123,31 +123,7 @@ hide:
     transform: translateY(-3px);
   }
 
-  /* Early Access & Micro Badges */
-  .early-access-badge,
-  .md-typeset a.early-access-badge,
-  .md-typeset a.early-access-badge:visited {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 16px;
-    background: var(--hp-badge-bg);
-    border: 1px solid var(--hp-badge-border);
-    border-radius: 50px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    color: var(--hp-badge-text) !important;
-    margin-bottom: 1.5rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    text-decoration: none !important;
-    transition: all 0.3s ease;
-    cursor: pointer;
-  }
-  .early-access-badge:hover {
-    transform: translateY(-2px);
-    border-color: var(--hp-accent);
-  }
+  /* Live Labs Badge */
   .live-labs-badge {
     padding: 2px 8px;
     background: var(--hp-badge-bg);
@@ -324,14 +300,10 @@ hide:
 </style>
 
 <div class="hero">
-  <!-- Early Access Top Micro-Badge -->
-  <a href="https://www.devopspilot.com" target="_blank" class="early-access-badge">
-    🚀 EARLY ACCESS: Get all Linux and Docker labs for FREE — No Credit Card Required!
-  </a>
   <h1>Your Co-Pilot for DevOps Mastery</h1>
   <p>Stop watching endless videos. Practice live in real browser-based sandboxes with secure environments, real-world troubleshooting, and instant task validation.</p>
   <div class="hero-buttons">
-    <a href="https://www.devopspilot.com/lab/linux" target="_blank" class="btn btn-primary">💻 Start Free Browser Labs</a>
+    <a href="https://www.devopspilot.com/lab/linux" target="_blank" class="btn btn-primary">💻 Explore Browser Labs</a>
     <a href="linux-commands/basic-linux-commands/" class="btn btn-secondary">📖 Read Tutorials</a>
     <a href="quiz/" class="btn btn-secondary">📝 Practice Quizzes</a>
   </div>
