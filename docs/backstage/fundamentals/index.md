@@ -42,32 +42,6 @@ graph TD
     class E storage
 ```
 
-
-
----
-
-## 🧠 Quick Quiz
-
-<quiz>
-What is Backstage?
-- [ ] A Kubernetes distribution
-- [x] An open-source developer portal framework
-- [ ] A cloud provider
-</quiz>
-
-<quiz>
-What does the Software Catalog primarily provide?
-- [x] Discoverability, metadata and ownership for software
-- [ ] Container scheduling
-- [ ] Infrastructure provisioning
-</quiz>
-
-<quiz>
-Should production credentials be committed to configuration files?
-- [ ] Yes
-- [x] No, use protected runtime secrets
-</quiz>
-
 ---
 
 ### 📝 Want More Practice?

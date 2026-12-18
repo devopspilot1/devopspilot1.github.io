@@ -65,31 +65,6 @@ You should know Git, GitHub, Linux, Docker, Kubernetes basics, CI/CD and infrast
 !!! tip "Safe learning environment"
     Use a disposable local environment or dedicated development account. Do not connect the tutorial portal to production cloud accounts or production credentials.
 
-
----
-
-## 🧠 Quick Quiz
-
-<quiz>
-What is Backstage?
-- [ ] A Kubernetes distribution
-- [x] An open-source developer portal framework
-- [ ] A cloud provider
-</quiz>
-
-<quiz>
-What does the Software Catalog primarily provide?
-- [x] Discoverability, metadata and ownership for software
-- [ ] Container scheduling
-- [ ] Infrastructure provisioning
-</quiz>
-
-<quiz>
-Should production credentials be committed to configuration files?
-- [ ] Yes
-- [x] No, use protected runtime secrets
-</quiz>
-
 ---
 
 ### 📝 Want More Practice?

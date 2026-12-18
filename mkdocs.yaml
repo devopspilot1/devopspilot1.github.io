@@ -304,7 +304,7 @@ nav:
       - Projects:
         - Deploy Python Flask App to Cloud Run: terraform/gcp/projects/cloud-run/index.md
         - Apigee X with PSC to Cloud Run: terraform/gcp/projects/apigee-psc/index.md
-  - Backstage & Platform Engineering:
+  - Backstage:
     - Overview: backstage/index.md
     - Fundamentals:
       - Overview: backstage/fundamentals/index.md
