@@ -51,17 +51,17 @@ graph TD
 <quiz>
 1. What is Backstage?
    - [ ] A Kubernetes distribution
-   - [x] An open-source developer portal framework
+   - [X] An open-source developer portal framework
    - [ ] A cloud provider
 
 2. What does the Software Catalog primarily provide?
-   - [x] Discoverability, metadata and ownership for software
+   - [X] Discoverability, metadata and ownership for software
    - [ ] Container scheduling
    - [ ] Infrastructure provisioning
 
 3. Should production credentials be committed to configuration files?
    - [ ] Yes
-   - [x] No, use protected runtime secrets
+   - [X] No, use protected runtime secrets
 </quiz>
 
 ---
