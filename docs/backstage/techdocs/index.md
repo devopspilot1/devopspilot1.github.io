@@ -76,6 +76,6 @@ Reference: [TechDocs getting started](https://backstage.io/docs/features/techdoc
 
 ### 📝 Want More Practice?
 
-Try the [Backstage 20-question practice quiz](../../quiz/index.md).
+Try the [Backstage 20-question practice quiz](../quiz/index.md).
 
 {% include-markdown ".partials/subscribe-guides.md" %}
