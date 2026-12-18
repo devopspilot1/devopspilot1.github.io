@@ -304,6 +304,31 @@ nav:
       - Projects:
         - Deploy Python Flask App to Cloud Run: terraform/gcp/projects/cloud-run/index.md
         - Apigee X with PSC to Cloud Run: terraform/gcp/projects/apigee-psc/index.md
+  - Backstage & Platform Engineering:
+    - Overview: backstage/index.md
+    - Fundamentals:
+      - Overview: backstage/fundamentals/index.md
+      - What is Backstage?: backstage/fundamentals/what-is-backstage/index.md
+      - Platform Engineering and IDPs: backstage/fundamentals/platform-engineering/index.md
+    - Setup and Configuration:
+      - Overview: backstage/setup/index.md
+      - Local Installation: backstage/setup/local-installation/index.md
+      - Configuration: backstage/setup/configuration/index.md
+    - Software Catalog:
+      - Overview: backstage/catalog/index.md
+      - Register a Component: backstage/catalog/register-component/index.md
+    - Scaffolder and Golden Paths:
+      - Overview: backstage/scaffolder/index.md
+      - Build a Golden Path: backstage/scaffolder/golden-path/index.md
+    - TechDocs: backstage/techdocs/index.md
+    - Integrations:
+      - Overview: backstage/integrations/index.md
+      - Kubernetes, Terraform and Argo CD: backstage/integrations/kubernetes/index.md
+    - Security and Best Practices: backstage/security/index.md
+    - Capstone Projects:
+      - Overview: backstage/projects/index.md
+      - Enterprise IDP Capstone: backstage/projects/capstone/index.md
+    - Practice Quiz: backstage/quiz/index.md
   - Cloud:
     - Overview: cloud/index.md
     - VirtualBox: cloud/virtualbox/index.md
