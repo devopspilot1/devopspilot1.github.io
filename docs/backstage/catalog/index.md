@@ -54,16 +54,16 @@ Continue to [Register a component](register-component/index.md).
 
 <quiz>
 1. Which command creates a Backstage application?
-   - [x] npx @backstage/create-app@latest
+   - [X] npx @backstage/create-app@latest
    - [ ] kubectl create backstage
    - [ ] npm init portal
 2. Which file commonly describes a catalog entity?
-   - [x] catalog-info.yaml
+   - [X] catalog-info.yaml
    - [ ] Dockerfile
    - [ ] package.json
 3. Where should production credentials be stored?
    - [ ] Committed YAML
-   - [x] Protected runtime secrets or a secret manager
+   - [X] Protected runtime secrets or a secret manager
    - [ ] Catalog annotations
 </quiz>
 
