@@ -52,6 +52,6 @@ See the [official plugin configuration guide](https://backstage.io/docs/getting-
 
 ### 📝 Want More Practice?
 
-Try the [Backstage 20-question practice quiz](../../quiz/index.md).
+Try the [Backstage 20-question practice quiz](../quiz/index.md).
 
 {% include-markdown ".partials/subscribe-guides.md" %}
