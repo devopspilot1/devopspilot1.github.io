@@ -90,6 +90,6 @@ You should know Git, GitHub, Linux, Docker, Kubernetes basics, CI/CD and infrast
 
 ### 📝 Want More Practice?
 
-Try the [Backstage 20-question practice quiz](../quiz/index.md).
+Try the [Backstage 20-question practice quiz](quiz/index.md).
 
 {% include-markdown ".partials/subscribe-guides.md" %}
