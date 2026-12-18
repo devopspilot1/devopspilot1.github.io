@@ -325,7 +325,9 @@ nav:
       - Overview: backstage/integrations/index.md
       - Kubernetes, Terraform and Argo CD: backstage/integrations/kubernetes/index.md
     - Security and Best Practices: backstage/security/index.md
-    - Capstone Project: backstage/projects/capstone/index.md
+    - Capstone Projects:
+      - Overview: backstage/projects/index.md
+      - Enterprise IDP Capstone: backstage/projects/capstone/index.md
     - Practice Quiz: backstage/quiz/index.md
   - Cloud:
     - Overview: cloud/index.md
