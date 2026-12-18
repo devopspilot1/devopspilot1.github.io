@@ -43,25 +43,29 @@ Useful measures include onboarding time, time to first successful deployment, se
 ## 🧠 Quick Quiz
 
 <quiz>
-1. What is Backstage?
-   - [ ] A Kubernetes distribution
-   - [X] An open-source developer portal framework
-   - [ ] A cloud provider
+What is Backstage?
+- [ ] A Kubernetes distribution
+- [x] An open-source developer portal framework
+- [ ] A cloud provider
+</quiz>
 
-2. What does the Software Catalog primarily provide?
-   - [X] Discoverability, metadata and ownership for software
-   - [ ] Container scheduling
-   - [ ] Infrastructure provisioning
+<quiz>
+What does the Software Catalog primarily provide?
+- [x] Discoverability, metadata and ownership for software
+- [ ] Container scheduling
+- [ ] Infrastructure provisioning
+</quiz>
 
-3. Should production credentials be committed to configuration files?
-   - [ ] Yes
-   - [X] No, use protected runtime secrets
+<quiz>
+Should production credentials be committed to configuration files?
+- [ ] Yes
+- [x] No, use protected runtime secrets
 </quiz>
 
 ---
 
 ### 📝 Want More Practice?
 
-Try the [Backstage 20-question practice quiz](../quiz/index.md).
+Try the [Backstage 20-question practice quiz](../../quiz/index.md).
 
 {% include-markdown ".partials/subscribe-guides.md" %}

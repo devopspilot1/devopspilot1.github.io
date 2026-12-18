@@ -59,18 +59,24 @@ For enterprise adoption, use approved discovery providers or Scaffolder workflow
 ## 🧠 Quick Quiz
 
 <quiz>
-1. Which command creates a Backstage application?
-   - [X] npx @backstage/create-app@latest
-   - [ ] kubectl create backstage
-   - [ ] npm init portal
-2. Which file commonly describes a catalog entity?
-   - [X] catalog-info.yaml
-   - [ ] Dockerfile
-   - [ ] package.json
-3. Where should production credentials be stored?
-   - [ ] Committed YAML
-   - [X] Protected runtime secrets or a secret manager
-   - [ ] Catalog annotations
+Which command creates a Backstage application?
+- [x] npx @backstage/create-app@latest
+- [ ] kubectl create backstage
+- [ ] npm init portal
+</quiz>
+
+<quiz>
+Which file commonly describes a catalog entity?
+- [x] catalog-info.yaml
+- [ ] Dockerfile
+- [ ] package.json
+</quiz>
+
+<quiz>
+Where should production credentials be stored?
+- [ ] Committed YAML
+- [x] Protected runtime secrets or a secret manager
+- [ ] Catalog annotations
 </quiz>
 
 ---

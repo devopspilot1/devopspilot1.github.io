@@ -95,18 +95,24 @@ Add permission policies, audit events, backup/restore, health checks, resource l
 ## 🧠 Quick Quiz
 
 <quiz>
-1. What is a Golden Path?
-   - [X] A supported repeatable workflow for a common developer task
-   - [ ] A Kubernetes node pool
-   - [ ] A cloud provider
-2. Where should service documentation be maintained?
-   - [X] Alongside the service source where practical
-   - [ ] Only in a secret store
-   - [ ] In Terraform state
-3. What is the safest approach for infrastructure changes?
-   - [ ] Unrestricted apply from a portal form
-   - [X] Reviewed IaC changes with least-privilege automation
-   - [ ] Shared administrator credentials
+What is a Golden Path?
+- [x] A supported repeatable workflow for a common developer task
+- [ ] A Kubernetes node pool
+- [ ] A cloud provider
+</quiz>
+
+<quiz>
+Where should service documentation be maintained?
+- [x] Alongside the service source where practical
+- [ ] Only in a secret store
+- [ ] In Terraform state
+</quiz>
+
+<quiz>
+What is the safest approach for infrastructure changes?
+- [ ] Unrestricted apply from a portal form
+- [x] Reviewed IaC changes with least-privilege automation
+- [ ] Shared administrator credentials
 </quiz>
 
 ---
