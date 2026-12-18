@@ -52,6 +52,6 @@ Reference: [Software Templates](https://backstage.io/docs/features/software-temp
 
 ### 📝 Want More Practice?
 
-Try the [Backstage 20-question practice quiz](../../quiz/index.md).
+Try the [Backstage 20-question practice quiz](../quiz/index.md).
 
 {% include-markdown ".partials/subscribe-guides.md" %}
