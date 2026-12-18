@@ -64,16 +64,16 @@ Confirm catalog ownership, least-privilege cluster access, Terraform plan review
 
 <quiz>
 1. What is a Golden Path?
-   - [x] A supported repeatable workflow for a common developer task
+   - [X] A supported repeatable workflow for a common developer task
    - [ ] A Kubernetes node pool
    - [ ] A cloud provider
 2. Where should service documentation be maintained?
-   - [x] Alongside the service source where practical
+   - [X] Alongside the service source where practical
    - [ ] Only in a secret store
    - [ ] In Terraform state
 3. What is the safest approach for infrastructure changes?
    - [ ] Unrestricted apply from a portal form
-   - [x] Reviewed IaC changes with least-privilege automation
+   - [X] Reviewed IaC changes with least-privilege automation
    - [ ] Shared administrator credentials
 </quiz>
 
