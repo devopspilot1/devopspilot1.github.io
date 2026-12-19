@@ -28,32 +28,6 @@ Keep each system authoritative for its own data. Use stable catalog identifiers 
 
 See the [official plugin configuration guide](https://backstage.io/docs/getting-started/configure-app-with-plugins/).
 
-
----
-
-## 🧠 Quick Quiz
-
-<quiz>
-What is a Golden Path?
-- [x] A supported repeatable workflow for a common developer task
-- [ ] A Kubernetes node pool
-- [ ] A cloud provider
-</quiz>
-
-<quiz>
-Where should service documentation be maintained?
-- [x] Alongside the service source where practical
-- [ ] Only in a secret store
-- [ ] In Terraform state
-</quiz>
-
-<quiz>
-What is the safest approach for infrastructure changes?
-- [ ] Unrestricted apply from a portal form
-- [x] Reviewed IaC changes with least-privilege automation
-- [ ] Shared administrator credentials
-</quiz>
-
 ---
 
 ### 📝 Want More Practice?

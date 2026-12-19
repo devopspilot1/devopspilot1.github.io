@@ -47,32 +47,6 @@ Official reference: [Software Catalog](https://backstage.io/docs/features/softwa
 
 Continue to [Register a component](register-component/index.md).
 
-
----
-
-## 🧠 Quick Quiz
-
-<quiz>
-Which command creates a Backstage application?
-- [x] npx @backstage/create-app@latest
-- [ ] kubectl create backstage
-- [ ] npm init portal
-</quiz>
-
-<quiz>
-Which file commonly describes a catalog entity?
-- [x] catalog-info.yaml
-- [ ] Dockerfile
-- [ ] package.json
-</quiz>
-
-<quiz>
-Where should production credentials be stored?
-- [ ] Committed YAML
-- [x] Protected runtime secrets or a secret manager
-- [ ] Catalog annotations
-</quiz>
-
 ---
 
 ### 📝 Want More Practice?
