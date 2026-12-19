@@ -72,20 +72,20 @@
 }
 
 /* Global Link Styling Override — Eliminate generic blue links (excluding button & badge components) */
-.md-typeset a:not(.btn):not(.btn-primary):not(.sleek-btn):not(.sleek-btn-primary):not(.sleek-btn-secondary):not(.sleek-btn-docker):not(.sleek-btn-primary-docker):not(.sleek-btn-secondary-docker):not(.sleek-btn-platform):not(.topic-card):not(.early-access-badge) {
+.md-typeset:not(.md-footer-meta) a:not(.btn):not(.btn-primary):not(.sleek-btn):not(.sleek-btn-primary):not(.sleek-btn-secondary):not(.sleek-btn-docker):not(.sleek-btn-primary-docker):not(.sleek-btn-secondary-docker):not(.sleek-btn-platform):not(.topic-card):not(.early-access-badge) {
   color: #0f790e !important;
   transition: color 0.2s ease;
 }
 
-.md-typeset a:not(.btn):not(.btn-primary):not(.sleek-btn):not(.sleek-btn-primary):not(.sleek-btn-secondary):not(.sleek-btn-docker):not(.sleek-btn-primary-docker):not(.sleek-btn-secondary-docker):not(.sleek-btn-platform):not(.topic-card):not(.early-access-badge):hover {
+.md-typeset:not(.md-footer-meta) a:not(.btn):not(.btn-primary):not(.sleek-btn):not(.sleek-btn-primary):not(.sleek-btn-secondary):not(.sleek-btn-docker):not(.sleek-btn-primary-docker):not(.sleek-btn-secondary-docker):not(.sleek-btn-platform):not(.topic-card):not(.early-access-badge):hover {
   color: #0c630c !important;
 }
 
-[data-md-color-scheme="slate"] .md-typeset a:not(.btn):not(.btn-primary):not(.sleek-btn):not(.sleek-btn-primary):not(.sleek-btn-secondary):not(.sleek-btn-docker):not(.sleek-btn-primary-docker):not(.sleek-btn-secondary-docker):not(.sleek-btn-platform):not(.topic-card):not(.early-access-badge) {
+[data-md-color-scheme="slate"] .md-typeset:not(.md-footer-meta) a:not(.btn):not(.btn-primary):not(.sleek-btn):not(.sleek-btn-primary):not(.sleek-btn-secondary):not(.sleek-btn-docker):not(.sleek-btn-primary-docker):not(.sleek-btn-secondary-docker):not(.sleek-btn-platform):not(.topic-card):not(.early-access-badge) {
   color: #22c55e !important;
 }
 
-[data-md-color-scheme="slate"] .md-typeset a:not(.btn):not(.btn-primary):not(.sleek-btn):not(.sleek-btn-primary):not(.sleek-btn-secondary):not(.sleek-btn-docker):not(.sleek-btn-primary-docker):not(.sleek-btn-secondary-docker):not(.sleek-btn-platform):not(.topic-card):not(.early-access-badge):hover {
+[data-md-color-scheme="slate"] .md-typeset:not(.md-footer-meta) a:not(.btn):not(.btn-primary):not(.sleek-btn):not(.sleek-btn-primary):not(.sleek-btn-secondary):not(.sleek-btn-docker):not(.sleek-btn-primary-docker):not(.sleek-btn-secondary-docker):not(.sleek-btn-platform):not(.topic-card):not(.early-access-badge):hover {
   color: #4ade80 !important;
 }
 
@@ -628,7 +628,7 @@
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45) !important;
 }
 
-/* Unify footer background with header & dropdown (#0b0f17) */
+/* Unify footer background & dark-surface green accent with header/dropdown */
 .md-footer,
 .md-footer-meta {
   background-color: var(--md-primary-fg-color, #0b0f17) !important;
@@ -636,6 +636,19 @@
 
 .md-footer-meta {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.md-footer-meta a,
+.md-social__link {
+  color: #22c55e !important;
+  transition: color 0.15s ease;
+}
+
+.md-footer-meta a:hover,
+.md-footer-meta a:focus-visible,
+.md-social__link:hover,
+.md-social__link:focus-visible {
+  color: #4ade80 !important;
 }
 
 .dp-nav-dropdown__item {
