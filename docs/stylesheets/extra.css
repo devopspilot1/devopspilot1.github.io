@@ -392,3 +392,123 @@
   border: 0;
 }
 
+/* ── Grouped Top Navigation Hover Dropdowns ──────────────────────────────── */
+@media screen and (min-width: 76.25em) {
+  .md-tabs {
+    overflow: visible !important;
+    z-index: 4;
+  }
+
+  .md-tabs__list.dp-tabs-list {
+    overflow: visible !important;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .dp-nav-group {
+    position: relative;
+  }
+
+  .dp-nav-trigger {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font: inherit;
+    color: inherit;
+    padding: 0;
+    margin-top: 0.8rem;
+  }
+
+  .md-tabs__item--active > .dp-nav-trigger {
+    color: #22c55e;
+    opacity: 1;
+  }
+
+  .dp-nav-caret {
+    font-size: 0.65rem;
+    opacity: 0.75;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+    display: inline-block;
+  }
+
+  .dp-nav-group:hover .dp-nav-caret,
+  .dp-nav-group:focus-within .dp-nav-caret {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  .dp-nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: 0.4rem;
+    min-width: 220px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    z-index: 200;
+    pointer-events: none;
+  }
+
+  .dp-nav-group--right .dp-nav-dropdown {
+    left: auto;
+    right: 0;
+  }
+
+  .dp-nav-group:hover .dp-nav-dropdown,
+  .dp-nav-group:focus-within .dp-nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .dp-nav-dropdown__list {
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .dp-nav-dropdown__item {
+    margin: 0;
+    padding: 0;
+  }
+
+  .dp-nav-dropdown__link {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    color: #e2e8f0 !important;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .dp-nav-dropdown__link:hover,
+  .dp-nav-dropdown__link:focus-visible {
+    background-color: rgba(34, 197, 94, 0.14);
+    color: #4ade80 !important;
+    outline: none;
+  }
+
+  .dp-nav-dropdown__link--active {
+    background-color: rgba(34, 197, 94, 0.18);
+    color: #22c55e !important;
+    font-weight: 600;
+  }
+}
+
+
