@@ -48,9 +48,10 @@ Enable the required APIs, create a dataset and Cloud Resource Connection in the 
 
 ```bash
 export PROJECT_ID="$(gcloud config get-value project)"
-export DATASET_ID="pmle_lab"
+export DATASET_ID="pmle_gemini_tuning_lab"
 export LOCATION="US"
 export CONNECTION_ID="gemini_conn"
+export CREATED_DATASET="false"
 
 gcloud services enable \
   bigquery.googleapis.com \
@@ -58,7 +59,13 @@ gcloud services enable \
   aiplatform.googleapis.com \
   --project="$PROJECT_ID"
 
-bq mk --dataset --location="$LOCATION" "$PROJECT_ID:$DATASET_ID" 2>/dev/null || true
+if bq show --dataset "$PROJECT_ID:$DATASET_ID" >/dev/null 2>&1; then
+  echo "Dataset $PROJECT_ID:$DATASET_ID already exists. Choose a different DATASET_ID to avoid modifying existing data." >&2
+  false
+else
+  bq mk --dataset --location="$LOCATION" "$PROJECT_ID:$DATASET_ID"
+  export CREATED_DATASET="true"
+fi
 
 bq mk --connection \
   --location="$LOCATION" \
@@ -84,7 +91,7 @@ bq query \
   --project_id="$PROJECT_ID" \
   --location="$LOCATION" \
   --use_legacy_sql=false <<'SQL'
-CREATE OR REPLACE MODEL `pmle_lab.gemini_remote`
+CREATE OR REPLACE MODEL `pmle_gemini_tuning_lab.gemini_remote`
 REMOTE WITH CONNECTION `us.gemini_conn`
 OPTIONS (
   ENDPOINT = 'gemini-2.5-flash'
@@ -101,10 +108,10 @@ bq query \
   --use_legacy_sql=false <<'SQL'
 SELECT
   prompt,
-  ml_generate_text_result AS classification
+  result AS classification
 FROM
   AI.GENERATE_TEXT(
-    MODEL `pmle_lab.gemini_remote`,
+    MODEL `pmle_gemini_tuning_lab.gemini_remote`,
     (
       SELECT
         'Classify this ticket into Billing, Access, or Bug: User cannot reset password.' AS prompt
@@ -130,7 +137,7 @@ bq query \
   --project_id="$PROJECT_ID" \
   --location="$LOCATION" \
   --use_legacy_sql=false <<'SQL'
-CREATE OR REPLACE TABLE `pmle_lab.support_tuning_data` AS
+CREATE OR REPLACE TABLE `pmle_gemini_tuning_lab.support_tuning_data` AS
 SELECT prompt, label FROM UNNEST([
   STRUCT('Classify ticket: Invoice charged twice' AS prompt, 'Billing' AS label),
   STRUCT('Classify ticket: Need VAT receipt PDF' AS prompt, 'Billing' AS label),
@@ -152,33 +159,36 @@ SQL
 
 ### Step 2 — Train the fine-tuned Gemini model
 
-Use `CREATE OR REPLACE MODEL` with `PROMPT_COL`, `INPUT_LABEL_COLS`, and `DATA_SPLIT_METHOD`:
+Use `CREATE OR REPLACE MODEL` with `PROMPT_COL`, `INPUT_LABEL_COLS`, and `DATA_SPLIT_METHOD = 'RANDOM'`:
+
+!!! note "Why `RANDOM` instead of `AUTO_SPLIT` here"
+    BigQuery ML's default `AUTO_SPLIT` uses **all** rows for training when a dataset has fewer than 500 rows. Setting `DATA_SPLIT_METHOD = 'RANDOM'` with `DATA_SPLIT_EVAL_FRACTION = 0.2` forces a held-out evaluation split for this 14-row teaching example so `ML.EVALUATE` has unseen rows to score. Because the split is tiny, treat the evaluation output as illustrative rather than statistically reliable.
 
 ```bash
 bq query \
   --project_id="$PROJECT_ID" \
   --location="$LOCATION" \
   --use_legacy_sql=false <<'SQL'
-CREATE OR REPLACE MODEL `pmle_lab.gemini_support_tuned`
+CREATE OR REPLACE MODEL `pmle_gemini_tuning_lab.gemini_support_tuned`
 REMOTE WITH CONNECTION `us.gemini_conn`
 OPTIONS (
   ENDPOINT = 'gemini-2.5-flash',
   PROMPT_COL = 'prompt',
   INPUT_LABEL_COLS = ['label'],
-  DATA_SPLIT_METHOD = 'AUTO_SPLIT',
+  DATA_SPLIT_METHOD = 'RANDOM',
   DATA_SPLIT_EVAL_FRACTION = 0.2
 ) AS
 SELECT
   prompt,
   label
 FROM
-  `pmle_lab.support_tuning_data`;
+  `pmle_gemini_tuning_lab.support_tuning_data`;
 SQL
 ```
 
 ### Step 3 — Evaluate and invoke the tuned model
 
-Evaluate the fine-tuned model on the held-out evaluation split:
+Evaluate the fine-tuned model on the held-out `RANDOM` evaluation split:
 
 ```bash
 bq query \
@@ -186,7 +196,7 @@ bq query \
   --location="$LOCATION" \
   --use_legacy_sql=false <<'SQL'
 SELECT *
-FROM ML.EVALUATE(MODEL `pmle_lab.gemini_support_tuned`);
+FROM ML.EVALUATE(MODEL `pmle_gemini_tuning_lab.gemini_support_tuned`);
 SQL
 ```
 
@@ -199,10 +209,10 @@ bq query \
   --use_legacy_sql=false <<'SQL'
 SELECT
   prompt,
-  ml_generate_text_result AS predicted_category
+  result AS predicted_category
 FROM
   AI.GENERATE_TEXT(
-    MODEL `pmle_lab.gemini_support_tuned`,
+    MODEL `pmle_gemini_tuning_lab.gemini_support_tuned`,
     (
       SELECT 'Classify ticket: Cannot download monthly invoice' AS prompt
     ),
@@ -213,9 +223,16 @@ SQL
 
 ## 6. Cleanup
 
+Only delete the dataset if this tutorial created it (`CREATED_DATASET="true"`):
+
 ```bash
 bq rm --connection --location="$LOCATION" "$PROJECT_ID.$LOCATION.$CONNECTION_ID"
-bq rm -r -f -d "$PROJECT_ID:$DATASET_ID"
+
+if [ "$CREATED_DATASET" = "true" ]; then
+  bq rm -r -f -d "$PROJECT_ID:$DATASET_ID"
+else
+  echo "Skipping dataset deletion because $PROJECT_ID:$DATASET_ID was not created by this run."
+fi
 ```
 
 ---

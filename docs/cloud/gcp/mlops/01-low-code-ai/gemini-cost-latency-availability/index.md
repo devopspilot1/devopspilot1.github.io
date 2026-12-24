@@ -47,7 +47,7 @@ graph TD
 
 - **Model tiering:** Route simple classification, extraction, and summarization to **`gemini-2.5-flash`** (much cheaper and faster); reserve **`gemini-2.5-pro`** for complex multi-step reasoning.
 - **Context caching:** When every request includes the same large system prompt, codebase, or PDF manual, cache that prefix so you pay a reduced rate for cached input tokens instead of reprocessing them on every call.
-- **Batch API:** For offline/non-urgent workloads (summarizing nightly logs or catalog descriptions), use asynchronous **Batch Prediction** at a lower per-token cost.
+- **Gemini Batch API:** For offline/non-urgent Gemini generation jobs (summarizing nightly logs or catalog descriptions), use the asynchronous **Gemini Batch API** at a lower per-token cost (distinct from Vertex AI / BigQuery Batch Prediction for tabular or custom models).
 - **Bound `max_output_tokens`:** Set explicit output limits and ask for concise/JSON output so the model does not generate unnecessary verbose text.
 
 ### Latency optimization
@@ -125,7 +125,7 @@ A customer-facing chatbot hits `429 Resource Exhausted` errors during peak busin
 You need to process 500,000 product descriptions overnight with no real-time user waiting. Which approach minimizes cost?
 
 - [ ] Synchronous online streaming on `gemini-2.5-pro`
-- [x] Asynchronous Batch Prediction with a Flash-tier model
+- [x] Asynchronous Gemini Batch API with a Flash-tier model
 - [ ] Self-deploying 100 GPUs manually
 - [ ] Increasing `top_k`
 </quiz>
@@ -138,7 +138,7 @@ Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md).
 
 ## What to remember for the exam
 
-1. **Cost:** Model tiering (`Flash` vs `Pro`), **Context Caching** for repeated prefixes, **Batch Prediction** for offline jobs, and bounded `max_output_tokens`.
+1. **Cost:** Model tiering (`Flash` vs `Pro`), **Context Caching** for repeated prefixes, **Gemini Batch API** for offline LLM jobs, and bounded `max_output_tokens`.
 2. **Latency:** **Streaming**, Flash-tier models, and shorter prompts/outputs.
 3. **Availability:** **Provisioned Throughput** reserves dedicated capacity for predictable traffic (subject to eligibility/terms), paired with **multi-region failover** and **exponential backoff with jitter**.
 

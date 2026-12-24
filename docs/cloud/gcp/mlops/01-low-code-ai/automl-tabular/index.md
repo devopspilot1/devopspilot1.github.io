@@ -96,12 +96,23 @@ model = job.run(
 
 ### Chronological (Timestamp-Based) Splitting
 
-For time-ordered business data (such as daily orders, fraud events, or churn records), **random splitting leaks future patterns into training**. Instead, pass `timestamp_split_column_name` so AutoML trains on older rows, validates on middle rows, and tests on the newest rows:
+For time-ordered business data (such as daily orders, fraud events, or churn records), **random splitting leaks future patterns into training**. Because the Iris dataset above does not have a timestamp column, this separate example uses a churn dataset (`YOUR_PROJECT_ID.churn_lab.customer_churn`) containing `customer_id`, `monthly_spend`, `event_timestamp` (RFC 3339 UTC, e.g., `"2026-06-01T00:00:00Z"`), and `churned`:
 
 ```python
-# Requires a timestamp column formatted in RFC 3339 UTC (e.g., "2026-06-01T00:00:00Z")
-model = job.run(
-    dataset=dataset,
+# Separate dataset with a timestamp column and churned label
+churn_dataset = aiplatform.TabularDataset.create(
+    display_name="customer-churn-tabular",
+    bq_source="bq://YOUR_PROJECT_ID.churn_lab.customer_churn",
+)
+
+churn_job = aiplatform.AutoMLTabularTrainingJob(
+    display_name="churn-automl-chronological-job",
+    optimization_prediction_type="classification",
+    optimization_objective="minimize-log-loss",
+)
+
+churn_model = churn_job.run(
+    dataset=churn_dataset,
     target_column="churned",
     timestamp_split_column_name="event_timestamp",
     training_fraction_split=0.8,
