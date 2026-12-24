@@ -296,9 +296,13 @@ Now combine the concepts in one small project. The Iris dataset contains measure
 
 This is a local learning exercise using scikit-learn. It builds intuition before the Google Cloud BigQuery ML lab; it does not create any Google Cloud resources.
 
+!!! tip "Before You Start"
+    Make sure `scikit-learn` is installed (`pip install scikit-learn`), then create and run each self-contained script below in your terminal.
+
 ### Step 1 — Load and inspect the dataset
 
-```python
+```bash
+[labuser@container ~]$ cat > step1_load.py << 'EOF'
 from sklearn.datasets import load_iris
 
 iris = load_iris()
@@ -308,6 +312,13 @@ print("Species:", iris.target_names)
 print("Number of rows:", len(iris.data))
 print("First row:", iris.data[0])
 print("First label:", iris.target_names[iris.target[0]])
+EOF
+[labuser@container ~]$ python3 step1_load.py
+Features: ['sepal length (cm)', 'sepal width (cm)', 'petal length (cm)', 'petal width (cm)']
+Species: ['setosa' 'versicolor' 'virginica']
+Number of rows: 150
+First row: [5.1 3.5 1.4 0.2]
+First label: setosa
 ```
 
 What to notice:
@@ -319,20 +330,34 @@ What to notice:
 
 ### Step 2 — Separate features and labels
 
-```python
+```bash
+[labuser@container ~]$ cat > step2_features.py << 'EOF'
+from sklearn.datasets import load_iris
+
+iris = load_iris()
 X = iris.data
 y = iris.target
 
 print("Feature matrix shape:", X.shape)
 print("Label array shape:", y.shape)
+EOF
+[labuser@container ~]$ python3 step2_features.py
+Feature matrix shape: (150, 4)
+Label array shape: (150,)
 ```
 
 `X` contains the input measurements. `y` contains the answer the model should learn to predict.
 
 ### Step 3 — Split training and test data
 
-```python
+```bash
+[labuser@container ~]$ cat > step3_split.py << 'EOF'
+from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
+
+iris = load_iris()
+X = iris.data
+y = iris.target
 
 X_train, X_test, y_train, y_test = train_test_split(
     X,
@@ -344,16 +369,32 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 print("Training rows:", len(X_train))
 print("Test rows:", len(X_test))
+EOF
+[labuser@container ~]$ python3 step3_split.py
+Training rows: 120
+Test rows: 30
 ```
 
 The model trains on the training rows. The test rows are held back until evaluation. `stratify=y` keeps the class proportions similar in both sets.
 
 ### Step 4 — Train a simple classification model
 
-```python
+```bash
+[labuser@container ~]$ cat > step4_train.py << 'EOF'
+from sklearn.datasets import load_iris
 from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+
+iris = load_iris()
+X_train, X_test, y_train, y_test = train_test_split(
+    iris.data,
+    iris.target,
+    test_size=0.2,
+    random_state=42,
+    stratify=iris.target,
+)
 
 model = make_pipeline(
     StandardScaler(),
@@ -362,18 +403,42 @@ model = make_pipeline(
 
 model.fit(X_train, y_train)
 print("Training complete")
+EOF
+[labuser@container ~]$ python3 step4_train.py
+Training complete
 ```
 
 The pipeline scales the measurements and then trains logistic regression. Logistic regression is a classification algorithm despite the word "regression" in its name.
 
 ### Step 5 — Evaluate the model on test data
 
-```python
+```bash
+[labuser@container ~]$ cat > step5_evaluate.py << 'EOF'
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
     confusion_matrix,
 )
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+iris = load_iris()
+X_train, X_test, y_train, y_test = train_test_split(
+    iris.data,
+    iris.target,
+    test_size=0.2,
+    random_state=42,
+    stratify=iris.target,
+)
+
+model = make_pipeline(
+    StandardScaler(),
+    LogisticRegression(max_iter=500),
+)
+model.fit(X_train, y_train)
 
 predictions = model.predict(X_test)
 
@@ -382,13 +447,54 @@ print("\nConfusion matrix:")
 print(confusion_matrix(y_test, predictions))
 print("\nClassification report:")
 print(classification_report(y_test, predictions, target_names=iris.target_names))
+EOF
+[labuser@container ~]$ python3 step5_evaluate.py
+Accuracy: 0.9333333333333333
+
+Confusion matrix:
+[[10  0  0]
+ [ 0  9  1]
+ [ 0  1  9]]
+
+Classification report:
+              precision    recall  f1-score   support
+
+      setosa       1.00      1.00      1.00        10
+  versicolor       0.90      0.90      0.90        10
+   virginica       0.90      0.90      0.90        10
+
+    accuracy                           0.93        30
+   macro avg       0.93      0.93      0.93        30
+weighted avg       0.93      0.93      0.93        30
 ```
 
 Your output reports how the model performed on the held-out test examples. Exact results can vary if you change the split or model settings. Do not treat one small dataset's score as proof that the model will work equally well in production.
 
 ### Step 6 — Predict a new flower
 
-```python
+```bash
+[labuser@container ~]$ cat > step6_predict.py << 'EOF'
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+iris = load_iris()
+X_train, X_test, y_train, y_test = train_test_split(
+    iris.data,
+    iris.target,
+    test_size=0.2,
+    random_state=42,
+    stratify=iris.target,
+)
+
+model = make_pipeline(
+    StandardScaler(),
+    LogisticRegression(max_iter=500),
+)
+model.fit(X_train, y_train)
+
 new_flower = [[5.1, 3.5, 1.4, 0.2]]
 
 predicted_class = model.predict(new_flower)[0]
@@ -398,6 +504,13 @@ print("Predicted species:", iris.target_names[predicted_class])
 print("Class probabilities:")
 for species, probability in zip(iris.target_names, probabilities):
     print(f"{species}: {probability:.3f}")
+EOF
+[labuser@container ~]$ python3 step6_predict.py
+Predicted species: setosa
+Class probabilities:
+setosa: 0.981
+versicolor: 0.019
+virginica: 0.000
 ```
 
 The model returns a predicted species and a probability estimate for each class. These probabilities are model outputs, not guarantees.
