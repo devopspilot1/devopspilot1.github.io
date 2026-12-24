@@ -302,7 +302,7 @@ This is a local learning exercise using scikit-learn. It builds intuition before
 ### Step 1 — Load and inspect the dataset
 
 ```bash
-[labuser@container ~]$ cat > step1_load.py << 'EOF'
+cat > step1_load.py << 'EOF'
 from sklearn.datasets import load_iris
 
 iris = load_iris()
@@ -313,7 +313,12 @@ print("Number of rows:", len(iris.data))
 print("First row:", iris.data[0])
 print("First label:", iris.target_names[iris.target[0]])
 EOF
-[labuser@container ~]$ python3 step1_load.py
+python3 step1_load.py
+```
+
+**Output:**
+
+```text
 Features: ['sepal length (cm)', 'sepal width (cm)', 'petal length (cm)', 'petal width (cm)']
 Species: ['setosa' 'versicolor' 'virginica']
 Number of rows: 150
@@ -331,7 +336,7 @@ What to notice:
 ### Step 2 — Separate features and labels
 
 ```bash
-[labuser@container ~]$ cat > step2_features.py << 'EOF'
+cat > step2_features.py << 'EOF'
 from sklearn.datasets import load_iris
 
 iris = load_iris()
@@ -341,7 +346,12 @@ y = iris.target
 print("Feature matrix shape:", X.shape)
 print("Label array shape:", y.shape)
 EOF
-[labuser@container ~]$ python3 step2_features.py
+python3 step2_features.py
+```
+
+**Output:**
+
+```text
 Feature matrix shape: (150, 4)
 Label array shape: (150,)
 ```
@@ -351,7 +361,7 @@ Label array shape: (150,)
 ### Step 3 — Split training and test data
 
 ```bash
-[labuser@container ~]$ cat > step3_split.py << 'EOF'
+cat > step3_split.py << 'EOF'
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 
@@ -370,7 +380,12 @@ X_train, X_test, y_train, y_test = train_test_split(
 print("Training rows:", len(X_train))
 print("Test rows:", len(X_test))
 EOF
-[labuser@container ~]$ python3 step3_split.py
+python3 step3_split.py
+```
+
+**Output:**
+
+```text
 Training rows: 120
 Test rows: 30
 ```
@@ -380,7 +395,7 @@ The model trains on the training rows. The test rows are held back until evaluat
 ### Step 4 — Train a simple classification model
 
 ```bash
-[labuser@container ~]$ cat > step4_train.py << 'EOF'
+cat > step4_train.py << 'EOF'
 from sklearn.datasets import load_iris
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
@@ -404,7 +419,12 @@ model = make_pipeline(
 model.fit(X_train, y_train)
 print("Training complete")
 EOF
-[labuser@container ~]$ python3 step4_train.py
+python3 step4_train.py
+```
+
+**Output:**
+
+```text
 Training complete
 ```
 
@@ -413,7 +433,7 @@ The pipeline scales the measurements and then trains logistic regression. Logist
 ### Step 5 — Evaluate the model on test data
 
 ```bash
-[labuser@container ~]$ cat > step5_evaluate.py << 'EOF'
+cat > step5_evaluate.py << 'EOF'
 from sklearn.datasets import load_iris
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
@@ -448,7 +468,12 @@ print(confusion_matrix(y_test, predictions))
 print("\nClassification report:")
 print(classification_report(y_test, predictions, target_names=iris.target_names))
 EOF
-[labuser@container ~]$ python3 step5_evaluate.py
+python3 step5_evaluate.py
+```
+
+**Output:**
+
+```text
 Accuracy: 0.9333333333333333
 
 Confusion matrix:
@@ -473,7 +498,7 @@ Your output reports how the model performed on the held-out test examples. Exact
 ### Step 6 — Predict a new flower
 
 ```bash
-[labuser@container ~]$ cat > step6_predict.py << 'EOF'
+cat > step6_predict.py << 'EOF'
 from sklearn.datasets import load_iris
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
@@ -505,7 +530,12 @@ print("Class probabilities:")
 for species, probability in zip(iris.target_names, probabilities):
     print(f"{species}: {probability:.3f}")
 EOF
-[labuser@container ~]$ python3 step6_predict.py
+python3 step6_predict.py
+```
+
+**Output:**
+
+```text
 Predicted species: setosa
 Class probabilities:
 setosa: 0.981
