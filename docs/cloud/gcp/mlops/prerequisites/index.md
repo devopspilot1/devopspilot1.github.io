@@ -560,63 +560,87 @@ The model returns a predicted species and a probability estimate for each class.
 | Evaluation | `model.predict()` and metrics |
 | Inference | Predicting `new_flower` |
 
-### Hands-on regression example: predict house prices
+### Hands-on regression example: predict disease progression
 
-In the Iris example, the model predicted a **category** (classification). In **regression**, the model predicts a **number** — such as a house price in thousands of dollars (`$k`) from square footage and bedroom count — and is evaluated with error metrics like **MAE** and **RMSE** instead of accuracy.
+In the Iris example, the model predicted a **category** (classification). In **regression**, the model predicts a **number**. Just like `load_iris()`, `scikit-learn` includes a built-in regression dataset called `load_diabetes()` (442 patients, 10 health measurements, and a numeric disease progression score).
+
+#### Regression Step 1 — Train and evaluate on test data
 
 ```bash
-cat > house_regression.py << 'EOF'
+cat > diabetes_evaluate.py << 'EOF'
 import math
+from sklearn.datasets import load_diabetes
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
-# Features: [square_feet, bedrooms] -> Label: price in $1000s
-X = [
-    [850, 1], [950, 2], [1100, 2], [1250, 2],
-    [1400, 3], [1550, 3], [1700, 3], [1900, 4],
-    [2100, 4], [2350, 4], [2600, 5], [2900, 5],
-]
-y = [180, 210, 240, 265, 310, 335, 365, 420, 455, 505, 560, 620]
-
+diabetes = load_diabetes()
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.25, random_state=42
+    diabetes.data, diabetes.target, test_size=0.2, random_state=42
 )
 
-model = LinearRegression()
+model = make_pipeline(StandardScaler(), LinearRegression())
 model.fit(X_train, y_train)
 
 predictions = model.predict(X_test)
-mae = mean_absolute_error(y_test, predictions)
-rmse = math.sqrt(mean_squared_error(y_test, predictions))
 
-print("Actual prices ($k):   ", y_test)
-print("Predicted prices ($k):", [round(float(p), 1) for p in predictions])
-print(f"MAE:  ${mae:.1f}k")
-print(f"RMSE: ${rmse:.1f}k")
-
-new_house = [[1600, 3]]
-predicted_price = model.predict(new_house)[0]
-print(f"Predicted price for 1600 sq ft, 3 bed: ${predicted_price:.1f}k")
+print("First 3 actual values:   ", [round(float(v), 1) for v in y_test[:3]])
+print("First 3 predicted values:", [round(float(v), 1) for v in predictions[:3]])
+print(f"MAE:  {mean_absolute_error(y_test, predictions):.1f}")
+print(f"RMSE: {math.sqrt(mean_squared_error(y_test, predictions)):.1f}")
 EOF
-python3 house_regression.py
+python3 diabetes_evaluate.py
 ```
 
 **Output:**
 
 ```text
-Actual prices ($k):    [560, 505, 180]
-Predicted prices ($k): [564.4, 501.5, 174.9]
-MAE:  $4.4k
-RMSE: $4.4k
-Predicted price for 1600 sq ft, 3 bed: $346.7k
+First 3 actual values:    [219.0, 70.0, 202.0]
+First 3 predicted values: [139.5, 179.5, 134.0]
+MAE:  42.8
+RMSE: 53.9
+```
+
+#### Regression Step 2 — Predict for a new patient (not from the dataset)
+
+```bash
+cat > diabetes_predict.py << 'EOF'
+from sklearn.datasets import load_diabetes
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+diabetes = load_diabetes()
+X_train, X_test, y_train, y_test = train_test_split(
+    diabetes.data, diabetes.target, test_size=0.2, random_state=42
+)
+
+model = make_pipeline(StandardScaler(), LinearRegression())
+model.fit(X_train, y_train)
+
+# Brand-new patient measurements (not in the training or test dataset)
+new_patient = [[0.02, 0.05, 0.06, 0.03, -0.02, -0.01, -0.03, 0.01, 0.04, 0.02]]
+predicted_score = model.predict(new_patient)[0]
+print(f"Predicted progression score for new patient: {predicted_score:.1f}")
+EOF
+python3 diabetes_predict.py
+```
+
+**Output:**
+
+```text
+Predicted progression score for new patient: 224.7
 ```
 
 What to notice:
 
-- The label `y` is a continuous number (`180`, `210`, ...) rather than a class name.
-- `LinearRegression()` fits a line/plane through the training points instead of separating classes.
-- Evaluation uses **MAE** and **RMSE** (how far predictions are from actual numbers) rather than accuracy.
+- `load_diabetes()` is built into `scikit-learn` (no download needed), and its features are already mean-centered and scaled.
+- The label `diabetes.target` is a continuous number (`219.0`, `70.0`, ...) rather than a category name.
+- `diabetes_evaluate.py` checks accuracy on held-out test rows using **MAE** (`42.8`) and **RMSE** (`53.9`).
+- `diabetes_predict.py` predicts a score for `new_patient`, a brand-new input not in the training or test dataset.
 
 ## 9. How these basics map to Google Cloud
 

@@ -1,6 +1,6 @@
 ---
 title: "Fine-Tune and Invoke Gemini Models Using BigQuery"
-description: "Connect BigQuery to remote Gemini foundation models using ML.GENERATE_TEXT and supervised fine-tuning for PMLE Objective 1.1."
+description: "Connect BigQuery to remote Gemini models using AI.GENERATE_TEXT and run end-to-end supervised fine-tuning in SQL for PMLE Objective 1.1."
 ---
 
 # Fine-Tune and Invoke Gemini Models Using BigQuery
@@ -18,34 +18,37 @@ When your text data (support tickets, product reviews, logs, descriptions) alrea
 
 BigQuery ML lets you:
 
-1. Create a **Cloud Resource Connection** linking BigQuery to Gemini / Agent Platform.
+1. Create a **Cloud Resource Connection** linking BigQuery to Vertex AI / Gemini.
 2. Register a **remote model** (`REMOTE WITH CONNECTION`) pointing to a Gemini endpoint.
-3. Run **`ML.GENERATE_TEXT`** directly in SQL to summarize, classify, or extract structured fields — or **fine-tune** a Gemini model on labeled `(prompt, output)` rows stored in a BigQuery table.
+3. Run **`AI.GENERATE_TEXT`** directly in SQL to summarize, classify, or extract structured fields.
+4. Run **supervised fine-tuning** directly in SQL (`CREATE OR REPLACE MODEL ... AS SELECT ...`) on labeled `(prompt, label)` rows, then evaluate and invoke the tuned model.
 
 ## 2. Architecture
 
 ```mermaid
 graph TD
-    A["BigQuery Table (Text Rows)"] --> B["BigQuery Cloud Resource Connection"]
+    A["BigQuery Table (Prompts & Labels)"] --> B["Cloud Resource Connection"]
     B --> C["Remote Gemini Model"]
-    C --> D["ML.GENERATE_TEXT / Fine-Tuned Model"]
-    D --> E["BigQuery Results Table"]
+    C --> D["AI.GENERATE_TEXT (Zero-Shot / Few-Shot)"]
+    C --> E["CREATE MODEL (Supervised Tuning)"]
+    E --> F["ML.EVALUATE & AI.GENERATE_TEXT"]
 
     classDef storage fill:#fce7f3,stroke:#f9a8d4,color:#831843
     classDef gateway fill:#ede9fe,stroke:#a78bfa,color:#3b1f6e
     classDef service fill:#dcfce7,stroke:#86efac,color:#14532d
 
-    class A,E storage
+    class A storage
     class B gateway
-    class C,D service
+    class C,D,E,F service
 ```
 
 ## 3. Set up the Cloud Resource Connection
 
-Enable the BigQuery Connection and AI Platform APIs, then create a connection in the same region as your dataset:
+Enable the required APIs, create a dataset and Cloud Resource Connection in the same region, and grant the connection's service account `roles/aiplatform.user`:
 
 ```bash
 export PROJECT_ID="$(gcloud config get-value project)"
+export DATASET_ID="pmle_lab"
 export LOCATION="US"
 export CONNECTION_ID="gemini_conn"
 
@@ -55,14 +58,14 @@ gcloud services enable \
   aiplatform.googleapis.com \
   --project="$PROJECT_ID"
 
+bq mk --dataset --location="$LOCATION" "$PROJECT_ID:$DATASET_ID" 2>/dev/null || true
+
 bq mk --connection \
   --location="$LOCATION" \
   --project_id="$PROJECT_ID" \
   --connection_type=CLOUD_RESOURCE \
   "$CONNECTION_ID"
 ```
-
-Inspect the connection's service account and grant it the **Vertex AI User** (`roles/aiplatform.user`) role so BigQuery can invoke Gemini on your behalf:
 
 ```bash
 export CONN_SA="$(bq show --format=prettyjson --connection "$PROJECT_ID.$LOCATION.$CONNECTION_ID" | python3 -c 'import json,sys; print(json.load(sys.stdin)["cloudResource"]["serviceAccountId"])')"
@@ -72,7 +75,7 @@ gcloud projects add-iam-policy-binding "$PROJECT_ID" \
   --role="roles/aiplatform.user"
 ```
 
-## 4. Register a remote Gemini model and run `ML.GENERATE_TEXT`
+## 4. Register a remote Gemini model and run `AI.GENERATE_TEXT`
 
 Create the remote model in BigQuery ML:
 
@@ -89,7 +92,7 @@ OPTIONS (
 SQL
 ```
 
-Invoke `ML.GENERATE_TEXT` on rows in a BigQuery table:
+Invoke **`AI.GENERATE_TEXT`** (the current recommended BigQuery generative AI function with simplified output columns; `ML.GENERATE_TEXT` remains supported as the older compatible alternative):
 
 ```bash
 bq query \
@@ -97,42 +100,122 @@ bq query \
   --location="$LOCATION" \
   --use_legacy_sql=false <<'SQL'
 SELECT
-  ml_generate_text_llm_result AS summary
+  prompt,
+  ml_generate_text_result AS classification
 FROM
-  ML.GENERATE_TEXT(
+  AI.GENERATE_TEXT(
     MODEL `pmle_lab.gemini_remote`,
     (
       SELECT
-        CONCAT('Classify sentiment (Positive, Neutral, Negative) in one word: ', review_text) AS prompt
-      FROM
-        `pmle_lab.customer_reviews`
-      LIMIT 10
+        'Classify this ticket into Billing, Access, or Bug: User cannot reset password.' AS prompt
     ),
     STRUCT(
       0.2 AS temperature,
-      64 AS max_output_tokens,
-      TRUE AS flatten_json_output
+      64 AS max_output_tokens
     )
   );
 SQL
 ```
 
-- `flatten_json_output = TRUE` extracts `ml_generate_text_llm_result` directly as a readable string column instead of raw JSON.
+## 5. End-to-end supervised fine-tuning in SQL
 
-## 5. Supervised fine-tuning with BigQuery data
+Start with **prompt engineering** and **few-shot examples** first. When you need consistent domain formatting, tone, or higher accuracy on specialized inputs, run **supervised fine-tuning** directly in BigQuery ML.
 
-When zero-shot prompting is not consistent enough for your domain format or tone, you can **fine-tune** Gemini using labeled examples (`input_text` / `output_text`) in BigQuery:
+### Step 1 — Create a labeled training table
 
-- **When to prompt vs. fine-tune:**
-  - Start with **prompt engineering** + **few-shot examples** (fastest, no training cost).
-  - Use **supervised fine-tuning** when you have hundreds of high-quality `(prompt, expected_output)` examples and need consistent formatting, domain style, or higher task accuracy.
-- In BigQuery ML / Agent Platform, supervised tuning uses your BigQuery table (or GCS JSONL export) as the training dataset and produces a tuned Gemini endpoint you can call via `ENDPOINT` in `CREATE MODEL` or the Gemini SDK.
+BigQuery ML requires at least **10 training rows after data splitting** (check the current Gemini supervised tuning documentation for model-specific dataset recommendations). Create a small sample table with `prompt` and `label` columns:
+
+```bash
+bq query \
+  --project_id="$PROJECT_ID" \
+  --location="$LOCATION" \
+  --use_legacy_sql=false <<'SQL'
+CREATE OR REPLACE TABLE `pmle_lab.support_tuning_data` AS
+SELECT prompt, label FROM UNNEST([
+  STRUCT('Classify ticket: Invoice charged twice' AS prompt, 'Billing' AS label),
+  STRUCT('Classify ticket: Need VAT receipt PDF' AS prompt, 'Billing' AS label),
+  STRUCT('Classify ticket: Refund status for order 44' AS prompt, 'Billing' AS label),
+  STRUCT('Classify ticket: Credit card declined' AS prompt, 'Billing' AS label),
+  STRUCT('Classify ticket: SSO login returns 403' AS prompt, 'Access' AS label),
+  STRUCT('Classify ticket: Cannot reset MFA token' AS prompt, 'Access' AS label),
+  STRUCT('Classify ticket: Need IAM role for BigQuery' AS prompt, 'Access' AS label),
+  STRUCT('Classify ticket: API key expired error' AS prompt, 'Access' AS label),
+  STRUCT('Classify ticket: Page crashes on submit' AS prompt, 'Bug' AS label),
+  STRUCT('Classify ticket: Export CSV button unresponsive' AS prompt, 'Bug' AS label),
+  STRUCT('Classify ticket: Search filter returns 500' AS prompt, 'Bug' AS label),
+  STRUCT('Classify ticket: Chart labels overlap on mobile' AS prompt, 'Bug' AS label),
+  STRUCT('Classify ticket: Webhook retries infinitely' AS prompt, 'Bug' AS label),
+  STRUCT('Classify ticket: Dashboard timeout after 30s' AS prompt, 'Bug' AS label)
+]);
+SQL
+```
+
+### Step 2 — Train the fine-tuned Gemini model
+
+Use `CREATE OR REPLACE MODEL` with `PROMPT_COL`, `INPUT_LABEL_COLS`, and `DATA_SPLIT_METHOD`:
+
+```bash
+bq query \
+  --project_id="$PROJECT_ID" \
+  --location="$LOCATION" \
+  --use_legacy_sql=false <<'SQL'
+CREATE OR REPLACE MODEL `pmle_lab.gemini_support_tuned`
+REMOTE WITH CONNECTION `us.gemini_conn`
+OPTIONS (
+  ENDPOINT = 'gemini-2.5-flash',
+  PROMPT_COL = 'prompt',
+  INPUT_LABEL_COLS = ['label'],
+  DATA_SPLIT_METHOD = 'AUTO_SPLIT',
+  DATA_SPLIT_EVAL_FRACTION = 0.2
+) AS
+SELECT
+  prompt,
+  label
+FROM
+  `pmle_lab.support_tuning_data`;
+SQL
+```
+
+### Step 3 — Evaluate and invoke the tuned model
+
+Evaluate the fine-tuned model on the held-out evaluation split:
+
+```bash
+bq query \
+  --project_id="$PROJECT_ID" \
+  --location="$LOCATION" \
+  --use_legacy_sql=false <<'SQL'
+SELECT *
+FROM ML.EVALUATE(MODEL `pmle_lab.gemini_support_tuned`);
+SQL
+```
+
+Generate predictions using the fine-tuned model with `AI.GENERATE_TEXT`:
+
+```bash
+bq query \
+  --project_id="$PROJECT_ID" \
+  --location="$LOCATION" \
+  --use_legacy_sql=false <<'SQL'
+SELECT
+  prompt,
+  ml_generate_text_result AS predicted_category
+FROM
+  AI.GENERATE_TEXT(
+    MODEL `pmle_lab.gemini_support_tuned`,
+    (
+      SELECT 'Classify ticket: Cannot download monthly invoice' AS prompt
+    ),
+    STRUCT(0.0 AS temperature, 16 AS max_output_tokens)
+  );
+SQL
+```
 
 ## 6. Cleanup
 
 ```bash
 bq rm --connection --location="$LOCATION" "$PROJECT_ID.$LOCATION.$CONNECTION_ID"
-bq rm -r -f -d "$PROJECT_ID:pmle_lab"
+bq rm -r -f -d "$PROJECT_ID:$DATASET_ID"
 ```
 
 ---
@@ -142,30 +225,30 @@ bq rm -r -f -d "$PROJECT_ID:pmle_lab"
 <quiz>
 ### Question 1
 
-What is required in BigQuery before creating a `REMOTE WITH CONNECTION` model that calls Gemini?
+Which BigQuery ML options identify the input prompt and expected output columns during Gemini supervised fine-tuning?
 
-- [ ] Exporting all tables to CSV on a local laptop
-- [x] A Cloud Resource Connection whose service account has `roles/aiplatform.user`
-- [ ] A Cloud SQL instance
-- [ ] Switching `MODEL_TYPE` to `KMEANS`
+- [ ] `TIME_SERIES_TIMESTAMP_COL` and `TIME_SERIES_DATA_COL`
+- [x] `PROMPT_COL` and `INPUT_LABEL_COLS`
+- [ ] `NUM_CLUSTERS` and `STANDARDIZE_FEATURES`
+- [ ] `L1_REG` and `L2_REG`
 
 ### Question 2
 
-Which BigQuery ML function runs a Gemini prompt across rows of a BigQuery table?
+Which BigQuery SQL function is currently recommended for generating text with a remote Gemini model?
 
 - [ ] `ML.FORECAST`
 - [ ] `ML.FEATURE_INFO`
-- [x] `ML.GENERATE_TEXT`
+- [x] `AI.GENERATE_TEXT` (with `ML.GENERATE_TEXT` as the older compatible alternative)
 - [ ] `ML.CENTROIDS`
 
 ### Question 3
 
-When should you try prompt engineering before fine-tuning Gemini?
+What is the minimum number of training rows required after data splitting for Gemini supervised fine-tuning in BigQuery ML?
 
-- [x] Always — start with prompting/few-shot examples first, and fine-tune only if you need more consistent domain behavior or format
-- [ ] Never — fine-tuning is always required before prompting
-- [ ] Only for `KMEANS` clustering
-- [ ] Only when there is no text data
+- [ ] At least 1 row
+- [x] At least 10 training rows after splitting
+- [ ] At least 100,000 rows
+- [ ] No training rows are required
 </quiz>
 
 ---
@@ -176,9 +259,9 @@ Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md).
 
 ## What to remember for the exam
 
-1. BigQuery remote models (`REMOTE WITH CONNECTION`) let SQL analysts call Gemini directly on BigQuery tables without building ETL pipelines.
-2. The BigQuery connection's service account must have `roles/aiplatform.user` (Vertex AI User).
-3. Start with prompting/few-shot examples; move to supervised fine-tuning when you need consistent output style or higher accuracy on specialized examples.
+1. BigQuery remote models (`REMOTE WITH CONNECTION`) require a Cloud Resource Connection whose service account has `roles/aiplatform.user`.
+2. Use `AI.GENERATE_TEXT` for SQL-based text generation (`ML.GENERATE_TEXT` is the older compatible function).
+3. Supervised fine-tuning in BigQuery ML uses `CREATE OR REPLACE MODEL ... OPTIONS (ENDPOINT = ..., PROMPT_COL = ..., INPUT_LABEL_COLS = ...)` and can be evaluated with `ML.EVALUATE`.
 
 ---
 

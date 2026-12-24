@@ -51,10 +51,13 @@ graph TD
 
 | Modality / Task | Google Model | Typical Use Case |
 |---|---|---|
-| Text, code, audio, PDF/video understanding | **Gemini** (`gemini-2.5-flash`, `gemini-2.5-pro`) | Summarization, RAG, structured JSON extraction, coding |
+| Text, code, audio, PDF/video understanding | **Gemini** (for example, Flash and Pro tiers) | Summarization, RAG, structured JSON extraction, coding |
 | Image generation & editing | **Imagen** | Marketing assets, product mockups, inpainting |
 | Video generation | **Veo** | Short promotional clips, storyboarding |
-| Semantic search / similarity | **Text Embedding** (`text-embedding-005`) | Vector search, clustering, RAG retrieval |
+| Semantic search / similarity | **Text Embedding** (for example, `text-embedding-005`) | Vector search, clustering, RAG retrieval |
+
+!!! note "Checking model versions, lifecycle, and regions"
+    Foundation model IDs and regional availability evolve over time, and older versions eventually reach deprecation. Before hardcoding a model ID in production, verify its **lifecycle status** (Preview, GA, or Deprecated) and **supported regions** in the Vertex AI Model Garden console or official model-versions documentation.
 
 ## 5. Invoke a MaaS model via REST / `gcloud`
 

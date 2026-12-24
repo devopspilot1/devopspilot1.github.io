@@ -94,6 +94,24 @@ model = job.run(
 )
 ```
 
+### Chronological (Timestamp-Based) Splitting
+
+For time-ordered business data (such as daily orders, fraud events, or churn records), **random splitting leaks future patterns into training**. Instead, pass `timestamp_split_column_name` so AutoML trains on older rows, validates on middle rows, and tests on the newest rows:
+
+```python
+# Requires a timestamp column formatted in RFC 3339 UTC (e.g., "2026-06-01T00:00:00Z")
+model = job.run(
+    dataset=dataset,
+    target_column="churned",
+    timestamp_split_column_name="event_timestamp",
+    training_fraction_split=0.8,
+    validation_fraction_split=0.1,
+    test_fraction_split=0.1,
+    budget_milli_node_hours=1000,
+    model_display_name="churn-automl-chronological",
+)
+```
+
 !!! warning "Cost awareness"
     AutoML Tabular training bills per node hour (minimum `1000` milli-node-hours = 1 node hour). Always set a clear budget and delete unused Endpoints after testing so idle compute does not continue billing.
 

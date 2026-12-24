@@ -58,11 +58,21 @@ graph TD
 
 ### Availability & reliability optimization
 
-- **Provisioned Throughput:** Reserve dedicated tokens-per-second capacity when you have strict latency/SLA requirements or predictable high traffic, avoiding shared-pool `429` throttling.
+- **Provisioned Throughput:** A **capacity reservation mechanism** (subject to model/region eligibility and service terms) that reserves dedicated tokens-per-second capacity for predictable high-throughput workloads, helping avoid shared-pool `429` throttling. It is not an unconditional availability SLA on its own.
 - **Exponential backoff with jitter:** Retry transient `429` / `503` errors safely.
 - **Multi-region routing / Global endpoint:** Fail over across regions if a single regional endpoint experiences capacity constraints.
 
-## 4. Example: Streaming + bounded output with the Gen AI SDK
+## 4. Choosing the right invocation pattern
+
+| Pattern | Best workload | Cost & latency trade-off |
+|---|---|---|
+| **Synchronous (`generate_content`)** | Short responses, backend APIs needing full output at once | Pay-per-token; caller waits for full generation |
+| **Streaming (`generate_content_stream`)** | Chatbots and interactive UIs | Same token pricing; much lower perceived latency (fast TTFT) |
+| **Gemini Batch API** | Large offline/async Gemini prompt jobs (classification, summaries) | Lower per-token cost; asynchronous turnaround (not real-time) |
+| **Vertex AI / BigQuery Batch Prediction** | Bulk scoring of tabular/BigQuery/AutoML datasets | Optimized for large stored datasets, not interactive LLM chat |
+| **Provisioned Throughput** | Predictable high-volume production apps needing reserved TPS | Fixed capacity reservation commitment; reduces shared-quota `429`s |
+
+## 5. Example: Streaming + bounded output with the Gen AI SDK
 
 ```python
 from google import genai
@@ -130,7 +140,7 @@ Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md).
 
 1. **Cost:** Model tiering (`Flash` vs `Pro`), **Context Caching** for repeated prefixes, **Batch Prediction** for offline jobs, and bounded `max_output_tokens`.
 2. **Latency:** **Streaming**, Flash-tier models, and shorter prompts/outputs.
-3. **Availability:** **Provisioned Throughput** for guaranteed capacity/SLAs, plus **multi-region failover** and **exponential backoff with jitter**.
+3. **Availability:** **Provisioned Throughput** reserves dedicated capacity for predictable traffic (subject to eligibility/terms), paired with **multi-region failover** and **exponential backoff with jitter**.
 
 ---
 
