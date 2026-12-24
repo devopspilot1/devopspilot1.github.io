@@ -23,7 +23,6 @@ description: "Build, train, evaluate, and use a multiclass logistic regression m
 By the end of this lab, you will be able to:
 
 - Enable the BigQuery API and create a BigQuery dataset in the correct location.
-- Enable the BigQuery API and create a BigQuery dataset in the correct location.
 - Inspect a public BigQuery dataset using the `bq` command-line tool.
 - Train a multiclass logistic regression model with BigQuery ML SQL.
 - Evaluate classification metrics on held-out data.
@@ -71,6 +70,7 @@ You need:
 - BigQuery permissions:
   - **BigQuery User** (`roles/bigquery.user`) on the project, to create datasets and run query jobs.
   - **BigQuery Data Editor** (`roles/bigquery.dataEditor`) on the lab dataset, to create and manage BigQuery ML models.
+
 The BigQuery Data Editor role can be granted on the lab dataset rather than across the whole project. If you do not have these permissions, ask your Google Cloud administrator to grant them. Do not grant yourself additional IAM roles unless you are authorized to administer the project.
 
 Your Google Cloud CLI (`gcloud`) and BigQuery CLI (`bq`) are assumed to be installed, authenticated, and configured to use the project where you will run this lab. You do not need to initialize the CLI, sign in, or set the active project again.
@@ -439,7 +439,7 @@ Which BigQuery ML function generates predictions from a trained model?
 
 ### Want More Practice?
 
-Continue with the [DevOpsPilot quiz hub](../../../../../quiz/index.md). The certification-specific PMLE question bank will be expanded as the course grows.
+Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md). The certification-specific PMLE question bank will be expanded as the course grows.
 
 ## 14. Completion checklist
 

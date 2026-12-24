@@ -252,6 +252,7 @@ flowchart TD
 - **Training:** the model learns patterns from training examples.
 - **Validation:** data used to compare approaches or tune settings during development.
 - **Testing:** a final, held-out dataset used to estimate how well the chosen model generalizes.
+- **Evaluation:** measuring how well a trained model performs on unseen (validation or test) data using metrics such as accuracy, precision, recall, or RMSE.
 - **Prediction / inference:** using a trained model to produce an output for new input.
 - **Baseline:** a simple reference model or rule that more complex approaches should beat.
 - **Hyperparameter:** a setting chosen before or around training, such as model complexity or learning rate.
@@ -559,6 +560,64 @@ The model returns a predicted species and a probability estimate for each class.
 | Evaluation | `model.predict()` and metrics |
 | Inference | Predicting `new_flower` |
 
+### Hands-on regression example: predict house prices
+
+In the Iris example, the model predicted a **category** (classification). In **regression**, the model predicts a **number** — such as a house price in thousands of dollars (`$k`) from square footage and bedroom count — and is evaluated with error metrics like **MAE** and **RMSE** instead of accuracy.
+
+```bash
+cat > house_regression.py << 'EOF'
+import math
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+from sklearn.model_selection import train_test_split
+
+# Features: [square_feet, bedrooms] -> Label: price in $1000s
+X = [
+    [850, 1], [950, 2], [1100, 2], [1250, 2],
+    [1400, 3], [1550, 3], [1700, 3], [1900, 4],
+    [2100, 4], [2350, 4], [2600, 5], [2900, 5],
+]
+y = [180, 210, 240, 265, 310, 335, 365, 420, 455, 505, 560, 620]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+mae = mean_absolute_error(y_test, predictions)
+rmse = math.sqrt(mean_squared_error(y_test, predictions))
+
+print("Actual prices ($k):   ", y_test)
+print("Predicted prices ($k):", [round(float(p), 1) for p in predictions])
+print(f"MAE:  ${mae:.1f}k")
+print(f"RMSE: ${rmse:.1f}k")
+
+new_house = [[1600, 3]]
+predicted_price = model.predict(new_house)[0]
+print(f"Predicted price for 1600 sq ft, 3 bed: ${predicted_price:.1f}k")
+EOF
+python3 house_regression.py
+```
+
+**Output:**
+
+```text
+Actual prices ($k):    [560, 505, 180]
+Predicted prices ($k): [564.4, 501.5, 174.9]
+MAE:  $4.4k
+RMSE: $4.4k
+Predicted price for 1600 sq ft, 3 bed: $346.7k
+```
+
+What to notice:
+
+- The label `y` is a continuous number (`180`, `210`, ...) rather than a class name.
+- `LinearRegression()` fits a line/plane through the training points instead of separating classes.
+- Evaluation uses **MAE** and **RMSE** (how far predictions are from actual numbers) rather than accuracy.
+
 ## 9. How these basics map to Google Cloud
 
 The concepts do not change when you move from a laptop to Google Cloud. The tools and scale change.
@@ -609,6 +668,7 @@ If some items are unfamiliar, revisit the matching section and run the example a
 | Feature | An input column used to make a prediction |
 | Label / target | The answer the model learns to predict |
 | Training | Learning patterns from examples |
+| Evaluation | Measuring a trained model's quality on unseen data using metrics |
 | Inference | Using a trained model to predict |
 | Classification | Predicting a category |
 | Regression | Predicting a number |
