@@ -44,14 +44,20 @@ graph TD
 
 ## 3. Set up the Cloud Resource Connection
 
-Enable the required APIs, create a dataset and Cloud Resource Connection in the same region, and grant the connection's service account `roles/aiplatform.user`:
+Enable the required APIs, create a dedicated dataset and Cloud Resource Connection in the same region, and grant the connection's service account `roles/aiplatform.user`:
+
+!!! note "Run setup and cleanup in the same shell session"
+    `CREATED_DATASET` and `CREATED_CONNECTION` are exported shell variables used by Cleanup to delete only resources created by this run. Run setup and cleanup in the **same** terminal session (if you open a new session, cleanup will safely skip deleting existing resources).
 
 ```bash
+set -euo pipefail
+
 export PROJECT_ID="$(gcloud config get-value project)"
 export DATASET_ID="pmle_gemini_tuning_lab"
 export LOCATION="US"
 export CONNECTION_ID="gemini_conn"
 export CREATED_DATASET="false"
+export CREATED_CONNECTION="false"
 
 gcloud services enable \
   bigquery.googleapis.com \
@@ -61,17 +67,21 @@ gcloud services enable \
 
 if bq show --dataset "$PROJECT_ID:$DATASET_ID" >/dev/null 2>&1; then
   echo "Dataset $PROJECT_ID:$DATASET_ID already exists. Choose a different DATASET_ID to avoid modifying existing data." >&2
-  false
-else
-  bq mk --dataset --location="$LOCATION" "$PROJECT_ID:$DATASET_ID"
-  export CREATED_DATASET="true"
+  return 1 2>/dev/null || exit 1
 fi
+bq mk --dataset --location="$LOCATION" "$PROJECT_ID:$DATASET_ID"
+export CREATED_DATASET="true"
 
+if bq show --connection "$PROJECT_ID.$LOCATION.$CONNECTION_ID" >/dev/null 2>&1; then
+  echo "Connection $PROJECT_ID.$LOCATION.$CONNECTION_ID already exists. Choose a different CONNECTION_ID to avoid modifying existing resources." >&2
+  return 1 2>/dev/null || exit 1
+fi
 bq mk --connection \
   --location="$LOCATION" \
   --project_id="$PROJECT_ID" \
   --connection_type=CLOUD_RESOURCE \
   "$CONNECTION_ID"
+export CREATED_CONNECTION="true"
 ```
 
 ```bash
@@ -223,12 +233,16 @@ SQL
 
 ## 6. Cleanup
 
-Only delete the dataset if this tutorial created it (`CREATED_DATASET="true"`):
+Run cleanup in the **same shell session** as setup. Each resource is deleted only if this tutorial created it (`CREATED_CONNECTION="true"` / `CREATED_DATASET="true"`):
 
 ```bash
-bq rm --connection --location="$LOCATION" "$PROJECT_ID.$LOCATION.$CONNECTION_ID"
+if [ "${CREATED_CONNECTION:-false}" = "true" ]; then
+  bq rm --connection --location="$LOCATION" "$PROJECT_ID.$LOCATION.$CONNECTION_ID"
+else
+  echo "Skipping connection deletion because $PROJECT_ID.$LOCATION.$CONNECTION_ID was not created by this run."
+fi
 
-if [ "$CREATED_DATASET" = "true" ]; then
+if [ "${CREATED_DATASET:-false}" = "true" ]; then
   bq rm -r -f -d "$PROJECT_ID:$DATASET_ID"
 else
   echo "Skipping dataset deletion because $PROJECT_ID:$DATASET_ID was not created by this run."
