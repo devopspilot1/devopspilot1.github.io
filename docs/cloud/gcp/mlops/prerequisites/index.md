@@ -562,9 +562,43 @@ The model returns a predicted species and a probability estimate for each class.
 
 ### Hands-on regression example: predict disease progression
 
-In the Iris example, the model predicted a **category** (classification). In **regression**, the model predicts a **number**. Just like `load_iris()`, `scikit-learn` includes a built-in regression dataset called `load_diabetes()` (442 patients, 10 health measurements, and a numeric disease progression score).
+In the Iris example, the model predicted a **category** (classification). In **regression**, the model predicts a **number**. Just like `load_iris()`, `scikit-learn` includes a built-in regression dataset called `load_diabetes()`.
 
-#### Regression Step 1 — Train and evaluate on test data
+What is in the Diabetes dataset?
+
+- **442 rows:** each row represents one diabetes patient.
+- **10 features (measurements):** `age`, `sex`, `bmi` (body mass index), `bp` (average blood pressure), and six blood serum measurements (`s1` through `s6`).
+- **Pre-scaled numbers:** `scikit-learn` provides these 10 features already mean-centered and scaled around `0` (so a positive number like `+0.06` means above average, and a negative number like `-0.04` means below average).
+- **1 numeric label (target):** a quantitative measure of disease progression one year after baseline, ranging from `25.0` to `346.0` (higher means greater progression).
+
+#### Regression Step 1 — Load and inspect the dataset
+
+```bash
+cat > diabetes_load.py << 'EOF'
+from sklearn.datasets import load_diabetes
+
+diabetes = load_diabetes()
+
+print("Features:", diabetes.feature_names)
+print("Number of rows:", len(diabetes.data))
+print("First row:", [round(float(v), 4) for v in diabetes.data[0]])
+print("First label (progression score):", diabetes.target[0])
+print("Label range:", diabetes.target.min(), "to", diabetes.target.max())
+EOF
+python3 diabetes_load.py
+```
+
+**Output:**
+
+```text
+Features: ['age', 'sex', 'bmi', 'bp', 's1', 's2', 's3', 's4', 's5', 's6']
+Number of rows: 442
+First row: [0.0381, 0.0507, 0.0617, 0.0219, -0.0442, -0.0348, -0.0434, -0.0026, 0.0199, -0.0176]
+First label (progression score): 151.0
+Label range: 25.0 to 346.0
+```
+
+#### Regression Step 2 — Train and evaluate on test data
 
 ```bash
 cat > diabetes_evaluate.py << 'EOF'
@@ -603,7 +637,7 @@ MAE:  42.8
 RMSE: 53.9
 ```
 
-#### Regression Step 2 — Predict for a new patient (not from the dataset)
+#### Regression Step 3 — Predict for a new patient (not from the dataset)
 
 ```bash
 cat > diabetes_predict.py << 'EOF'
