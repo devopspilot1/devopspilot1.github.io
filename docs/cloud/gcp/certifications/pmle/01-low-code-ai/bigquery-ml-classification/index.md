@@ -89,6 +89,12 @@ Check that `PROJECT_ID` contains your intended project ID before continuing:
 echo "$PROJECT_ID"
 ```
 
+**Output (example):**
+
+```text
+devopspilot-pmle-labs
+```
+
 !!! warning "Use a project you are authorized to use"
     This lab creates a BigQuery dataset and trains ML models. Use a dedicated learning project where you have permission to create resources. Do not run the cleanup commands against a shared or production dataset.
 
@@ -118,48 +124,12 @@ bigquery.googleapis.com
 
 If the command returns a permission error, ask a project administrator to enable the API. The account running the lab must also have an active billing account linked to the project.
 
-## 5. Create the BigQuery dataset
+## 5. Inspect the source data
 
-The public Iris table is stored in the US multi-region. Create the destination dataset in the same location so that the training query can read the source table and create the model in a compatible location.
+Use `bq query` to run GoogleSQL from your terminal. You do **not** need your own BigQuery dataset yet to run these read-only queries, and you do **not** need to copy the Iris data:
 
-Create the dataset:
-
-```bash
-bq mk \
-  --dataset \
-  --location="$LOCATION" \
-  --description="PMLE BigQuery ML hands-on lab dataset" \
-  "$PROJECT_ID:$DATASET_ID"
-```
-
-Verify that the dataset exists:
-
-```bash
-bq ls --datasets=true --project_id="$PROJECT_ID"
-```
-
-**Output:**
-
-```text
-  datasetId  
- ----------- 
-  pmle_lab   
-```
-
-Inspect the dataset metadata:
-
-```bash
-bq show --format=prettyjson "$PROJECT_ID:$DATASET_ID"
-```
-
-Confirm that the dataset location is `US`.
-
-!!! note "Dataset location matters"
-    BigQuery does not let a query job freely combine datasets from incompatible locations. The source table `bigquery-public-data.ml_datasets.iris` is in the US multi-region, so this lab uses `LOCATION=US`. If you choose a different source table in another region, create your destination dataset in a compatible location.
-
-## 6. Inspect the source data
-
-Use `bq query` to run GoogleSQL from your terminal. The `--project_id` flag sets the project where the query job runs; the public table remains in Google's public dataset.
+- `bigquery-public-data.ml_datasets.iris` lives in Google's **publicly shared project** (`bigquery-public-data`), which any Google Cloud user can read using its full three-part name (`project.dataset.table`).
+- The `--project_id="$PROJECT_ID"` flag tells BigQuery which project runs and bills the **query job** (your `devopspilot-pmle-labs` project).
 
 Preview the first ten rows:
 
@@ -231,6 +201,53 @@ You should see three species classes in the dataset.
 | `species` | Label | Known answer the model learns to predict |
 
 Because the label contains more than two possible classes, this is multiclass classification.
+
+## 6. Create the BigQuery dataset
+
+Now that you have explored the public data, create an empty dataset (`pmle_lab`) in your project to **save your trained models** in Step 7 (because you only have read access to `bigquery-public-data`).
+
+The public Iris table is stored in the US multi-region. Create the destination dataset in the same location so that the training query can read the source table and create the model in a compatible location.
+
+Create the dataset:
+
+```bash
+bq mk \
+  --dataset \
+  --location="$LOCATION" \
+  --description="PMLE BigQuery ML hands-on lab dataset" \
+  "$PROJECT_ID:$DATASET_ID"
+```
+
+**Output:**
+
+```text
+Dataset 'devopspilot-pmle-labs:pmle_lab' successfully created.
+```
+
+Verify that the dataset exists:
+
+```bash
+bq ls --datasets=true --project_id="$PROJECT_ID"
+```
+
+**Output:**
+
+```text
+  datasetId  
+ ----------- 
+  pmle_lab   
+```
+
+Inspect the dataset metadata:
+
+```bash
+bq show --format=prettyjson "$PROJECT_ID:$DATASET_ID"
+```
+
+Confirm that the dataset location is `US`.
+
+!!! note "Dataset location matters"
+    BigQuery does not let a query job freely combine datasets from incompatible locations. The source table `bigquery-public-data.ml_datasets.iris` is in the US multi-region, so this lab uses `LOCATION=US`. If you choose a different source table in another region, create your destination dataset in a compatible location.
 
 ## 7. Train a multiclass logistic regression model
 
