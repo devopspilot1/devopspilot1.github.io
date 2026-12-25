@@ -718,7 +718,7 @@ What to notice:
 
 - We never passed `iris.target` into `fit_predict(X)`.
 - **Why no train/test split here?** In classification and regression, we hold back a test set to compare predictions against known true answers (`y`). In clustering, there are **no true labels (`y`)** to score against — we are exploring groups in the dataset itself (`fit_predict(X)`). *(In production, you can still split data if you want to check whether new unseen rows land cleanly in existing clusters.)*
-- Cluster numbers (`0`, `1`, `2`) are group IDs discovered by similarity, not named species labels.
+- Cluster numbers (`0`, `1`, `2`) are group IDs discovered by similarity, not named species labels. To give clusters human names (for example, inspecting Cluster `1` and naming it `"Small-Petal Flowers"` or `setosa`), a person reviews sample rows from each cluster; if you already have labels and want named species predictions directly, use **Classification** instead.
 - `StandardScaler()` is important for `KMeans` so features with larger numbers do not dominate distance calculations.
 
 ### Hands-on forecasting example: predict future monthly sales

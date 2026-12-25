@@ -220,7 +220,115 @@ BigQuery ML extends standard SQL with three commands you will use in the labs:
 
 ---
 
-## Part 3: Low-Code AI Options Beyond BigQuery ML (Objective 1.2)
+## Part 3: What is Feature Engineering? (Step by Step)
+
+Raw data is rarely ready for a machine learning model as-is. **Feature engineering** means cleaning missing/messy values, scaling numbers, and transforming raw columns into signals a model can learn from accurately.
+
+### Example: real uncleaned Penguins dataset before cleaning
+
+Using `seaborn`'s built-in `penguins` dataset (`sns.load_dataset("penguins")`) — the same dataset used in Domain 1's BigQuery ML labs — gives us real-world messy data:
+
+- **Real missing values (`NaN`):** `11` rows are missing `sex`, `2` are missing `bill_length_mm`, and `2` are missing `body_mass_g`.
+- **Text categories:** `island` (`Torgersen`, `Biscoe`, `Dream`) and `sex` (`Male`, `Female`).
+- **Different number scales:** `bill_length_mm` (`~34–59` mm) vs. `body_mass_g` (`~2700–6300` g).
+
+### Cleaning & transformation scenarios
+
+1. **Scenario 1 — Fill missing values (`SimpleImputer`):** Replace missing numeric values with the column average (`strategy="mean"`) and missing text categories with the most common value (`strategy="most_frequent"`).
+2. **Scenario 2 — Scale numbers (`StandardScaler`):** Put `bill_length_mm` and `body_mass_g` on the same scale (centered around `0`) so grams (`3750`) do not overpower millimeters (`39.1`).
+3. **Scenario 3 — Encode text categories (`OneHotEncoder`):** Turn `island` and `sex` into `0`/`1` columns so ML math can use them.
+4. **Other BigQuery ML transformations:** **Bucketizing** (`ML.BUCKETIZE`) groups continuous numbers into ranges (for example, age `27` → `18-30`), and **Feature Crosses** (`ML.FEATURE_CROSS`) combine two categories (for example, `island` + `sex`).
+
+### Try it on the real Penguins dataset (raw → final)
+
+Make sure `seaborn` and `scikit-learn` are installed (`pip install seaborn scikit-learn`), then run:
+
+```bash
+cat > penguins_feature_engineering.py << 'EOF'
+import seaborn as sns
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+df = sns.load_dataset("penguins")[["island", "sex", "bill_length_mm", "body_mass_g"]]
+sample = df.iloc[[0, 3, 8]]  # Rows with real NaNs in sex, bill_length_mm, and body_mass_g
+
+print("=== 1. CURRENT (RAW) DATA ===")
+print(sample.to_string(index=False))
+print("\nMissing values in full dataset:")
+print(df.isna().sum().to_dict())
+
+num_pipe = Pipeline([
+    ("impute", SimpleImputer(strategy="mean")),
+    ("scale", StandardScaler()),
+])
+cat_pipe = Pipeline([
+    ("impute", SimpleImputer(strategy="most_frequent")),
+    ("encode", OneHotEncoder(sparse_output=False)),
+])
+
+pre = ColumnTransformer([
+    ("num", num_pipe, ["bill_length_mm", "body_mass_g"]),
+    ("cat", cat_pipe, ["island", "sex"]),
+])
+
+pre.fit(df)
+final_sample = pre.transform(sample)
+cat_names = list(pre.named_transformers_["cat"].named_steps["encode"].get_feature_names_out(["island", "sex"]))
+
+print("\n=== 2. FINAL MODEL-READY DATA ===")
+print("Columns:", ["bill_length_mm(scaled)", "body_mass_g(scaled)"] + cat_names)
+for row in final_sample:
+    print(" ", [round(float(v), 2) for v in row])
+EOF
+python3 penguins_feature_engineering.py
+```
+
+**Output:**
+
+```text
+=== 1. CURRENT (RAW) DATA ===
+   island  sex  bill_length_mm  body_mass_g
+Torgersen Male            39.1       3750.0
+Torgersen  NaN             NaN          NaN
+Torgersen  NaN            34.1       3475.0
+
+Missing values in full dataset:
+{'island': 0, 'sex': 11, 'bill_length_mm': 2, 'body_mass_g': 2}
+
+=== 2. FINAL MODEL-READY DATA ===
+Columns: ['bill_length_mm(scaled)', 'body_mass_g(scaled)', 'island_Biscoe', 'island_Dream', 'island_Torgersen', 'sex_Female', 'sex_Male']
+  [-0.89, -0.57, 0.0, 0.0, 1.0, 0.0, 1.0]
+  [-0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0]
+  [-1.81, -0.91, 0.0, 0.0, 1.0, 0.0, 1.0]
+```
+
+### What happens if you skip feature engineering?
+
+| Skipped step | Real impact on your model |
+|---|---|
+| **Missing value cleaning** | Many models crash with `NaN` errors, or you silently lose valuable training rows |
+| **Encoding text categories** | Algorithms fail on strings (`"setosa"`, `"NYC"`), or integer IDs (`1, 2, 3`) trick the model into thinking `"virginica" > "setosa"` |
+| **Scaling numbers** | Large-scale columns (e.g., `1500` sq ft) drown out small-scale columns (e.g., `3` bedrooms) in `KMeans` and linear models, hurting accuracy and slowing training |
+| **Consistent transforms (`TRANSFORM`)** | Training-serving skew: if you scale/encode differently at prediction time, the model produces wrong answers in production |
+
+In Domain 1's [BigQuery ML Feature Engineering](../bigquery-ml-feature-engineering/index.md) lab, you will apply these exact same ideas in SQL using `TRANSFORM(...)` so BigQuery saves the scaling and encoding inside the model.
+
+---
+
+## Part 4: Cloud & Generative AI Basics for Domain 1
+
+Before running the cloud and Gemini labs, know these four quick terms:
+
+- **IAM Role & Service Account:** An **IAM Role** is a bundle of permissions (such as `roles/bigquery.user` to run queries or `roles/aiplatform.user` to call Gemini). A **Service Account** is a non-human identity that lets one Google Cloud service (like BigQuery) securely call another (like Vertex AI / Gemini) on your behalf.
+- **Prompt:** The text instruction you send to a foundation model like Gemini (for example, `"Classify this ticket: ..."`).
+- **Tokens:** Small chunks of text (roughly 3–4 characters or ~3/4 of a word in English). Cloud AI APIs bill based on **input tokens** (your prompt) + **output tokens** (the model's reply).
+- **Temperature:** A number (usually `0.0` to `1.0`) controlling randomness. Use low temperature (`0.0`–`0.2`) for factual classification/extraction, and higher temperature for creative writing.
+
+---
+
+## Part 5: Low-Code AI Options Beyond BigQuery ML (Objective 1.2)
 
 Not every Domain 1 problem uses SQL. Before starting the Objective 1.2 tutorials, know these three Google Cloud options:
 
@@ -265,8 +373,9 @@ In `bigquery-public-data.ml_datasets.iris`, what is `ml_datasets`?
 
 - [ ] I have completed the [common Machine Learning Fundamentals guide](../../prerequisites/index.md).
 - [ ] I can read and write basic SQL using `SELECT`, `FROM`, `WHERE`, `GROUP BY`, `ORDER BY`, and `LIMIT`.
-- [ ] I understand `project.dataset.table` naming and what `gcloud` and `bq` do.
-- [ ] I know the difference between BigQuery ML, Prebuilt AI APIs, AutoML, and Model Garden.
+- [ ] I understand what feature engineering does (scaling, one-hot encoding, bucketizing, feature crosses).
+- [ ] I understand `project.dataset.table` naming, IAM roles/service accounts, and what `gcloud` and `bq` do.
+- [ ] I know what prompts, tokens, and temperature mean for Gemini, and when to use BigQuery ML vs. Prebuilt AI APIs vs. AutoML vs. Model Garden.
 
 **Next:** Start the [BigQuery ML Classification Lab](../bigquery-ml-classification/index.md) or return to [Domain 1 Overview](../index.md).
 
