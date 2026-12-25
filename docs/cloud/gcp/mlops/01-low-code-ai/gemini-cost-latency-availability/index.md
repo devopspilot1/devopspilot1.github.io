@@ -102,32 +102,33 @@ for chunk in client.models.generate_content_stream(
 ## 🧠 Quick Quiz — Gemini Cost, Latency, and Availability
 
 <quiz>
-### Question 1
-
 Your application sends the same 80-page product manual in the prompt for thousands of user questions per hour. Which feature reduces both input token cost and latency?
-
 - [ ] Increasing `temperature` to `1.0`
 - [x] Context caching
 - [ ] Switching from Flash to Pro
 - [ ] Disabling streaming
 
-### Question 2
+Context caching stores the repeated prompt prefix so you pay a reduced cached-token rate and avoid reprocessing the same 80 pages on every request.
+</quiz>
 
+<quiz>
 A customer-facing chatbot hits `429 Resource Exhausted` errors during peak business hours and needs guaranteed throughput. What should you configure?
-
 - [x] Provisioned Throughput
 - [ ] `DATA_SPLIT_METHOD = 'AUTO_SPLIT'`
 - [ ] BigQuery `KMEANS`
 - [ ] Higher `max_output_tokens`
 
-### Question 3
+Provisioned Throughput reserves dedicated tokens-per-second capacity so predictable high-volume apps avoid shared-pool `429` throttling.
+</quiz>
 
+<quiz>
 You need to process 500,000 product descriptions overnight with no real-time user waiting. Which approach minimizes cost?
-
 - [ ] Synchronous online streaming on `gemini-2.5-pro`
 - [x] Asynchronous Gemini Batch API with a Flash-tier model
 - [ ] Self-deploying 100 GPUs manually
 - [ ] Increasing `top_k`
+
+The Gemini Batch API runs offline LLM workloads asynchronously at lower per-token cost, and Flash-tier models keep token cost minimal.
 </quiz>
 
 ---

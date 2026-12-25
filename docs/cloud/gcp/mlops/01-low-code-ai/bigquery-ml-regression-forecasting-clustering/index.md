@@ -233,32 +233,33 @@ bq rm -r -f -d "$PROJECT_ID:$DATASET_ID"
 ## 🧠 Quick Quiz — BigQuery ML Model Types
 
 <quiz>
-### Question 1
-
 Which BigQuery ML model type is designed for time-series forecasting with automatic seasonality and holiday handling?
-
 - [ ] `LINEAR_REG`
 - [x] `ARIMA_PLUS`
 - [ ] `KMEANS`
 - [ ] `LOGISTIC_REG`
 
-### Question 2
+`ARIMA_PLUS` models trend, seasonality, and holiday effects over a timestamp column (`TIME_SERIES_TIMESTAMP_COL`).
+</quiz>
 
+<quiz>
 Why is `STANDARDIZE_FEATURES = TRUE` recommended for `KMEANS` clustering?
-
 - [ ] It converts text labels into numbers
 - [x] It prevents features with larger numeric ranges from dominating distance calculations
 - [ ] It automatically chooses `NUM_CLUSTERS`
 - [ ] It splits data into 80/20 train and test sets
 
-### Question 3
+`KMEANS` groups rows using Euclidean distance, so unscaled features with larger numeric values would otherwise dominate cluster assignment.
+</quiz>
 
+<quiz>
 Which BigQuery ML function generates future predictions from an `ARIMA_PLUS` model?
-
 - [ ] `ML.PREDICT`
 - [ ] `ML.EVALUATE`
 - [x] `ML.FORECAST`
 - [ ] `ML.CENTROIDS`
+
+Time-series models (`ARIMA_PLUS`) use `ML.FORECAST(MODEL ..., STRUCT(horizon, confidence_level))` to generate future predictions and prediction intervals.
 </quiz>
 
 ---

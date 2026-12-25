@@ -152,32 +152,33 @@ bq rm -r -f -d "$PROJECT_ID:$DATASET_ID"
 ## 🧠 Quick Quiz — Feature Engineering in BigQuery ML
 
 <quiz>
-### Question 1
-
 What is the primary benefit of placing preprocessing inside a `TRANSFORM` clause in `CREATE MODEL`?
-
 - [ ] It makes BigQuery storage free
 - [x] It prevents training-serving skew by automatically applying the same preprocessing during `ML.PREDICT`
 - [ ] It skips the need for a label column
 - [ ] It forces BigQuery to use GPUs
 
-### Question 2
+`TRANSFORM(...)` saves the exact scaling/encoding statistics inside the model artifact so `ML.EVALUATE` and `ML.PREDICT` apply identical transforms automatically.
+</quiz>
 
+<quiz>
 Which BigQuery ML function combines two categorical columns into a single interaction feature?
-
 - [ ] `ML.BUCKETIZE`
 - [ ] `ML.STANDARD_SCALER`
 - [x] `ML.FEATURE_CROSS`
 - [ ] `ML.FORECAST`
 
-### Question 3
+`ML.FEATURE_CROSS(STRUCT(col1, col2))` creates a combined interaction feature so linear models can learn joint patterns.
+</quiz>
 
+<quiz>
 Which regularization option in `LOGISTIC_REG` encourages sparse weights (driving less useful features toward zero)?
-
 - [x] `L1_REG`
 - [ ] `AUTO_ARIMA`
 - [ ] `NUM_CLUSTERS`
 - [ ] `EARLY_STOP`
+
+L1 regularization (`L1_REG`) penalizes the absolute size of weights, pushing weak or redundant feature weights to zero for implicit feature selection.
 </quiz>
 
 ---

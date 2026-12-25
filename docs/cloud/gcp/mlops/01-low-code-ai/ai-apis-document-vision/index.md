@@ -107,32 +107,33 @@ for entity in result.document.entities:
 ## 🧠 Quick Quiz — Google Cloud AI APIs
 
 <quiz>
-### Question 1
-
 An accounting team needs to extract vendor name, invoice date, line items, and total amount from thousands of PDF invoices with minimal ML engineering. Which service is the best fit?
-
 - [ ] BigQuery ML `LINEAR_REG`
 - [x] Document AI (Invoice Parser)
 - [ ] Cloud Vision SafeSearch
 - [ ] AutoML Tabular
 
-### Question 2
+Document AI provides specialized prebuilt parsers (such as Invoice Parser) that extract structured key-value fields and line items from PDFs.
+</quiz>
 
+<quiz>
 You need to moderate user-uploaded photos for explicit content and detect common objects. Which API provides this out of the box?
-
 - [x] Cloud Vision AI (SafeSearch + Label Detection)
 - [ ] `ARIMA_PLUS`
 - [ ] Cloud Translation API
 - [ ] BigQuery ML `KMEANS`
 
-### Question 3
+Cloud Vision AI includes SafeSearch moderation and general object/label detection with a single API call.
+</quiz>
 
+<quiz>
 When should you use Document AI `batch_process_documents` instead of `process_document`?
-
 - [ ] When a user is waiting synchronously on a single 1-page receipt
 - [x] When processing large volumes of PDFs asynchronously from Cloud Storage
 - [ ] When translating text into Spanish
 - [ ] When training a `KMEANS` model
+
+`batch_process_documents` processes large document batches asynchronously from Cloud Storage, while `process_document` is for synchronous single-document requests.
 </quiz>
 
 ---

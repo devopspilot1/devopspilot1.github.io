@@ -146,32 +146,33 @@ Choose **AutoML** when:
 ## 🧠 Quick Quiz — Agent Platform AutoML
 
 <quiz>
-### Question 1
-
 Your dataset contains daily customer churn records with timestamps, and you want to prevent future data from leaking into training. Which AutoML split strategy should you use?
-
 - [ ] Random 80/10/10 split
 - [x] Time-based split using the timestamp column
 - [ ] K-means clustering split
 - [ ] No split (train on 100% of rows)
 
-### Question 2
+`timestamp_split_column_name` splits rows chronologically so the model trains on older events and is tested only on newer events.
+</quiz>
 
+<quiz>
 You need to classify 50,000 product images into 40 custom company-specific categories with minimal ML code. Which service is the best fit?
-
 - [ ] BigQuery ML `LOGISTIC_REG`
 - [x] AutoML Image Classification
 - [ ] Cloud Translation API
 - [ ] `ARIMA_PLUS`
 
-### Question 3
+AutoML Image Classification trains a custom vision model on your own labeled images without writing custom neural network training code.
+</quiz>
 
+<quiz>
 How is an AutoML Tabular training job's search duration configured?
-
 - [ ] Number of epochs only
 - [x] Training budget in node hours (`budget_milli_node_hours`)
 - [ ] Number of BigQuery slots
 - [ ] `DATA_SPLIT_EVAL_FRACTION`
+
+AutoML Tabular uses `budget_milli_node_hours` (minimum `1000` = 1 node hour) to control how long it searches architectures and hyperparameters.
 </quiz>
 
 ---

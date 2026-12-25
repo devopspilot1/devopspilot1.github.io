@@ -105,32 +105,33 @@ print(response.text)
 ## 🧠 Quick Quiz — Model Garden
 
 <quiz>
-### Question 1
-
 A startup wants to call Llama or Gemini with zero GPU management and pay only per token used. Which deployment model should they choose in Model Garden?
-
 - [x] Model as a Service (MaaS)
 - [ ] Self-deployed GPU endpoint with manual autoscaling
 - [ ] BigQuery `KMEANS`
 - [ ] Cloud Translation Basic
 
-### Question 2
+Model as a Service (MaaS) provides serverless pay-per-token endpoints managed by Google with no GPU provisioning or scaling required.
+</quiz>
 
+<quiz>
 Which Google foundation model family in Model Garden is built for generating and editing images from text prompts?
-
 - [ ] Veo
 - [x] Imagen
 - [ ] `ARIMA_PLUS`
 - [ ] Document AI
 
-### Question 3
+Imagen is Google's image generation and editing model family, whereas Veo generates video and Gemini handles multimodal reasoning/text.
+</quiz>
 
+<quiz>
 When is self-deploying an open-weight model from Model Garden onto dedicated GPUs preferred over MaaS?
-
 - [ ] When you want zero infrastructure operations
 - [x] When you need custom serving weights or dedicated/isolated GPU capacity
 - [ ] When you only have SQL tables in BigQuery
 - [ ] When you only need to translate web pages
+
+Self-deployed endpoints give you control over custom weights, serving engines (such as vLLM), and dedicated/VPC-isolated GPU capacity.
 </quiz>
 
 ---

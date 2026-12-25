@@ -254,32 +254,33 @@ fi
 ## 🧠 Quick Quiz — Gemini in BigQuery
 
 <quiz>
-### Question 1
-
 Which BigQuery ML options identify the input prompt and expected output columns during Gemini supervised fine-tuning?
-
 - [ ] `TIME_SERIES_TIMESTAMP_COL` and `TIME_SERIES_DATA_COL`
 - [x] `PROMPT_COL` and `INPUT_LABEL_COLS`
 - [ ] `NUM_CLUSTERS` and `STANDARDIZE_FEATURES`
 - [ ] `L1_REG` and `L2_REG`
 
-### Question 2
+`PROMPT_COL` names the input prompt column and `INPUT_LABEL_COLS` names the expected target response column in your training query.
+</quiz>
 
+<quiz>
 Which BigQuery SQL function is currently recommended for generating text with a remote Gemini model?
-
 - [ ] `ML.FORECAST`
 - [ ] `ML.FEATURE_INFO`
 - [x] `AI.GENERATE_TEXT` (with `ML.GENERATE_TEXT` as the older compatible alternative)
 - [ ] `ML.CENTROIDS`
 
-### Question 3
+`AI.GENERATE_TEXT` is Google Cloud's current recommended BigQuery generative AI function with simplified output columns (`result`), while `ML.GENERATE_TEXT` remains supported.
+</quiz>
 
+<quiz>
 What is the minimum number of training rows required after data splitting for Gemini supervised fine-tuning in BigQuery ML?
-
 - [ ] At least 1 row
 - [x] At least 10 training rows after splitting
 - [ ] At least 100,000 rows
 - [ ] No training rows are required
+
+BigQuery ML requires at least 10 training rows remaining after the train/eval split to run Gemini supervised fine-tuning.
 </quiz>
 
 ---

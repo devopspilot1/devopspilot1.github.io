@@ -407,32 +407,33 @@ bq ls --datasets=true --project_id="$PROJECT_ID"
 ## 13. Quick Quiz — BigQuery ML Classification
 
 <quiz>
-### Question 1
-
 Which BigQuery ML model type supports binary and multiclass classification?
-
 - [ ] `LINEAR_REG`
 - [x] `LOGISTIC_REG`
 - [ ] `KMEANS`
 - [ ] `ARIMA_PLUS`
 
-### Question 2
+`LOGISTIC_REG` automatically handles both binary (2 classes) and multiclass (3+ classes) classification based on the distinct values in `INPUT_LABEL_COLS`.
+</quiz>
 
+<quiz>
 A fraud model misses too many fraudulent transactions. Which metric should you examine closely?
-
 - [x] Recall
 - [ ] Training duration
 - [ ] Storage size
 - [ ] Query bytes processed
 
-### Question 3
+Recall measures how many of the actual positive cases (fraudulent transactions) the model caught rather than missed.
+</quiz>
 
+<quiz>
 Which BigQuery ML function generates predictions from a trained model?
-
 - [x] `ML.PREDICT`
 - [ ] `ML.TRAIN`
 - [ ] `ML.DEPLOY`
 - [ ] `ML.SERVE`
+
+`ML.PREDICT` runs inference on new input rows using a trained BigQuery ML model (`ML.EVALUATE` scores held-out data, and `CREATE MODEL` trains it).
 </quiz>
 
 ---

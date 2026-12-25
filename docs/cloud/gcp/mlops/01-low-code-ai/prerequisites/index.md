@@ -385,32 +385,33 @@ Not every Domain 1 problem uses SQL. Before starting the Objective 1.2 tutorials
 ## 🧠 Quick Quiz — Domain 1 Prerequisites
 
 <quiz>
-### Question 1
-
 Which SQL clause filters rows so you only keep flowers with `petal_length > 2.0`?
-
 - [ ] `GROUP BY`
 - [x] `WHERE`
 - [ ] `ORDER BY`
 - [ ] `LIMIT`
 
-### Question 2
+`WHERE` filters individual rows by a condition before any grouping or sorting happens.
+</quiz>
 
+<quiz>
 Which SQL clause groups rows together so you can count records per category?
-
 - [ ] `WHERE`
 - [x] `GROUP BY`
 - [ ] `LIMIT`
 - [ ] `ORDER BY`
 
-### Question 3
+`GROUP BY` combines rows that share the same value (such as `species`) so aggregate functions like `COUNT(*)` can summarize each group.
+</quiz>
 
+<quiz>
 In `bigquery-public-data.ml_datasets.iris`, what is `ml_datasets`?
-
 - [ ] The Google Cloud project
 - [x] The BigQuery dataset
 - [ ] The table name
 - [ ] The ML model name
+
+BigQuery uses `project.dataset.table` naming: `bigquery-public-data` is the project, `ml_datasets` is the dataset, and `iris` is the table.
 </quiz>
 
 ## Readiness checklist
