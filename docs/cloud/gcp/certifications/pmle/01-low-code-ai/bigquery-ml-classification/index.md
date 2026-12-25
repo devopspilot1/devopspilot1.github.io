@@ -138,6 +138,14 @@ Verify that the dataset exists:
 bq ls --datasets=true --project_id="$PROJECT_ID"
 ```
 
+**Output:**
+
+```text
+  datasetId  
+ ----------- 
+  pmle_lab   
+```
+
 Inspect the dataset metadata:
 
 ```bash
@@ -167,6 +175,20 @@ bq query \
   '
 ```
 
+**Output (sample first 5 rows):**
+
+```text
++--------------+-------------+--------------+-------------+------------+
+| sepal_length | sepal_width | petal_length | petal_width |  species   |
++--------------+-------------+--------------+-------------+------------+
+|          5.1 |         2.5 |          3.0 |         1.1 | versicolor |
+|          5.0 |         2.0 |          3.5 |         1.0 | versicolor |
+|          5.7 |         2.6 |          3.5 |         1.0 | versicolor |
+|          6.0 |         2.2 |          4.0 |         1.0 | versicolor |
+|          5.8 |         2.6 |          4.0 |         1.2 | versicolor |
++--------------+-------------+--------------+-------------+------------+
+```
+
 Count the records for each species:
 
 ```bash
@@ -182,6 +204,18 @@ bq query \
   GROUP BY species
   ORDER BY species;
   '
+```
+
+**Output:**
+
+```text
++------------+-----------+
+|  species   | row_count |
++------------+-----------+
+| setosa     |        50 |
+| versicolor |        50 |
+| virginica  |        50 |
++------------+-----------+
 ```
 
 You should see three species classes in the dataset.
@@ -211,7 +245,7 @@ CREATE OR REPLACE MODEL `pmle_lab.iris_logistic_model`
 OPTIONS (
   MODEL_TYPE = 'LOGISTIC_REG',
   INPUT_LABEL_COLS = ['species'],
-  DATA_SPLIT_METHOD = 'AUTO_SPLIT',
+  DATA_SPLIT_METHOD = 'RANDOM',
   DATA_SPLIT_EVAL_FRACTION = 0.2
 ) AS
 SELECT
@@ -233,6 +267,14 @@ List the models in the dataset:
 bq ls -m "$PROJECT_ID:$DATASET_ID"
 ```
 
+**Output:**
+
+```text
+          Id                Model Type        Labels    Creation Time   
+ --------------------- --------------------- -------- ----------------- 
+  iris_logistic_model   LOGISTIC_REGRESSION            25 Dec 22:20:57  
+```
+
 Inspect the model metadata:
 
 ```bash
@@ -247,7 +289,7 @@ bq show --model --format=prettyjson \
 | `CREATE OR REPLACE MODEL` | Creates the model or replaces a model with the same name |
 | `MODEL_TYPE = 'LOGISTIC_REG'` | Selects logistic regression for classification |
 | `INPUT_LABEL_COLS = ['species']` | Identifies the target label |
-| `DATA_SPLIT_METHOD = 'AUTO_SPLIT'` | Lets BigQuery ML split data into training and evaluation sets |
+| `DATA_SPLIT_METHOD = 'RANDOM'` | Splits data randomly into training and evaluation sets (required when setting `DATA_SPLIT_EVAL_FRACTION`) |
 | `DATA_SPLIT_EVAL_FRACTION = 0.2` | Requests 20% evaluation data |
 
 BigQuery ML determines whether logistic regression is binary or multiclass from the number of distinct label values. You do not need a separate multiclass model type.
@@ -271,6 +313,16 @@ FROM
     MODEL `pmle_lab.iris_logistic_model`
   );
 SQL
+```
+
+**Output:**
+
+```text
++--------------------+--------------------+--------------------+--------------------+---------------------+-------------------+
+|     precision      |       recall       |      accuracy      |      f1_score      |      log_loss       |      roc_auc      |
++--------------------+--------------------+--------------------+--------------------+---------------------+-------------------+
+| 0.9777777777777777 | 0.9722222222222222 | 0.9777777777777779 | 0.9740129935032483 | 0.15304447078597086 | 0.999008325008325 |
++--------------------+--------------------+--------------------+--------------------+---------------------+-------------------+
 ```
 
 For classification, review the metrics returned by `ML.EVALUATE`:
@@ -310,6 +362,16 @@ FROM
 SQL
 ```
 
+**Output:**
+
+```text
++-------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+-------------+
+| predicted_species |                                                                  predicted_species_probs                                                                   | sepal_length | sepal_width | petal_length | petal_width |
++-------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+-------------+
+| setosa            | [{"label":"setosa","prob":"0.9852273559315265"},{"label":"versicolor","prob":"0.014771408036647511"},{"label":"virginica","prob":"1.2360318260043452E-6"}] |          5.1 |         3.5 |          1.4 |         0.2 |
++-------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+-------------+--------------+-------------+
+```
+
 Inspect the returned columns:
 
 - `predicted_species` is the model's predicted class.
@@ -331,7 +393,7 @@ CREATE OR REPLACE MODEL `pmle_lab.iris_boosted_tree`
 OPTIONS (
   MODEL_TYPE = 'BOOSTED_TREE_CLASSIFIER',
   INPUT_LABEL_COLS = ['species'],
-  DATA_SPLIT_METHOD = 'AUTO_SPLIT',
+  DATA_SPLIT_METHOD = 'RANDOM',
   DATA_SPLIT_EVAL_FRACTION = 0.2
 ) AS
 SELECT

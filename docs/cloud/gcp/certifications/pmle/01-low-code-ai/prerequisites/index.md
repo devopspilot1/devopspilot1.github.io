@@ -395,13 +395,13 @@ Which SQL clause filters rows so you only keep flowers with `petal_length > 2.0`
 </quiz>
 
 <quiz>
-Which SQL clause groups rows together so you can count records per category?
-- [ ] `WHERE`
-- [x] `GROUP BY`
-- [ ] `LIMIT`
-- [ ] `ORDER BY`
+Why do we apply One-Hot Encoding to text categories like `island` (`Biscoe`, `Dream`, `Torgersen`) during feature engineering?
+- [ ] To delete rows with missing numbers
+- [x] To convert text categories into `0`/`1` numeric columns without implying one category is "greater" than another
+- [ ] To sort rows alphabetically
+- [ ] To reduce the number of rows in the dataset
 
-`GROUP BY` combines rows that share the same value (such as `species`) so aggregate functions like `COUNT(*)` can summarize each group.
+ML algorithms require numeric inputs, and One-Hot Encoding turns each category into its own `0`/`1` column so the model does not falsely treat text labels as ordered numbers (`1 < 2 < 3`).
 </quiz>
 
 <quiz>
