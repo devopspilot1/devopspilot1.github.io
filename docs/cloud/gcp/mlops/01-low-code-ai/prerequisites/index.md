@@ -239,9 +239,15 @@ Using `seaborn`'s built-in `penguins` dataset (`sns.load_dataset("penguins")`) �
 3. **Scenario 3 — Encode text categories (`OneHotEncoder`):** Turn `island` and `sex` into `0`/`1` columns so ML math can use them.
 4. **Other BigQuery ML transformations:** **Bucketizing** (`ML.BUCKETIZE`) groups continuous numbers into ranges (for example, age `27` → `18-30`), and **Feature Crosses** (`ML.FEATURE_CROSS`) combine two categories (for example, `island` + `sex`).
 
-### Try it on the real Penguins dataset (raw → final)
+### Try it on the real Penguins dataset (all 344 rows)
 
-Make sure `seaborn` and `scikit-learn` are installed (`pip install seaborn scikit-learn`), then run:
+Make sure `seaborn` and `scikit-learn` are installed (`pip install seaborn scikit-learn`), then run the script below.
+
+Before reading the code, notice three key pieces:
+
+- **Why 2 pipelines (`numeric_pipeline` and `category_pipeline`)?** Number columns and text columns cannot use the same math — numbers use averages (`mean`) + scaling, while text words use most-frequent fill + `0`/`1` encoding.
+- **What is `ColumnTransformer`?** It acts like a traffic controller: it sends the number columns through `numeric_pipeline`, sends the text columns through `category_pipeline`, and joins the outputs back into one clean table.
+- **Why print 3 sample rows (`[0, 3, 8]`)?** All **344 rows** are cleaned and transformed (`(344, 7)`), and we print 3 rows (`0`, `3`, `8`) because rows `3` and `8` contain real missing (`NaN`) values you can compare before and after.
 
 ```bash
 cat > penguins_feature_engineering.py << 'EOF'
@@ -251,35 +257,50 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
+# Load all 344 rows of the Penguins dataset (4 columns: 2 text + 2 numeric)
 df = sns.load_dataset("penguins")[["island", "sex", "bill_length_mm", "body_mass_g"]]
-sample = df.iloc[[0, 3, 8]]  # Rows with real NaNs in sex, bill_length_mm, and body_mass_g
+print("Total rows in dataset:", len(df))
 
-print("=== 1. CURRENT (RAW) DATA ===")
-print(sample.to_string(index=False))
-print("\nMissing values in full dataset:")
-print(df.isna().sum().to_dict())
+# Pick 3 rows to display (rows 3 and 8 contain real missing NaN values)
+sample_indices = [0, 3, 8]
+print("\n=== 1. SAMPLE RAW ROWS (BEFORE CLEANING) ===")
+print(df.iloc[sample_indices].to_string(index=False))
 
-num_pipe = Pipeline([
-    ("impute", SimpleImputer(strategy="mean")),
-    ("scale", StandardScaler()),
-])
-cat_pipe = Pipeline([
-    ("impute", SimpleImputer(strategy="most_frequent")),
-    ("encode", OneHotEncoder(sparse_output=False)),
+# Pipeline 1: Steps for NUMBER columns (cannot average text, so numbers get their own pipeline)
+numeric_pipeline = Pipeline([
+    ("fill_missing", SimpleImputer(strategy="mean")),  # Fill missing numbers with column average
+    ("scale", StandardScaler()),                       # Put mm and grams on the same scale
 ])
 
-pre = ColumnTransformer([
-    ("num", num_pipe, ["bill_length_mm", "body_mass_g"]),
-    ("cat", cat_pipe, ["island", "sex"]),
+# Pipeline 2: Steps for TEXT/CATEGORY columns (text needs most-frequent fill + 0/1 encoding)
+category_pipeline = Pipeline([
+    ("fill_missing", SimpleImputer(strategy="most_frequent")),  # Fill missing text with most common value
+    ("encode", OneHotEncoder(sparse_output=False)),             # Turn text into 0/1 columns
 ])
 
-pre.fit(df)
-final_sample = pre.transform(sample)
-cat_names = list(pre.named_transformers_["cat"].named_steps["encode"].get_feature_names_out(["island", "sex"]))
+# ColumnTransformer routes each column group to its matching pipeline and combines the results
+preprocessor = ColumnTransformer([
+    ("numbers", numeric_pipeline, ["bill_length_mm", "body_mass_g"]),
+    ("categories", category_pipeline, ["island", "sex"]),
+])
 
-print("\n=== 2. FINAL MODEL-READY DATA ===")
+# Learn averages, scales, and category lists from ALL 344 rows
+preprocessor.fit(df)
+
+# Transform ALL 344 rows into a clean numeric array
+final_all = preprocessor.transform(df)
+print("\nFinal transformed table shape (rows, columns):", final_all.shape)
+
+# Read the generated 0/1 column names from the category encoder
+cat_names = list(
+    preprocessor.named_transformers_["categories"]
+    .named_steps["encode"]
+    .get_feature_names_out(["island", "sex"])
+)
+
+print("\n=== 2. SAME 3 SAMPLE ROWS (AFTER FEATURE ENGINEERING) ===")
 print("Columns:", ["bill_length_mm(scaled)", "body_mass_g(scaled)"] + cat_names)
-for row in final_sample:
+for row in final_all[sample_indices]:
     print(" ", [round(float(v), 2) for v in row])
 EOF
 python3 penguins_feature_engineering.py
@@ -288,16 +309,17 @@ python3 penguins_feature_engineering.py
 **Output:**
 
 ```text
-=== 1. CURRENT (RAW) DATA ===
+Total rows in dataset: 344
+
+=== 1. SAMPLE RAW ROWS (BEFORE CLEANING) ===
    island  sex  bill_length_mm  body_mass_g
 Torgersen Male            39.1       3750.0
 Torgersen  NaN             NaN          NaN
 Torgersen  NaN            34.1       3475.0
 
-Missing values in full dataset:
-{'island': 0, 'sex': 11, 'bill_length_mm': 2, 'body_mass_g': 2}
+Final transformed table shape (rows, columns): (344, 7)
 
-=== 2. FINAL MODEL-READY DATA ===
+=== 2. SAME 3 SAMPLE ROWS (AFTER FEATURE ENGINEERING) ===
 Columns: ['bill_length_mm(scaled)', 'body_mass_g(scaled)', 'island_Biscoe', 'island_Dream', 'island_Torgersen', 'sex_Female', 'sex_Male']
   [-0.89, -0.57, 0.0, 0.0, 1.0, 0.0, 1.0]
   [-0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0]
