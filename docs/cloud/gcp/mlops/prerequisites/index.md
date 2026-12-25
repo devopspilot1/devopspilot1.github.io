@@ -676,6 +676,125 @@ What to notice:
 - `diabetes_evaluate.py` checks accuracy on held-out test rows using **MAE** (`42.8`) and **RMSE** (`53.9`).
 - `diabetes_predict.py` predicts a score for `new_patient`, a brand-new input not in the training or test dataset.
 
+### Hands-on clustering example: group flowers without labels
+
+In classification and regression, every training row has a known label (`y`). In **clustering** (unsupervised learning), there are **no labels** — the algorithm groups similar rows together based only on their features (`X`).
+
+Here we pass the same 150 Iris flower measurements into `KMeans(n_clusters=3)` **without** `iris.target`, and let it discover 3 natural groups on its own:
+
+```bash
+cat > iris_clustering.py << 'EOF'
+from collections import Counter
+from sklearn.cluster import KMeans
+from sklearn.datasets import load_iris
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+iris = load_iris()
+X = iris.data  # No labels (iris.target) used!
+
+cluster_model = make_pipeline(
+    StandardScaler(),
+    KMeans(n_clusters=3, random_state=42, n_init=10),
+)
+cluster_ids = cluster_model.fit_predict(X)
+
+print("Cluster counts:", dict(sorted(Counter(int(c) for c in cluster_ids).items())))
+
+new_flower = [[5.1, 3.5, 1.4, 0.2]]
+print("Assigned cluster for new flower:", int(cluster_model.predict(new_flower)[0]))
+EOF
+python3 iris_clustering.py
+```
+
+**Output:**
+
+```text
+Cluster counts: {0: 53, 1: 50, 2: 47}
+Assigned cluster for new flower: 1
+```
+
+What to notice:
+
+- We never passed `iris.target` into `fit_predict(X)`.
+- **Why no train/test split here?** In classification and regression, we hold back a test set to compare predictions against known true answers (`y`). In clustering, there are **no true labels (`y`)** to score against — we are exploring groups in the dataset itself (`fit_predict(X)`). *(In production, you can still split data if you want to check whether new unseen rows land cleanly in existing clusters.)*
+- Cluster numbers (`0`, `1`, `2`) are group IDs discovered by similarity, not named species labels.
+- `StandardScaler()` is important for `KMeans` so features with larger numbers do not dominate distance calculations.
+
+### Hands-on forecasting example: predict future monthly sales
+
+**Forecasting** predicts future numeric values along a timeline. Unlike classification or regression, `scikit-learn` does not bundle a built-in offline time-series dataset (such as `load_iris()` or `load_diabetes()`), so we use a small 12-month store sales dataset:
+
+- **12 rows (chronological):** months `1` through `12` in order.
+- **1 feature:** the month number (`[[1], [2], ..., [12]]`).
+- **1 numeric label:** units sold each month (`[120, 132, ..., 240]`).
+- **Key rule:** **time order matters** — you must split chronologically (train on earlier months, test on later months) instead of shuffling randomly.
+
+#### Forecasting Step 1 — Train and evaluate on chronological test data
+
+```bash
+cat > sales_evaluate.py << 'EOF'
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+# Monthly store sales (chronological order: months 1 to 12)
+months = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12]]
+sales  = [120, 132, 141, 155, 162, 178, 185, 194, 205, 218, 226, 240]
+
+# Chronological split: train on months 1-10, test on months 11-12
+X_train, X_test = months[:10], months[10:]
+y_train, y_test = sales[:10], sales[10:]
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+test_preds = model.predict(X_test)
+print("Actual months 11-12:   ", y_test)
+print("Predicted months 11-12:", [round(float(p), 1) for p in test_preds])
+print(f"MAE: {mean_absolute_error(y_test, test_preds):.1f} units")
+EOF
+python3 sales_evaluate.py
+```
+
+**Output:**
+
+```text
+Actual months 11-12:    [226, 240]
+Predicted months 11-12: [227.8, 238.5]
+MAE: 1.7 units
+```
+
+#### Forecasting Step 2 — Forecast future months (not in the dataset)
+
+```bash
+cat > sales_predict.py << 'EOF'
+from sklearn.linear_model import LinearRegression
+
+months = [[1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12]]
+sales  = [120, 132, 141, 155, 162, 178, 185, 194, 205, 218, 226, 240]
+
+model = LinearRegression()
+model.fit(months, sales)
+
+# Forecast brand-new future months 13 and 14 (not in the dataset)
+future_months = [[13], [14]]
+future_preds = model.predict(future_months)
+print("Forecast months 13-14:", [round(float(p), 1) for p in future_preds])
+EOF
+python3 sales_predict.py
+```
+
+**Output:**
+
+```text
+Forecast months 13-14: [249.2, 259.9]
+```
+
+What to notice:
+
+- We split chronologically (`months[:10]` vs `months[10:]`) rather than using random `train_test_split`, preventing future data from leaking into training.
+- Real-world forecasting tools (like BigQuery ML `ARIMA_PLUS`) also model seasonality, holidays, and confidence intervals automatically.
+
 ## 9. How these basics map to Google Cloud
 
 The concepts do not change when you move from a laptop to Google Cloud. The tools and scale change.
