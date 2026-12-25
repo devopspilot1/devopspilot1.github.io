@@ -138,7 +138,7 @@ Self-deployed endpoints give you control over custom weights, serving engines (s
 
 ### Want More Practice?
 
-Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md).
+Continue with the [DevopsPilot quiz hub](../../../../../../quiz/index.md).
 
 ## What to remember for the exam
 

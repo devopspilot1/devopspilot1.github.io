@@ -373,25 +373,25 @@ nav:
       - Certifications:
         - Overview: cloud/gcp/certifications/index.md
         - Professional Machine Learning Engineer (PMLE):
-          - Course Overview: cloud/gcp/mlops/index.md
-          - Machine Learning Fundamentals (Beginner): cloud/gcp/mlops/prerequisites/index.md
-          - Exam Guide and Objective Map: cloud/gcp/mlops/exam-guide/index.md
+          - Course Overview: cloud/gcp/certifications/pmle/index.md
+          - Machine Learning Fundamentals (Beginner): cloud/gcp/certifications/pmle/prerequisites/index.md
+          - Exam Guide and Objective Map: cloud/gcp/certifications/pmle/exam-guide/index.md
           - 1. Architecting Low-Code AI Solutions:
-            - Domain Overview: cloud/gcp/mlops/01-low-code-ai/index.md
-            - Domain 1 Prerequisites (SQL & Basics): cloud/gcp/mlops/01-low-code-ai/prerequisites/index.md
-            - BigQuery ML Classification Lab: cloud/gcp/mlops/01-low-code-ai/bigquery-ml-classification/index.md
-            - BigQuery ML Regression, Forecasting & Clustering: cloud/gcp/mlops/01-low-code-ai/bigquery-ml-regression-forecasting-clustering/index.md
-            - BigQuery ML Feature Engineering: cloud/gcp/mlops/01-low-code-ai/bigquery-ml-feature-engineering/index.md
-            - Agent Platform AutoML Tabular: cloud/gcp/mlops/01-low-code-ai/automl-tabular/index.md
-            - Gemini Fine-Tuning in BigQuery: cloud/gcp/mlops/01-low-code-ai/bigquery-gemini-fine-tuning/index.md
-            - Model Garden Foundation Models: cloud/gcp/mlops/01-low-code-ai/model-garden-foundation-models/index.md
-            - Document AI & Vision AI APIs: cloud/gcp/mlops/01-low-code-ai/ai-apis-document-vision/index.md
-            - Gemini Cost, Latency & Availability: cloud/gcp/mlops/01-low-code-ai/gemini-cost-latency-availability/index.md
-          - 2. Managing Data and Models: cloud/gcp/mlops/02-data-and-models/index.md
-          - 3. Scaling ML Models: cloud/gcp/mlops/03-scaling-ml-models/index.md
-          - 4. Serving and Scaling Models: cloud/gcp/mlops/04-serving-and-scaling/index.md
-          - 5. ML Pipelines and Automation: cloud/gcp/mlops/05-ml-pipelines/index.md
-          - 6. Monitoring AI Solutions: cloud/gcp/mlops/06-monitoring-ai/index.md
+            - Domain Overview: cloud/gcp/certifications/pmle/01-low-code-ai/index.md
+            - Domain 1 Prerequisites (SQL & Basics): cloud/gcp/certifications/pmle/01-low-code-ai/prerequisites/index.md
+            - BigQuery ML Classification Lab: cloud/gcp/certifications/pmle/01-low-code-ai/bigquery-ml-classification/index.md
+            - BigQuery ML Regression, Forecasting & Clustering: cloud/gcp/certifications/pmle/01-low-code-ai/bigquery-ml-regression-forecasting-clustering/index.md
+            - BigQuery ML Feature Engineering: cloud/gcp/certifications/pmle/01-low-code-ai/bigquery-ml-feature-engineering/index.md
+            - Agent Platform AutoML Tabular: cloud/gcp/certifications/pmle/01-low-code-ai/automl-tabular/index.md
+            - Gemini Fine-Tuning in BigQuery: cloud/gcp/certifications/pmle/01-low-code-ai/bigquery-gemini-fine-tuning/index.md
+            - Model Garden Foundation Models: cloud/gcp/certifications/pmle/01-low-code-ai/model-garden-foundation-models/index.md
+            - Document AI & Vision AI APIs: cloud/gcp/certifications/pmle/01-low-code-ai/ai-apis-document-vision/index.md
+            - Gemini Cost, Latency & Availability: cloud/gcp/certifications/pmle/01-low-code-ai/gemini-cost-latency-availability/index.md
+          - 2. Managing Data and Models: cloud/gcp/certifications/pmle/02-data-and-models/index.md
+          - 3. Scaling ML Models: cloud/gcp/certifications/pmle/03-scaling-ml-models/index.md
+          - 4. Serving and Scaling Models: cloud/gcp/certifications/pmle/04-serving-and-scaling/index.md
+          - 5. ML Pipelines and Automation: cloud/gcp/certifications/pmle/05-ml-pipelines/index.md
+          - 6. Monitoring AI Solutions: cloud/gcp/certifications/pmle/06-monitoring-ai/index.md
       - Projects:
         - Overview: cloud/gcp/projects/index.md
         - Deploy Python App to Cloud Run: cloud/gcp/projects/deploy-python-cloud-run/index.md

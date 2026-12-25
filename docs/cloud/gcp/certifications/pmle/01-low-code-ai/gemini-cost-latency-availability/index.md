@@ -135,7 +135,7 @@ The Gemini Batch API runs offline LLM workloads asynchronously at lower per-toke
 
 ### Want More Practice?
 
-Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md).
+Continue with the [DevopsPilot quiz hub](../../../../../../quiz/index.md).
 
 ## What to remember for the exam
 

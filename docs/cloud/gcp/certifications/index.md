@@ -56,7 +56,7 @@ Our guided preparation material is organized around official exam guides. Each c
 
 Prepare for the PMLE exam with our domain-by-domain course, exam objective map, and command-line hands-on BigQuery ML lab.
 
-- [Open the DevOpsPilot PMLE learning path](../mlops/index.md)
+- [Open the DevOpsPilot PMLE learning path](pmle/index.md)
 - [Official PMLE exam guide](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf)
 - [Official PMLE certification page](https://cloud.google.com/learn/certification/machine-learning-engineer)
 

@@ -140,7 +140,7 @@ When should you use Document AI `batch_process_documents` instead of `process_do
 
 ### Want More Practice?
 
-Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md).
+Continue with the [DevopsPilot quiz hub](../../../../../../quiz/index.md).
 
 ## What to remember for the exam
 

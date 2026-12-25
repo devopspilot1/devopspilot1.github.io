@@ -39,7 +39,7 @@ Explore Google Cloud certifications by foundational, associate, and professional
 
 ## Machine Learning and MLOps Learning Path
 
-Prepare for the **Google Cloud Professional Machine Learning Engineer** certification with our [guided PMLE course](mlops/index.md). It follows the official exam guide dated June 1, 2026 and includes a domain-by-domain objective map, practical labs, validation steps, and exam-style knowledge checks.
+Prepare for the **Google Cloud Professional Machine Learning Engineer** certification with our [guided PMLE course](certifications/pmle/index.md). It follows the official exam guide dated June 1, 2026 and includes a domain-by-domain objective map, practical labs, validation steps, and exam-style knowledge checks.
 
 Use the [official PMLE exam guide](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf) as the authority for exam objectives and weights.
 

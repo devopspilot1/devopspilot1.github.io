@@ -287,7 +287,7 @@ BigQuery ML requires at least 10 training rows remaining after the train/eval sp
 
 ### Want More Practice?
 
-Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md).
+Continue with the [DevopsPilot quiz hub](../../../../../../quiz/index.md).
 
 ## What to remember for the exam
 

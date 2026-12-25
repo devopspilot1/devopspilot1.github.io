@@ -266,7 +266,7 @@ Time-series models (`ARIMA_PLUS`) use `ML.FORECAST(MODEL ..., STRUCT(horizon, co
 
 ### Want More Practice?
 
-Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md).
+Continue with the [DevopsPilot quiz hub](../../../../../../quiz/index.md).
 
 ## What to remember for the exam
 

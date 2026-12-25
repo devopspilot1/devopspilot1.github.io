@@ -440,7 +440,7 @@ Which BigQuery ML function generates predictions from a trained model?
 
 ### Want More Practice?
 
-Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md). The certification-specific PMLE question bank will be expanded as the course grows.
+Continue with the [DevopsPilot quiz hub](../../../../../../quiz/index.md). The certification-specific PMLE question bank will be expanded as the course grows.
 
 ## 14. Completion checklist
 

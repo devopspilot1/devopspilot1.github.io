@@ -185,7 +185,7 @@ L1 regularization (`L1_REG`) penalizes the absolute size of weights, pushing wea
 
 ### Want More Practice?
 
-Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md).
+Continue with the [DevopsPilot quiz hub](../../../../../../quiz/index.md).
 
 ## What to remember for the exam
 

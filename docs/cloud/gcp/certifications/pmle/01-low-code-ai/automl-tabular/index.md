@@ -179,7 +179,7 @@ AutoML Tabular uses `budget_milli_node_hours` (minimum `1000` = 1 node hour) to 
 
 ### Want More Practice?
 
-Continue with the [DevopsPilot quiz hub](../../../../../quiz/index.md).
+Continue with the [DevopsPilot quiz hub](../../../../../../quiz/index.md).
 
 ## What to remember for the exam
 
