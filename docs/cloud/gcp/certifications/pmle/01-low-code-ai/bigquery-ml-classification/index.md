@@ -278,7 +278,7 @@ SQL
 
 The query job trains the model. Wait for it to finish successfully before moving to the next step.
 
-List the models in the dataset:
+List the models in the dataset (`-m` / `--models` lists ML models instead of tables, because a BigQuery dataset can store tables, views, and ML models side by side):
 
 ```bash
 bq ls -m "$PROJECT_ID:$DATASET_ID"
@@ -307,7 +307,7 @@ bq show --model --format=prettyjson \
 | `MODEL_TYPE = 'LOGISTIC_REG'` | Selects logistic regression for classification |
 | `INPUT_LABEL_COLS = ['species']` | Identifies the target label |
 | `DATA_SPLIT_METHOD = 'RANDOM'` | Splits data randomly into training and evaluation sets (required when setting `DATA_SPLIT_EVAL_FRACTION`) |
-| `DATA_SPLIT_EVAL_FRACTION = 0.2` | Requests 20% evaluation data |
+| `DATA_SPLIT_EVAL_FRACTION = 0.2` | Holds out 20% of rows as evaluation (test) data and uses 80% for training |
 
 BigQuery ML determines whether logistic regression is binary or multiclass from the number of distinct label values. You do not need a separate multiclass model type.
 
@@ -401,6 +401,9 @@ A probability is a model estimate, not a guarantee that the prediction is correc
 
 Create a boosted tree classifier using the same source data:
 
+!!! note "Expected training time (5–15+ minutes)"
+    Unlike `LOGISTIC_REG` (which trains in seconds inside BigQuery slots), `BOOSTED_TREE_CLASSIFIER` provisions managed XGBoost training workers in the background. Even on a 150-row dataset, it commonly takes **5 to 15+ minutes** to finish (in our test run, it took ~15m 30s). Wait for the `bq query` job to complete.
+
 ```bash
 bq query \
   --project_id="$PROJECT_ID" \
@@ -438,6 +441,16 @@ FROM
     MODEL `pmle_lab.iris_boosted_tree`
   );
 SQL
+```
+
+**Output (example from a random 80/20 split):**
+
+```text
++--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+
+|     precision      |       recall       |      accuracy      |      f1_score      |      log_loss      |      roc_auc       |
++--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+
+| 0.9292207792207792 | 0.9206349206349206 | 0.9333333333333333 | 0.9241652067739025 | 0.2777779124643645 | 0.9636257076257077 |
++--------------------+--------------------+--------------------+--------------------+--------------------+--------------------+
 ```
 
 Compare the metrics and training characteristics. Do not choose a model based on a single metric alone. In a real project, use representative data, a split strategy that reflects the production use case, and a validation process that avoids leakage.
