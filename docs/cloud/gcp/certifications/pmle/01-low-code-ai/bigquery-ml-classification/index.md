@@ -528,12 +528,6 @@ Which BigQuery ML function generates predictions from a trained model?
 `ML.PREDICT` runs inference on new input rows using a trained BigQuery ML model (`ML.EVALUATE` scores held-out data, and `CREATE MODEL` trains it).
 </quiz>
 
----
-
-### Want More Practice?
-
-Continue with the [DevopsPilot quiz hub](../../../../../../quiz/index.md). The certification-specific PMLE question bank will be expanded as the course grows.
-
 ## 14. Completion checklist
 
 - [ ] Confirmed the preconfigured Google Cloud project is the intended project.
