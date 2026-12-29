@@ -69,6 +69,37 @@ gcloud ml vision detect-labels \
   gs://cloud-samples-data/vision/label/wakeupcat.jpg
 ```
 
+**Output (observed, truncated to top labels):**
+
+```json
+{
+  "responses": [
+    {
+      "labelAnnotations": [
+        {
+          "description": "Cat",
+          "mid": "/m/01yrx",
+          "score": 0.9920812,
+          "topicality": 0.7783918
+        },
+        {
+          "description": "Felidae",
+          "mid": "/m/0307l",
+          "score": 0.9801672,
+          "topicality": 0.08924206
+        },
+        {
+          "description": "Felinae",
+          "mid": "/m/07k6w8",
+          "score": 0.9661918,
+          "topicality": 0.052736573
+        }
+      ]
+    }
+  ]
+}
+```
+
 Run OCR (text detection) on an image:
 
 ```bash

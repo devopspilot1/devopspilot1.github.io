@@ -64,7 +64,7 @@ CREATE OR REPLACE MODEL `pmle_lab.penguin_mass_reg`
 OPTIONS (
   MODEL_TYPE = 'LINEAR_REG',
   INPUT_LABEL_COLS = ['body_mass_g'],
-  DATA_SPLIT_METHOD = 'AUTO_SPLIT',
+  DATA_SPLIT_METHOD = 'RANDOM',
   DATA_SPLIT_EVAL_FRACTION = 0.2
 ) AS
 SELECT
@@ -92,6 +92,16 @@ FROM ML.EVALUATE(MODEL `pmle_lab.penguin_mass_reg`);
 SQL
 ```
 
+**Output (observed):**
+
+```text
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error |      r2_score      | explained_variance |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+|    304.546543318826 | 138157.26138589188 |   0.008763653849302314 |     273.4418399293904 | 0.7996116669116388 | 0.8002707552530881 |
++---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+
+```
+
 ```bash
 bq query \
   --project_id="$PROJECT_ID" \
@@ -109,6 +119,16 @@ FROM ML.PREDICT(
   )
 );
 SQL
+```
+
+**Output (observed):**
+
+```text
++-----------------------+------------------+-----------------+-------------------+------+
+| predicted_body_mass_g | culmen_length_mm | culmen_depth_mm | flipper_length_mm | sex  |
++-----------------------+------------------+-----------------+-------------------+------+
+|     4439.203358358679 |             45.0 |            17.0 |             200.0 | MALE |
++-----------------------+------------------+-----------------+-------------------+------+
 ```
 
 - Look at `mean_absolute_error` (average error in grams) and `r2_score` (how well the features explain variance, closer to `1.0` is better).
@@ -160,6 +180,22 @@ FROM
 ORDER BY
   forecast_timestamp;
 SQL
+```
+
+**Output (observed):**
+
+```text
++---------------------+-----------------+-------------+-------------+
+| forecast_timestamp  | forecast_visits | lower_bound | upper_bound |
++---------------------+-----------------+-------------+-------------+
+| 2017-08-02 00:00:00 |          2523.2 |      2200.5 |      2845.8 |
+| 2017-08-03 00:00:00 |          2567.8 |      2186.7 |      2948.8 |
+| 2017-08-04 00:00:00 |          2342.8 |      1934.4 |      2751.1 |
+| 2017-08-05 00:00:00 |          1690.6 |      1256.8 |      2124.5 |
+| 2017-08-06 00:00:00 |          1792.4 |      1334.4 |      2250.4 |
+| 2017-08-07 00:00:00 |          2530.4 |      2049.5 |      3011.3 |
+| 2017-08-08 00:00:00 |          2595.2 |      2092.4 |      3098.0 |
++---------------------+-----------------+-------------+-------------+
 ```
 
 - `horizon` controls how many future time steps to predict.
@@ -217,6 +253,18 @@ GROUP BY
 ORDER BY
   CENTROID_ID;
 SQL
+```
+
+**Output (observed):**
+
+```text
++-------------+--------------------+
+| CENTROID_ID | flowers_in_cluster |
++-------------+--------------------+
+|           1 |                 55 |
+|           2 |                 49 |
+|           3 |                 46 |
++-------------+--------------------+
 ```
 
 - Notice `INPUT_LABEL_COLS` is **not** specified because clustering is unsupervised.
