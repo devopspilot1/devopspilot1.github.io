@@ -387,7 +387,17 @@ nav:
             - Model Garden Foundation Models: cloud/gcp/certifications/pmle/01-low-code-ai/model-garden-foundation-models/index.md
             - Document AI & Vision AI APIs: cloud/gcp/certifications/pmle/01-low-code-ai/ai-apis-document-vision/index.md
             - Gemini Cost, Latency & Availability: cloud/gcp/certifications/pmle/01-low-code-ai/gemini-cost-latency-availability/index.md
-          - 2. Managing Data and Models: cloud/gcp/certifications/pmle/02-data-and-models/index.md
+            - "Capstone 1: E-Commerce Churn & Support AI": cloud/gcp/certifications/pmle/01-low-code-ai/capstone-ecommerce-churn-and-support-ai/index.md
+          - 2. Managing Data and Models:
+            - Domain Overview: cloud/gcp/certifications/pmle/02-data-and-models/index.md
+            - Domain 2 Prerequisites (ML Data & GCP): cloud/gcp/certifications/pmle/02-data-and-models/prerequisites/index.md
+            - Data Prep (BigQuery, Dataflow & Spark): cloud/gcp/certifications/pmle/02-data-and-models/data-preprocessing-bigquery-dataflow-spark/index.md
+            - PII Protection & Cloud DLP: cloud/gcp/certifications/pmle/02-data-and-models/pii-privacy-sensitive-data-protection/index.md
+            - Vertex AI Feature Store: cloud/gcp/certifications/pmle/02-data-and-models/feature-store-online-offline/index.md
+            - Managed Notebooks (Workbench & Colab): cloud/gcp/certifications/pmle/02-data-and-models/managed-notebooks-workbench-colab/index.md
+            - Experiments, Pipelines & ML Metadata: cloud/gcp/certifications/pmle/02-data-and-models/experiments-pipelines-ml-metadata/index.md
+            - Predictive & GenAI Evaluation (LLM-as-a-Judge): cloud/gcp/certifications/pmle/02-data-and-models/evaluating-predictive-and-genai-models/index.md
+            - "Capstone 2: Real-Time Fraud Feature Platform": cloud/gcp/certifications/pmle/02-data-and-models/capstone-fraud-feature-platform-and-experimentation/index.md
           - 3. Scaling ML Models: cloud/gcp/certifications/pmle/03-scaling-ml-models/index.md
           - 4. Serving and Scaling Models: cloud/gcp/certifications/pmle/04-serving-and-scaling/index.md
           - 5. ML Pipelines and Automation: cloud/gcp/certifications/pmle/05-ml-pipelines/index.md

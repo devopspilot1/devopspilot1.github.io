@@ -11,7 +11,24 @@ description: "PMLE Domain 2 guide to data exploration, preprocessing, Feature St
 
 ## Before you start: prerequisites
 
-Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md), especially the sections on datasets, features, labels, and train/test splits.
+Start with the [common Machine Learning Fundamentals guide](../prerequisites/index.md) and the [Domain 2 Prerequisites: ML Data, Python, and GCP Services](prerequisites/index.md) guide.
+
+```mermaid
+graph TD
+    A["Raw Data<br/>(Tabular / Text / Images)"] --> B["BigQuery / Dataflow / Spark"]
+    B --> C["Cloud DLP<br/>(PII Protection)"]
+    C --> D["Feature Store<br/>(Offline + Online)"]
+    D --> E["Workbench / Colab Enterprise"]
+    E --> F["Experiments, ML Metadata & Eval"]
+
+    classDef client   fill:#dbeafe,stroke:#93c5fd,color:#1e3a5f
+    classDef service  fill:#dcfce7,stroke:#86efac,color:#14532d
+    classDef storage  fill:#fce7f3,stroke:#f9a8d4,color:#831843
+
+    class A client
+    class B,C,E,F service
+    class D storage
+```
 
 You should also be familiar with:
 
@@ -44,17 +61,18 @@ You can learn pandas, Dataflow, Spark, and managed feature services as you work 
 - Evaluate predictive and generative AI solutions using appropriate metrics, including LLM-as-a-judge where appropriate.
 - Track and compare model artifacts, versions, and lineage using Experiments and Agent Platform ML Metadata.
 
-## Guided labs to build
+## Guided labs and practice
 
-| Status | Lab | Objective |
+| Status | Chapter | Exam objective |
 |---|---|---|
-| Planned | Explore and profile a BigQuery dataset | 2.1 |
-| Planned | Preprocess data with BigQuery SQL and Dataflow | 2.1 |
-| Planned | Handle PII and sensitive training data | 2.1 |
-| Planned | Create and serve reusable ML features | 2.1, 4.2 |
-| Planned | Prototype a model in a managed notebook | 2.2 |
-| Planned | Track experiments and compare model runs | 2.3 |
-| Planned | Evaluate predictive and generative AI outputs | 2.3 |
+| Available | [Domain 2 Prerequisites: ML Data, Python & GCP Services](prerequisites/index.md) | Foundations |
+| Available | [Data Exploration & Preprocessing: BigQuery SQL, Dataflow & Spark](data-preprocessing-bigquery-dataflow-spark/index.md) | 2.1 |
+| Available | [Protecting Data Privacy and Handling PII (Cloud DLP)](pii-privacy-sensitive-data-protection/index.md) | 2.1 |
+| Available | [Vertex AI Feature Store: Offline Training & Online Serving](feature-store-online-offline/index.md) | 2.1, 4.2 |
+| Available | [Model Prototyping in Managed Notebooks (Workbench & Colab Enterprise)](managed-notebooks-workbench-colab/index.md) | 2.2 |
+| Available | [Tracking ML Experiments, Pipelines & ML Metadata](experiments-pipelines-ml-metadata/index.md) | 2.3 |
+| Available | [Evaluating Predictive & Generative AI Models (LLM-as-a-Judge)](evaluating-predictive-and-genai-models/index.md) | 2.3 |
+| Available | [Capstone 2: Real-Time Fraud Feature Platform & Experimentation](capstone-fraud-feature-platform-and-experimentation/index.md) | 2.1–2.3 |
 
 ## Google Skills
 

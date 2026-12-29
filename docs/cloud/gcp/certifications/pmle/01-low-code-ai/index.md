@@ -76,6 +76,7 @@ Prepare to:
 | Available | [Select and invoke a foundation model from Model Garden](model-garden-foundation-models/index.md) | 1.2 |
 | Available | [Build an AI API solution with Document AI or Vision](ai-apis-document-vision/index.md) | 1.2 |
 | Available | [Evaluate Gemini application cost, latency, and availability](gemini-cost-latency-availability/index.md) | 1.2 |
+| Available | [Capstone 1: Real-Time E-Commerce Churn & Support AI Platform](capstone-ecommerce-churn-and-support-ai/index.md) | 1.1–1.2 |
 
 ## Official training
 
