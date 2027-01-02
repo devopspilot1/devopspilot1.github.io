@@ -60,10 +60,20 @@ nav:
     - Overview: ssh/index.md
   - Shell Scripting:
     - Overview: shellscript/index.md
-    - Basics & Error Handling: shellscript/basics/index.md
-    - For Loops & Arrays: shellscript/for-loops-arrays/index.md
-    - While Loops & Conditionals: shellscript/while-loops-conditionals/index.md
-    - Functions & Automation: shellscript/functions-automation/index.md
+    - "1. Shebang, Permissions & Running Scripts": shellscript/shellscript-basics-shebang-execution/index.md
+    - "2. Variables, Exit Codes & Error Handling": shellscript/shellscript-variables-exit-codes-error-handling/index.md
+    - "3. If/Else, Case & File Checks": shellscript/shellscript-conditionals-file-checks/index.md
+    - "4. For Loops, Arrays & Arithmetic": shellscript/shellscript-for-loops-arrays/index.md
+    - "5. Nested Loops & Cleanup Automation": shellscript/shellscript-nested-loops-cleanup-automation/index.md
+    - "6. While Loops & Log Parsing": shellscript/shellscript-while-loops-log-parsing/index.md
+    - "7. Functions, Arguments & Return Values": shellscript/shellscript-functions-modular-scripts/index.md
+    - "8. Milestone: Linux Operations Toolkit": shellscript/shellscript-milestone-linux-ops-toolkit/index.md
+    - "9. User Provisioning Automation": shellscript/shellscript-user-lifecycle-automation/index.md
+    - "10. Command-Line Arguments, getopts & Input": shellscript/shellscript-cli-args-getopts-help/index.md
+    - "11. Working with APIs using curl & jq": shellscript/shellscript-json-apis-curl-jq/index.md
+    - "12. Traps, Lockfiles & Temp File Cleanup": shellscript/shellscript-traps-lockfiles-temp-cleanup/index.md
+    - "13. Text Processing with sed, awk & Cron": shellscript/shellscript-text-pipelines-sed-awk-cron/index.md
+    - "14. Milestone: E-Commerce Deployment Automation": shellscript/shellscript-milestone-ecommerce-deploy/index.md
   - Git:
     - Overview: git/index.md
     - Basics:

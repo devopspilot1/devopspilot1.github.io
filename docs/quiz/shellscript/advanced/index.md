@@ -219,7 +219,7 @@ How can you process command-line arguments using a loop?
 ---
 
 ### 📚 Study Guides
-- [Shell Scripting Functions & Automation](../../../shellscript/functions-automation/index.md)
+- [Shell Scripting Functions & Automation](../../../shellscript/shellscript-functions-modular-scripts/index.md)
 
 ---
 

@@ -219,7 +219,7 @@ Without a shebang, the script is interpreted by the current shell (e.g., `bash`,
 ---
 
 ### 📚 Study Guides
-- [Shell Scripting Basics & Error Handling](../../../shellscript/basics/index.md)
+- [Shell Scripting Basics & Error Handling](../../../shellscript/shellscript-basics-shebang-execution/index.md)
 
 ---
 

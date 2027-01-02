@@ -219,8 +219,8 @@ How do you break out of an infinite loop?
 ---
 
 ### 📚 Study Guides
-- [Shell Scripting Arrays & For Loops](../../../shellscript/for-loops-arrays/index.md)
-- [Shell Scripting While Loops & Conditionals](../../../shellscript/while-loops-conditionals/index.md)
+- [Shell Scripting Arrays & For Loops](../../../shellscript/shellscript-for-loops-arrays/index.md)
+- [Shell Scripting While Loops & Log Parsing](../../../shellscript/shellscript-while-loops-log-parsing/index.md)
 
 ---
 
