@@ -19,7 +19,7 @@ The course follows Google's **Professional Machine Learning Engineer exam guide 
 - **[Official PMLE certification page](https://cloud.google.com/learn/certification/machine-learning-engineer)** — exam format, registration, recommended experience, and preparation information.
 - **[Official exam guide — June 1, 2026](https://services.google.com/fh/files/misc/professional_machine_learning_engineer_exam_guide_english_new.pdf)** — authoritative list of exam domains and objectives.
 
-Use the official exam guide as the source of truth for exam coverage. The DevOpsPilot material provides practical implementation walkthroughs and validation steps for selected objectives.
+Use the official exam guide as the source of truth for exam coverage. The DevopsPilot material provides practical implementation walkthroughs and validation steps for selected objectives.
 
 ## Course structure
 

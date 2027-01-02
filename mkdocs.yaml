@@ -398,10 +398,39 @@ nav:
             - Experiments, Pipelines & ML Metadata: cloud/gcp/certifications/pmle/02-data-and-models/experiments-pipelines-ml-metadata/index.md
             - Predictive & GenAI Evaluation (LLM-as-a-Judge): cloud/gcp/certifications/pmle/02-data-and-models/evaluating-predictive-and-genai-models/index.md
             - "Capstone 2: Real-Time Fraud Feature Platform": cloud/gcp/certifications/pmle/02-data-and-models/capstone-fraud-feature-platform-and-experimentation/index.md
-          - 3. Scaling ML Models: cloud/gcp/certifications/pmle/03-scaling-ml-models/index.md
-          - 4. Serving and Scaling Models: cloud/gcp/certifications/pmle/04-serving-and-scaling/index.md
-          - 5. ML Pipelines and Automation: cloud/gcp/certifications/pmle/05-ml-pipelines/index.md
-          - 6. Monitoring AI Solutions: cloud/gcp/certifications/pmle/06-monitoring-ai/index.md
+          - 3. Scaling ML Models:
+            - Domain Overview: cloud/gcp/certifications/pmle/03-scaling-ml-models/index.md
+            - Domain 3 Prerequisites (Training & Accelerators): cloud/gcp/certifications/pmle/03-scaling-ml-models/prerequisites/index.md
+            - Model Selection & Tabular Workflows: cloud/gcp/certifications/pmle/03-scaling-ml-models/model-selection-and-tabular-workflows/index.md
+            - Custom Training Jobs & Packaging: cloud/gcp/certifications/pmle/03-scaling-ml-models/custom-training-jobs-and-packaging/index.md
+            - Hyperparameter Tuning & Troubleshooting: cloud/gcp/certifications/pmle/03-scaling-ml-models/hyperparameter-tuning-and-troubleshooting/index.md
+            - Foundation Model Fine-Tuning: cloud/gcp/certifications/pmle/03-scaling-ml-models/foundation-model-fine-tuning/index.md
+            - Accelerators & Distributed Training: cloud/gcp/certifications/pmle/03-scaling-ml-models/accelerators-and-distributed-training/index.md
+            - "Capstone 3: Scalable Custom Training & Tuning": cloud/gcp/certifications/pmle/03-scaling-ml-models/capstone-scalable-training-pipeline/index.md
+          - 4. Serving and Scaling Models:
+            - Domain Overview: cloud/gcp/certifications/pmle/04-serving-and-scaling/index.md
+            - Domain 4 Prerequisites (Inference & Containers): cloud/gcp/certifications/pmle/04-serving-and-scaling/prerequisites/index.md
+            - Batch vs. Online Inference: cloud/gcp/certifications/pmle/04-serving-and-scaling/batch-vs-online-inference/index.md
+            - Model Registry & Custom Containers: cloud/gcp/certifications/pmle/04-serving-and-scaling/custom-containers-and-model-registry/index.md
+            - Traffic Splitting & Canary Rollouts: cloud/gcp/certifications/pmle/04-serving-and-scaling/traffic-splitting-canary-ab-rollouts/index.md
+            - Private Endpoints & Autoscaling: cloud/gcp/certifications/pmle/04-serving-and-scaling/private-endpoints-and-autoscaling/index.md
+            - "Capstone 4: Multi-Version Canary Serving": cloud/gcp/certifications/pmle/04-serving-and-scaling/capstone-production-serving-platform/index.md
+          - 5. ML Pipelines and Automation:
+            - Domain Overview: cloud/gcp/certifications/pmle/05-ml-pipelines/index.md
+            - Domain 5 Prerequisites (DAGs & CI/CD/CT): cloud/gcp/certifications/pmle/05-ml-pipelines/prerequisites/index.md
+            - End-to-End Pipelines (KFP): cloud/gcp/certifications/pmle/05-ml-pipelines/vertex-ai-pipelines-kfp/index.md
+            - Data/Model Validation & Preprocessing Parity: cloud/gcp/certifications/pmle/05-ml-pipelines/data-model-validation-and-preprocessing-parity/index.md
+            - Automated Retraining Policies: cloud/gcp/certifications/pmle/05-ml-pipelines/continuous-training-retraining-policies/index.md
+            - CI/CD/CT with Cloud Build: cloud/gcp/certifications/pmle/05-ml-pipelines/cicd-ct-with-cloud-build/index.md
+            - "Capstone 5: Automated CT Pipeline": cloud/gcp/certifications/pmle/05-ml-pipelines/capstone-automated-ct-pipeline/index.md
+          - 6. Monitoring AI Solutions:
+            - Domain Overview: cloud/gcp/certifications/pmle/06-monitoring-ai/index.md
+            - Domain 6 Prerequisites (Skew, Drift & Security): cloud/gcp/certifications/pmle/06-monitoring-ai/prerequisites/index.md
+            - AI Security & Model Armor: cloud/gcp/certifications/pmle/06-monitoring-ai/ai-security-safety-and-model-armor/index.md
+            - Responsible AI & Explainability: cloud/gcp/certifications/pmle/06-monitoring-ai/responsible-ai-and-explainability/index.md
+            - Model Monitoring (Skew & Drift): cloud/gcp/certifications/pmle/06-monitoring-ai/model-monitoring-skew-and-drift/index.md
+            - Monitoring & Evaluating GenAI: cloud/gcp/certifications/pmle/06-monitoring-ai/monitoring-and-evaluating-genai/index.md
+            - "Capstone 6: AI Guardrails & Drift Monitoring": cloud/gcp/certifications/pmle/06-monitoring-ai/capstone-ai-observability-and-guardrails/index.md
       - Projects:
         - Overview: cloud/gcp/projects/index.md
         - Deploy Python App to Cloud Run: cloud/gcp/projects/deploy-python-cloud-run/index.md

@@ -11,7 +11,7 @@ description: "PMLE Domain 4 guide to batch and online inference, model packaging
 
 ## Before you start: prerequisites
 
-Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md). Make sure you can explain the difference between training a model and using it to make predictions (inference).
+Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md) and the [Domain 4 Prerequisites: Inference, Containers & Serving Scale](prerequisites/index.md) guide. Make sure you can explain the difference between training a model and using it to make predictions (inference).
 
 Also review these concepts:
 
@@ -41,17 +41,16 @@ You can learn the Google Cloud serving products and deployment options inside th
 - Scale the serving backend based on throughput, including Agent Platform Inference and containerized serving.
 - Tune models for production training and serving requirements.
 
-## Guided labs to build
+## Guided labs and practice
 
-| Status | Lab | Objective |
+| Status | Chapter | Exam objective |
 |---|---|---|
-| Planned | Compare batch and online inference | 4.1 |
-| Planned | Package a PyTorch or XGBoost model in a custom container | 4.1 |
-| Planned | Register and version a model | 4.1 |
-| Planned | Deploy a model and validate online predictions | 4.1 |
-| Planned | Implement a canary or traffic-split rollout | 4.1 |
-| Planned | Compare public and private endpoints | 4.2 |
-| Planned | Scale serving capacity for throughput and latency | 4.2 |
+| Available | [Domain 4 Prerequisites: Inference, Containers & Serving Scale](prerequisites/index.md) | Foundations |
+| Available | [Batch vs. Online Inference & Service Selection](batch-vs-online-inference/index.md) | 4.1 |
+| Available | [Model Registry, Versioning & Custom Serving Containers](custom-containers-and-model-registry/index.md) | 4.1 |
+| Available | [Traffic Splitting, Canary Rollouts & Pre/Postprocessing](traffic-splitting-canary-ab-rollouts/index.md) | 4.1 |
+| Available | [Private Endpoints, Hardware Sizing & Autoscaling](private-endpoints-and-autoscaling/index.md) | 4.2 |
+| Available | [Capstone 4: Multi-Version Canary Serving Platform](capstone-production-serving-platform/index.md) | 4.1–4.2 |
 
 ## Google Skills
 

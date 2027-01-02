@@ -93,6 +93,8 @@ curl -sS -X POST \
 
 ### Step 3: Python SDK for FeatureGroup, FeatureOnlineStore & FeatureView
 
+> **Note:** Creating a `FeatureOnlineStore` with Optimized serving (`create_optimized_store`) is no longer supported on Vertex AI (`400 InvalidArgument`); use `create_bigtable_store(...)` instead, and pass a standard 5-field cron expression (`"0 * * * *"`) to `sync_config`.
+
 ```bash
 [labuser@container ~]$ cat > setup_feature_store.py << 'EOF'
 import os
@@ -115,25 +117,33 @@ fg.create_feature(name="orders_7d")
 fg.create_feature(name="avg_spend")
 print("Created FeatureGroup:", fg.resource_name)
 
-# 2. Create an Optimized FeatureOnlineStore
-fos = feature_store.FeatureOnlineStore.create_optimized_store(name="pmle_online_store")
+# 2. Create a Bigtable-backed FeatureOnlineStore
+fos = feature_store.FeatureOnlineStore.create_bigtable_store(
+    name="pmle_online_store",
+    min_node_count=1,
+    max_node_count=1,
+    cpu_utilization_target=50,
+)
 print("Created FeatureOnlineStore:", fos.resource_name)
 
-# 3. Create a FeatureView linking the FeatureGroup features to the Online Store
+# 3. Create a FeatureView linking the BigQuery source to the Online Store
 fv = fos.create_feature_view(
     name="user_rfm_fv",
     source=feature_store.utils.FeatureViewBigQuerySource(
         uri=f"bq://{project}.pmle_fs.user_features",
         entity_id_columns=["entity_id"],
     ),
-    sync_config="TZ=UTC 0 * * * *",
+    sync_config="0 * * * *",
 )
 print("Created FeatureView:", fv.resource_name)
 EOF
 python3 setup_feature_store.py
+Created FeatureGroup: projects/1016261095644/locations/us-central1/featureGroups/user_rfm_fg
+Created FeatureOnlineStore: projects/1016261095644/locations/us-central1/featureOnlineStores/pmle_online_store
+Created FeatureView: projects/1016261095644/locations/us-central1/featureOnlineStores/pmle_online_store/featureViews/user_rfm_fv
 ```
 
-### Step 3: Trigger Sync & Read Low-Latency Online Features
+### Step 4: Trigger Sync & Read Low-Latency Online Features
 
 ```bash
 [labuser@container ~]$ cat > read_online_features.py << 'EOF'
@@ -141,22 +151,53 @@ import os, time
 import vertexai
 from vertexai.resources.preview import feature_store
 
-vertexai.init(project=os.environ["PROJECT_ID"], location=os.environ["REGION"])
-fos = feature_store.FeatureOnlineStore("pmle_online_store")
-fv = feature_store.FeatureView("user_rfm_fv", feature_online_store_id="pmle_online_store")
+project = os.environ["PROJECT_ID"]
+region = os.environ["REGION"]
+vertexai.init(project=project, location=region)
+
+fv = feature_store.FeatureView(
+    f"projects/{project}/locations/{region}/featureOnlineStores/pmle_online_store/featureViews/user_rfm_fv"
+)
 
 sync_op = fv.sync()
-print("Sync triggered:", sync_op.resource_name)
+print("Started sync:", sync_op.resource_name)
 
-# Wait briefly or poll sync status before reading online values
-time.sleep(15)
+# Poll until the sync run records a non-zero end_time
+for _ in range(30):
+    syncs = fv.list_syncs()
+    if syncs and syncs[0].gca_resource.run_time.end_time.seconds > 0:
+        break
+    time.sleep(10)
+
 resp = fv.read(key=["user_101"])
-print("Online feature response:", resp.to_dict())
+print("Online read result (user_101):", resp)
 EOF
 python3 read_online_features.py
+Connecting to Bigtable online store name pmle_online_store
+Online read result (user_101): FeatureViewReadResponse(_response=key_values {
+  features {
+    name: "orders_7d"
+    value {
+      int64_value: 5
+    }
+  }
+  features {
+    name: "avg_spend"
+    value {
+      double_value: 42.5
+    }
+  }
+  features {
+    name: "feature_timestamp"
+    value {
+      int64_value: 1767225600000000
+    }
+  }
+}
+)
 ```
 
-### Step 4: Clean Up Feature Store Resources
+### Step 5: Clean Up Feature Store Resources
 
 ```bash
 [labuser@container ~]$ python3 -c "
@@ -168,6 +209,8 @@ fos.delete(force=True)
 feature_store.FeatureGroup('user_rfm_fg').delete(force=True)
 "
 bq rm -r -f -d "${PROJECT_ID}:pmle_fs"
+FeatureOnlineStore resource projects/1016261095644/locations/us-central1/featureOnlineStores/pmle_online_store deleted.
+FeatureGroup resource projects/1016261095644/locations/us-central1/featureGroups/user_rfm_fg deleted.
 ```
 
 ---

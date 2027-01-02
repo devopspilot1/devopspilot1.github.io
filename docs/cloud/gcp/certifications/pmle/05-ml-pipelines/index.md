@@ -11,7 +11,7 @@ description: "PMLE Domain 5 guide to data and model validation, pipeline orchest
 
 ## Before you start: prerequisites
 
-Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md), particularly the end-to-end ML workflow and the distinction between training, evaluation, and inference.
+Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md) and the [Domain 5 Prerequisites: DAGs, Orchestration & CI/CD/CT](prerequisites/index.md) guide, particularly the end-to-end ML workflow and the distinction between training, evaluation, and inference.
 
 You should also understand:
 
@@ -37,16 +37,16 @@ You do not need prior experience with an ML pipeline product. This domain introd
 - Determine an appropriate retraining policy.
 - Deploy models through continuous integration, continuous delivery, and continuous training (CI/CD/CT) pipelines, including Cloud Build.
 
-## Guided labs to build
+## Guided labs and practice
 
-| Status | Lab | Objective |
+| Status | Chapter | Exam objective |
 |---|---|---|
-| Planned | Build a reusable end-to-end ML pipeline | 5.1 |
-| Planned | Add data and model validation gates | 5.1 |
-| Planned | Orchestrate preprocessing, training, and evaluation | 5.1 |
-| Planned | Keep training and serving preprocessing consistent | 5.1 |
-| Planned | Schedule or trigger model retraining | 5.2 |
-| Planned | Implement a CI/CD/CT workflow with Cloud Build | 5.2 |
+| Available | [Domain 5 Prerequisites: DAGs, Orchestration & CI/CD/CT](prerequisites/index.md) | Foundations |
+| Available | [End-to-End ML Pipelines with KFP & Agent Platform Pipelines](vertex-ai-pipelines-kfp/index.md) | 5.1 |
+| Available | [Data & Model Validation Gates & Preprocessing Parity](data-model-validation-and-preprocessing-parity/index.md) | 5.1 |
+| Available | [Automated Retraining Policies & Event-Driven Triggers](continuous-training-retraining-policies/index.md) | 5.2 |
+| Available | [CI/CD/CT Workflows with Cloud Build](cicd-ct-with-cloud-build/index.md) | 5.2 |
+| Available | [Capstone 5: Automated CI/CD/CT Retraining Pipeline](capstone-automated-ct-pipeline/index.md) | 5.1–5.2 |
 
 ## Google Skills
 

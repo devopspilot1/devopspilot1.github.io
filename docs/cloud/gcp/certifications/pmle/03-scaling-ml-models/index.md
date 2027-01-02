@@ -11,7 +11,7 @@ description: "PMLE Domain 3 guide to model selection, custom training, hyperpara
 
 ## Before you start: prerequisites
 
-Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md), including the hands-on Iris classification example.
+Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md) and the [Domain 3 Prerequisites: Model Selection, Training & Accelerators](prerequisites/index.md) guide, including the hands-on Iris classification example.
 
 Before working through custom training and tuning, be comfortable with:
 
@@ -46,17 +46,17 @@ You do not need to implement neural networks or derive gradient-descent equation
 - Evaluate CPU, GPU, and TPU options.
 - Understand distributed training on GPUs and TPUs using data and model parallelism.
 
-## Guided labs to build
+## Guided labs and practice
 
-| Status | Lab | Objective |
+| Status | Chapter | Exam objective |
 |---|---|---|
-| Planned | Move from notebook prototype to reproducible training code | 3.1, 3.2 |
-| Planned | Submit a custom training job | 3.2 |
-| Planned | Configure hyperparameter tuning | 3.2 |
-| Planned | Diagnose common training-job failures | 3.2 |
-| Planned | Fine-tune a foundation model and assess whether tuning is justified | 3.2 |
-| Planned | Compare CPU, GPU, and TPU training options | 3.3 |
-| Planned | Understand data parallelism versus model parallelism | 3.3 |
+| Available | [Domain 3 Prerequisites: Model Selection, Training & Accelerators](prerequisites/index.md) | Foundations |
+| Available | [Model Selection, Interpretability & Tabular Workflows](model-selection-and-tabular-workflows/index.md) | 3.1 |
+| Available | [Custom Training Jobs, Data Ingestion & Packaging](custom-training-jobs-and-packaging/index.md) | 3.2 |
+| Available | [Hyperparameter Tuning & Troubleshooting Training Failures](hyperparameter-tuning-and-troubleshooting/index.md) | 3.2 |
+| Available | [Foundation Model Fine-Tuning (Prompting vs Tuning vs LoRA)](foundation-model-fine-tuning/index.md) | 3.2 |
+| Available | [CPU, GPU, TPU & Distributed Training (Data vs Model Parallelism)](accelerators-and-distributed-training/index.md) | 3.3 |
+| Available | [Capstone 3: Scalable Custom Training & Tuning Pipeline](capstone-scalable-training-pipeline/index.md) | 3.1–3.3 |
 
 ## Google Skills
 

@@ -139,7 +139,7 @@ response = dlp.deidentify_content(
 print("Sanitized text:", response.item.value)
 EOF
 python3 dlp_deidentify.py
-Sanitized text: Customer [PERSON_NAME] ([EMAIL_ADDRESS], phone [PHONE_NUMBER]) reported a billing error.
+Sanitized text: Customer [PERSON_NAME] ([PERSON_NAME][EMAIL_ADDRESS][PERSON_NAME], phone [PHONE_NUMBER]) reported a billing error.
 ```
 
 ### Step 4: Enforce BigQuery Dynamic Data Masking (SQL Example)

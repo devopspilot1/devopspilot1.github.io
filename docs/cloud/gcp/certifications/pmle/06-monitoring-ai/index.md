@@ -11,7 +11,7 @@ description: "PMLE Domain 6 guide to AI security, responsible AI, explainability
 
 ## Before you start: prerequisites
 
-Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md), especially its sections on classification/regression metrics, model evaluation, and the ML lifecycle.
+Complete the [common Machine Learning Fundamentals guide](../prerequisites/index.md) and the [Domain 6 Prerequisites: AI Security, Drift, Skew & Observability](prerequisites/index.md) guide, especially its sections on classification/regression metrics, model evaluation, and the ML lifecycle.
 
 Review these concepts before the monitoring lessons:
 
@@ -39,17 +39,16 @@ The domain lessons explain how to identify and respond to these risks in AI syst
 - Monitor training-serving skew, data drift, concept drift, and feature attribution drift.
 - Monitor, test, and evaluate generative AI solutions.
 
-## Guided labs to build
+## Guided labs and practice
 
-| Status | Lab | Objective |
+| Status | Chapter | Exam objective |
 |---|---|---|
-| Planned | Identify training-serving skew and data drift | 6.2 |
-| Planned | Distinguish data drift from concept drift | 6.2 |
-| Planned | Configure model monitoring and alerting | 6.2 |
-| Planned | Inspect feature attribution drift | 6.2 |
-| Planned | Evaluate model explanations and bias | 6.1 |
-| Planned | Protect a generative AI workflow from prompt and data risks | 6.1 |
-| Planned | Evaluate and troubleshoot a generative AI application | 6.2 |
+| Available | [Domain 6 Prerequisites: AI Security, Drift, Skew & Observability](prerequisites/index.md) | Foundations |
+| Available | [AI Security, Prompt Injection Defense & Model Armor](ai-security-safety-and-model-armor/index.md) | 6.1 |
+| Available | [Responsible AI, Bias Monitoring & Model Explainability](responsible-ai-and-explainability/index.md) | 6.1 |
+| Available | [Continuous Model Monitoring: Skew, Data Drift & Concept Drift](model-monitoring-skew-and-drift/index.md) | 6.2 |
+| Available | [Monitoring, Testing & Troubleshooting Generative AI](monitoring-and-evaluating-genai/index.md) | 6.2 |
+| Available | [Capstone 6: End-to-End AI Guardrails & Drift Monitoring](capstone-ai-observability-and-guardrails/index.md) | 6.1–6.2 |
 
 ## Google Skills
 

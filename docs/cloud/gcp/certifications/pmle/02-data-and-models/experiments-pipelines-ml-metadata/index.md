@@ -78,9 +78,9 @@ dataset_artifact = aiplatform.Artifact.create(
 )
 
 for c_val in [0.1, 1.0, 10.0]:
-    run_name = f"logreg-c-{str(c_val).replace('.', '_')}"
+    run_name = f"logreg-c-{str(c_val).replace('.', '-')}"
     with aiplatform.start_run(run=run_name):
-        model = LogisticRegression(C=c_val, max_iter=1000).fit(X_train, y_train)
+        model = LogisticRegression(C=c_val, max_iter=5000).fit(X_train, y_train)
         probs = model.predict_proba(X_test)[:, 1]
         preds = model.predict(X_test)
 
@@ -100,6 +100,10 @@ df = aiplatform.get_experiment_df("pmle-d2-churn-exp")
 print(df[["run_name", "param.C", "metric.roc_auc", "metric.f1"]])
 EOF
 python3 run_experiments.py
+        run_name  param.C  metric.roc_auc  metric.f1
+0  logreg-c-10-0     10.0        0.995742   0.965517
+1   logreg-c-1-0      1.0        0.997707   0.965517
+2   logreg-c-0-1      0.1        0.998035   0.972222
 ```
 
 ### Step 3: Clean Up the Demo Experiment

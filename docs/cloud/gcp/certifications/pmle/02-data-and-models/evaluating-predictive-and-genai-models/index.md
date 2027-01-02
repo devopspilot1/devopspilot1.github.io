@@ -72,12 +72,12 @@ vertexai.init(project=os.environ["PROJECT_ID"], location=os.environ["REGION"])
 eval_dataset = pd.DataFrame([
     {
         "context": "DevopsPilot Pro grants 50-minute lab sessions and access to all tracks.",
-        "instruction": "Summarize the Pro plan session duration.",
+        "prompt": "Summarize the Pro plan session duration.",
         "response": "DevopsPilot Pro gives you 50-minute lab sessions across all tracks.",
     },
     {
         "context": "DevopsPilot Pro grants 50-minute lab sessions and access to all tracks.",
-        "instruction": "Summarize the Pro plan session duration.",
+        "prompt": "Summarize the Pro plan session duration.",
         "response": "Pro includes unlimited 24-hour sessions and free hardware.",
     },
 ])
@@ -97,6 +97,15 @@ print(result.metrics_table[["response", "groundedness/score", "coherence/score"]
 EOF
 python3 eval_genai_judge.py
 ```
+
+> **Note:** LLM-as-a-Judge metrics (`GROUNDEDNESS`, `COHERENCE`) require access to the Vertex AI autorater model in your selected region. For deterministic lexical checks without an autorater model (for example in restricted sandbox projects), pass `metrics=["rouge_l", "exact_match"]` with a `"reference"` column:
+>
+> ```text
+> All 4 metric requests are successfully computed.
+>                                                               response  rouge_l/score  exact_match/score
+> 0  DevopsPilot Pro gives you 50-minute lab sessions across all tracks.       0.857143                0.0
+> 1           Pro includes unlimited 24-hour sessions and free hardware.       0.210526                0.0
+> ```
 
 Look at what the judge catches: the second response is **coherent** (well-written English) but fails **groundedness** because `"unlimited 24-hour sessions"` contradicts the context!
 
