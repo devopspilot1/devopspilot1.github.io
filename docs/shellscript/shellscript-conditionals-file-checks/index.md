@@ -11,8 +11,6 @@ description: "Use Bash if/elif/else, [[ ]] test operators, string/numeric compar
 
 Use Bash if/elif/else, [[ ]] test operators, string/numeric comparisons, file checks (-f, -d, -s), and case statements for service control.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: Check If a File Exists (test, [ ], and [[ ]])
@@ -267,6 +265,10 @@ How this works:
 - `${ACTION,,}` converts the input to lowercase so `START` and `start` match the same pattern.
 - Each branch ends with `;;` to stop falling through to other cases.
 - `*)` is the wildcard fallback that prints `INVALID` to stderr (`&gt;&amp;2`) and exits with `1`.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

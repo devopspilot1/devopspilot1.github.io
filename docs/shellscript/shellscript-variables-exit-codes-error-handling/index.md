@@ -11,8 +11,6 @@ description: "Master Bash variables, parameter expansion defaults, exit codes ($
 
 Master Bash variables, parameter expansion defaults, exit codes ($?), and strict error handling with set -euo pipefail including its caveats.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: Store Values in Variables
@@ -350,6 +348,10 @@ How this works:
 - `TARGET="${1:-}"` safely defaults `$1` to an empty string so `set -u` does not fail when no argument is passed.
 - `if [[ -z "$TARGET" ]]; then` checks whether `TARGET` is empty (`-z`).
 - `> &2` sends the error message to standard error before exiting with status code `2`.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

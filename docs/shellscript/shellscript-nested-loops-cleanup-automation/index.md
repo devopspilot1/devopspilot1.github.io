@@ -11,8 +11,6 @@ description: "Use nested for loops, file-size thresholds, and --dry-run safety f
 
 Use nested for loops, file-size thresholds, and --dry-run safety flags to clean up temporary and oversized files across multiple directories.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: Basic Nested for Loops
@@ -241,6 +239,10 @@ How this works:
 - The outer loop (`for folder in "${TARGET_FOLDERS[@]}"`) iterates through `log_files`, `error_files`, and `access_files`.
 - The inner loop (`for extension in "${FILE_EXTENSIONS[@]}"`) runs for both `.log` and `.txt` inside each folder.
 - `find "${TARGET_PATH}/${folder}" -type f -name "*${extension}" -mmin +"${TARGET_TIME_IN_MINUTES}" -delete` removes only matching regular files modified more than 1 minute ago, leaving `keep.conf` untouched.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

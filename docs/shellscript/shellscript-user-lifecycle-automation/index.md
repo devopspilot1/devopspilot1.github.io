@@ -11,8 +11,6 @@ description: "Automate idempotent Linux user creation and deletion with input va
 
 Automate idempotent Linux user creation and deletion with input validation and audit logging using useradd, userdel, and id.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: Validate Usernames & Idempotent User Creation
@@ -186,6 +184,10 @@ How this works:
 
 - `cat &lt;&lt;'EOF' &gt;&gt; manage_users.sh` appends `delete_user` to the existing script without overwriting Task 1.
 - `delete_user` checks `id "$user"` first so deleting a missing user logs `User &lt;user&gt; does not exist` and succeeds idempotently, while an existing user is removed with `userdel -r` and logged as `User &lt;user&gt; deleted`.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

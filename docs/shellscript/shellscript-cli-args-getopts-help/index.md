@@ -11,8 +11,6 @@ description: "Build CLI automation wrappers using positional parameters ($0, $1,
 
 Build CLI automation wrappers using positional parameters ($0, $1, $@, $#), getopts flags, interactive read -r validation, and here-documents.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: Positional Parameters & getopts Flag Parsing
@@ -133,6 +131,10 @@ How this works:
 
 - `read -r -p "..." ans || true` prompts and reads one line into `ans` without interpreting backslashes (`-r`), while `|| true` prevents EOF from aborting under `set -e`.
 - `${ans,,}` lowercases the input so `YES` or `yes` matches cleanly.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

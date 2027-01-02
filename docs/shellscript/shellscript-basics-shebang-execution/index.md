@@ -11,8 +11,6 @@ description: "Learn how to write, save, and run Bash scripts using shebangs, exe
 
 Learn how to write, save, and run Bash scripts using shebangs, executable permissions, relative and absolute paths, extensionless scripts, and default shell behavior.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: Create Your First Bash Script
@@ -188,6 +186,10 @@ How this works:
 
 - Without a `#!` shebang on line 1, the kernel/shell falls back to the user's default shell (`$SHELL`, usually `/bin/sh` or `/bin/bash`).
 - `echo "Running with default shell"` prints the message using that default interpreter.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

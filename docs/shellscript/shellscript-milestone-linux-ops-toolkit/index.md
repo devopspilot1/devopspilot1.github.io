@@ -11,8 +11,6 @@ description: "Beginner Milestone integrating Labs 1-7: build a modular Linux Ope
 
 Beginner Milestone integrating Labs 1-7: build a modular Linux Operations Toolkit with CLI flags, disk usage reporting, log severity summaries, --dry-run cleanup, and an operational report.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: CLI Options, --help & Input Validation
@@ -248,6 +246,10 @@ toolkit/cache
 How this works:
 
 - `write_report` uses a `&lt;&lt;REPORT` here-document to write the collected environment, disk usage, log counts, and cleanup mode into `toolkit/output/report.txt`.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

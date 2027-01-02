@@ -11,8 +11,6 @@ description: "Combine grep, cut, sort, uniq, sed, and awk for log and config pip
 
 Combine grep, cut, sort, uniq, sed, and awk for log and config pipelines, and validate cron schedules with an isolated environment harness.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: SRE Log Analyzer Script (cut, sort, uniq & awk)
@@ -140,6 +138,10 @@ How this works:
 - `[[ -z "$ENV_NAME" || ! "$PORT" =~ ^[0-9]+$ ]]` validates inputs before touching config files, exiting `2` if invalid.
 - `-e '/^#/d'` deletes comment lines starting with `#`, while `s/__ENV__/.../g` and `s/__PORT__/.../g` substitute placeholders into `app_ops/app.conf`.
 - `sed -i.bak "s/^LOG_LEVEL=.*/LOG_LEVEL=${LOG_LEVEL}/"` saves the pre-patch file to `app_ops/app.conf.bak` and updates `LOG_LEVEL` in place.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

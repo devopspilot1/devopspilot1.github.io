@@ -11,8 +11,6 @@ description: "Structure reusable Bash functions with local variables, positional
 
 Structure reusable Bash functions with local variables, positional arguments, stdout vs return codes, nameref array returns, and ShellCheck best practices.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: What Is a Function? (Basic Function & Arguments)
@@ -180,6 +178,10 @@ How this works:
 
 - `has_command` returns exit status `0` if the tool exists in `$PATH`, or non-zero otherwise.
 - `audit_tools` loops over `tools` and calls `if has_command "$tool"; then` directly — cleanly separating the check logic from the reporting loop.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

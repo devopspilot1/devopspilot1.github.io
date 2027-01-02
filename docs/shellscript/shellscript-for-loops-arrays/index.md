@@ -11,8 +11,6 @@ description: "Iterate over lists, Bash arrays, and directories using for loops w
 
 Iterate over lists, Bash arrays, and directories using for loops while tracking counters and totals with $(( )) arithmetic expansion.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: Write Your First for Loop
@@ -231,6 +229,10 @@ How this works:
 - `for d in "${DIRS[@]}"; do` iterates safely over every element in the array.
 - `$(du -sk "$d" | awk '{print $1}')` captures the directory size in KB and prints each result with `echo`.
 - `count=$((count + 1))` increments the counter using arithmetic expansion before printing `TOTAL_DIRS`.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

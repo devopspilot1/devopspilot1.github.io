@@ -11,8 +11,6 @@ description: "Intermediate Milestone integrating Labs 1-13: automate a real e-co
 
 Intermediate Milestone integrating Labs 1-13: automate a real e-commerce deployment workflow with pre-flight checks, checksum verification, SQLite database migrations, Python backend upgrade on port 8000, live health checks, automatic rollback on failure, and JSON reporting.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: Pre-Flight, Locking, Checksum & Config Rendering
@@ -427,6 +425,10 @@ How this works:
 
 - Sources `ecom-deploy/config/app.env` for `APP_ENV` and `PORT`, extracts the active version from `releases/current.txt`, and checks `deploy.log` for `DEPLOY_SUCCESS` or `HEALTH_CHECK_FAILED_ROLLBACK`.
 - Uses `jq -n` with `--arg` (for strings) and `--argjson` (for numeric `port` and boolean `rollback`) to write valid JSON into `ecom-deploy/logs/report.json`.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

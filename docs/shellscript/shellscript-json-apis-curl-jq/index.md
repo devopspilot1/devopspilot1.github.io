@@ -11,8 +11,6 @@ description: "Generate valid JSON tool-version inventories with jq and query a l
 
 Generate valid JSON tool-version inventories with jq and query a local mock HTTP API endpoint safely using curl timeouts and HTTP status handling.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: Build a Tool Version JSON Report with jq
@@ -143,6 +141,10 @@ How this works:
 - `curl -fsS --max-time 3` fails on HTTP 4xx/5xx errors (`-f`), hides progress (`-s`) while showing errors (`-S`), and aborts after 3 seconds.
 - `jq -e '.services | type == "array"'` checks that `.services` is a JSON array (`type` returns `"array"`, `"object"`, `"string"`, `"number"`, `"boolean"`, or `"null"`), and `-e` exits non-zero if `false`/`null` so `set -euo pipefail` stops immediately on unexpected payloads.
 - Counting non-healthy services (`select(.status != "healthy")`) lets CI/CD pipelines fail fast (`exit 1`) when any service is degraded.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

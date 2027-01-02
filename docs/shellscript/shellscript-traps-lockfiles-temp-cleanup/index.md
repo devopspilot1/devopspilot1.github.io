@@ -11,8 +11,6 @@ description: "Use mktemp, trap EXIT/INT/TERM cleanup handlers, and flock non-blo
 
 Use mktemp, trap EXIT/INT/TERM cleanup handlers, and flock non-blocking file locks to prevent temp-file leaks and overlapping cron runs.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: Safe Temp Files with mktemp & trap
@@ -140,6 +138,10 @@ How this works:
 - `exec 9&gt;job.lock` keeps `job.lock` open on file descriptor `9` until the script exits.
 - `flock -n 9 || { echo "Already locked: another instance is running" &gt;&amp;2; exit 1; }` ensures only one instance can pass this line at a time.
 - When the background run finishes, the kernel automatically unlocks `job.lock` so the next run succeeds again.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

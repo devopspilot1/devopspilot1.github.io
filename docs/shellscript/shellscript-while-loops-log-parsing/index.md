@@ -11,8 +11,6 @@ description: "Read files safely line by line with IFS= read -r, route log severi
 
 Read files safely line by line with IFS= read -r, route log severities to separate files, avoid subshell variable loss, and break bounded loops.
 
-{% include-markdown ".partials/shellscript-labs-callout.md" %}
-
 ---
 
 ## Task 1: Basic while Loop & Single-Line Loop
@@ -252,6 +250,10 @@ How this works:
 - `while true` loops infinitely, sleeping `1` second between checks while `ready.txt` is missing.
 - Appending `&amp;` starts the script in the background so you do not need a second terminal to inspect its process ID (`ps -ef`) or create `ready.txt`.
 - Once `touch ready.txt` creates the file, `[[ -f "ready.txt" ]]` becomes true and `break` exits the loop cleanly.
+
+---
+
+{% include-markdown ".partials/shellscript-labs-callout.md" %}
 
 ---
 

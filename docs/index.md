@@ -337,7 +337,10 @@ hide:
   <div class="step-item">
     <div class="step-num">3</div>
     <div class="step-info">
-      <h4>Shell Scripting</h4>
+      <h4 style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px;">
+        Shell Scripting
+        <span class="live-labs-badge">🐚 Live Labs Available</span>
+      </h4>
       <p>Automate repetitive administrative tasks and build powerful command-line tools.</p>
       <a href="shellscript/" class="step-link">Start Scripting →</a>
     </div>
@@ -432,6 +435,12 @@ hide:
     </div>
     <span class="topic-name">Git</span>
   </a>
+  <a href="shellscript/" class="topic-card">
+    <div class="topic-icon">
+      <img src="assets/icons/shellscript.svg" alt="Shell Scripting Logo" width="44" height="44" style="object-fit: contain;" />
+    </div>
+    <span class="topic-name">Shell Scripting</span>
+  </a>
   <a href="docker/" class="topic-card">
     <div class="topic-icon">
       <img src="assets/icons/docker.svg" alt="Docker Logo" width="44" height="44" class="docker-topic-logo" style="object-fit: contain;" />
@@ -472,7 +481,7 @@ hide:
 
 <div class="newsletter">
   <h3>🚀 Join the DevOps Revolution</h3>
-  <p>DevOpsPilot is constantly adding new content. Stay tuned for updates!</p>
+  <p>DevopsPilot is constantly adding new content. Stay tuned for updates!</p>
   <div style="margin-top: 1.5rem;">
     <div class="newsletter-frame-wrapper">
       <iframe src="https://devopspilot.substack.com/embed" width="480" height="320" style="border:none; background:white; border-radius: 8px;" frameborder="0" scrolling="no"></iframe>
