@@ -40,6 +40,9 @@ Make it executable and run it:
 
 ```bash
 [labuser@container ~]$ chmod +x basic_function.sh && ./basic_function.sh
+Hello DevopsPilot
+Hello Alice
+Hello Shellscript
 ```
 
 How this works:
@@ -87,6 +90,8 @@ Run the script:
 
 ```bash
 [labuser@container ~]$ chmod +x return_demo.sh && ./return_demo.sh
+The output is 25
+[nginx] healthy
 ```
 
 How this works:
@@ -121,6 +126,7 @@ Run the script:
 
 ```bash
 [labuser@container ~]$ chmod +x collect_ports.sh && ./collect_ports.sh
+PORTS=3
 ```
 
 How this works:
@@ -165,6 +171,9 @@ Run the modular tool-check script:
 
 ```bash
 [labuser@container ~]$ chmod +x check_tools.sh && ./check_tools.sh
+OK:bash
+OK:awk
+MISSING:missing_tool
 ```
 
 How this works:

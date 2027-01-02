@@ -75,22 +75,26 @@ Make the script executable and create user `alice` (prints `User alice created`)
 
 ```bash
 [labuser@container ~]$ chmod +x manage_users.sh && ./manage_users.sh create alice
+User alice created
 ```
 
 Run the same command a second time to test idempotency (prints `User alice already exists`):
 
 ```bash
 [labuser@container ~]$ ./manage_users.sh create alice
+User alice already exists
 ```
 
 Verify the real Linux user, home directory, and audit log:
 
 ```bash
 [labuser@container ~]$ id alice
+uid=1002(alice) gid=1002(alice) groups=1002(alice)
 ```
 
 ```bash
 [labuser@container ~]$ ls -ld /home/alice
+drwxr-x--- 2 alice alice 4096 Jan  2 13:22 /home/alice
 ```
 
 ```bash
@@ -101,10 +105,12 @@ Verify that invalid usernames and protected accounts are rejected with exit code
 
 ```bash
 [labuser@container ~]$ ./manage_users.sh create "../evil"
+ERROR: invalid username
 ```
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 How this works:
@@ -146,24 +152,28 @@ Delete user `alice` (prints `User alice deleted`):
 
 ```bash
 [labuser@container ~]$ ./manage_users.sh delete alice
+User alice deleted
 ```
 
 Run the same command a second time to test idempotency (prints `User alice does not exist`):
 
 ```bash
 [labuser@container ~]$ ./manage_users.sh delete alice
+User alice does not exist
 ```
 
 Confirm `alice` is removed (`id alice` fails):
 
 ```bash
 [labuser@container ~]$ id alice
+id: ‘alice’: no such user
 ```
 
 Verify that attempting to delete a protected account (`root`) is blocked:
 
 ```bash
 [labuser@container ~]$ ./manage_users.sh delete root
+ERROR: protected system account
 ```
 
 Inspect the final audit log:

@@ -58,6 +58,10 @@ Make the script executable and run it:
 
 ```bash
 [labuser@container ~]$ chmod +x app_ops/analyze.sh && ./app_ops/analyze.sh
+UNIQUE_IPS=5
+ERR_500=3
+AVG_LATENCY_MS=71.3
+TOP_IP=10.0.0.1
 ```
 
 How this works:
@@ -111,12 +115,14 @@ Make the script executable and render the `prod` config on port `8085` with `LOG
 
 ```bash
 [labuser@container ~]$ chmod +x app_ops/render_config.sh && ./app_ops/render_config.sh prod 8085 warn
+Rendered app.conf for prod:8085 (LOG_LEVEL=warn)
 ```
 
 Verify that invalid input (non-numeric port) is rejected with exit code `2`:
 
 ```bash
 [labuser@container ~]$ ./app_ops/render_config.sh prod abc
+Usage: ./app_ops/render_config.sh <env> <numeric_port> [log_level]
 ```
 
 Compare the `.bak` backup (before the in-place patch) with the final `app_ops/app.conf`:

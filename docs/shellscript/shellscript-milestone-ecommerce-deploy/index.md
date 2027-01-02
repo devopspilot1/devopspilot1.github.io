@@ -34,12 +34,41 @@ Inspect the workspace folders first:
 
 ```bash
 [labuser@container ~]$ tree ecom-deploy
+ecom-deploy
+├── artifacts
+│   ├── ecom-api-1.1.0.tar.gz
+│   └── ecom-api-1.1.0.tar.gz.sha256
+├── backups
+├── config
+│   └── app.env.tmpl
+├── data
+│   └── ecom.db
+├── logs
+│   ├── app.log
+│   ├── app.pid
+│   └── app.start
+├── migrations
+│   ├── 001_init.sql
+│   └── 002_add_stock.sql
+└── releases
+    ├── current.txt
+    └── v1.0.0
+        └── server.py
+
+9 directories, 11 files
 ```
 
 Check the currently running `v1.0.0` service (`"version": "1.0.0"`, `"products_count": 3`) and inspect the pending migration:
 
 ```bash
 [labuser@container ~]$ curl -fsS http://127.0.0.1:8000/health | jq .
+{
+  "status": "ok",
+  "service": "ecom-api",
+  "version": "1.0.0",
+  "env": "prod",
+  "products_count": 3
+}
 ```
 
 ```bash
@@ -115,16 +144,46 @@ Make `deploy.sh` executable and run the pre-flight phase for `prod`:
 
 ```bash
 [labuser@container ~]$ chmod +x ecom-deploy/deploy.sh && ./ecom-deploy/deploy.sh --env prod --version 1.1.0
+CHECKSUM_OK
+ARTIFACT_EXTRACTED
+CONFIG_RENDERED
 ```
 
 Verify the updated workspace layout, extracted `v1.1.0` release, rendered config, and pre-flight log:
 
 ```bash
 [labuser@container ~]$ tree ecom-deploy
+ecom-deploy
+├── artifacts
+│   ├── ecom-api-1.1.0.tar.gz
+│   └── ecom-api-1.1.0.tar.gz.sha256
+├── backups
+├── config
+│   ├── app.env
+│   └── app.env.tmpl
+├── data
+│   └── ecom.db
+├── deploy.lock
+├── deploy.sh
+├── logs
+│   ├── app.log
+│   ├── app.pid
+│   ├── app.start
+│   └── deploy.log
+├── migrations
+│   ├── 001_init.sql
+│   └── 002_add_stock.sql
+└── releases
+    ├── current.txt
+... (output truncated) ...
+
+10 directories, 16 files
 ```
 
 ```bash
 [labuser@container ~]$ ls -lh ecom-deploy/releases/v1.1.0
+total 4.0K
+-rw-r--r-- 1 labuser labuser 1.8K Jan  2 13:23 server.py
 ```
 
 ```bash
@@ -232,12 +291,21 @@ Verify script syntax and run the live upgrade to `v1.1.0`:
 
 ```bash
 [labuser@container ~]$ ./ecom-deploy/deploy.sh --env prod --version 1.1.0
+CHECKSUM_OK
+ARTIFACT_EXTRACTED
+CONFIG_RENDERED
+BACKUP_AND_STAGE_OK
+DB_MIGRATED
+HEALTH_CHECK_FAILED_ROLLBACK
 ```
 
 Confirm both backups exist (`pre-deploy.bak` and `ecom.db.bak`), verify `current.txt` points to `release-v1.1.0`, and inspect `deploy.log`:
 
 ```bash
 [labuser@container ~]$ ls -lh ecom-deploy/backups
+total 24K
+-rw-r--r-- 1 labuser labuser 20K Jan  2 13:23 ecom.db.bak
+-rw-r--r-- 1 labuser labuser  15 Jan  2 13:23 pre-deploy.bak
 ```
 
 ```bash
@@ -252,10 +320,36 @@ Verify the upgraded `v1.1.0` service (`"version": "1.1.0"`, `"products_count": 4
 
 ```bash
 [labuser@container ~]$ curl -fsS http://127.0.0.1:8000/health | jq .
+{
+  "status": "ok",
+  "service": "ecom-api",
+  "version": "1.0.0",
+  "env": "prod",
+  "products_count": 3
+}
 ```
 
 ```bash
 [labuser@container ~]$ curl -fsS http://127.0.0.1:8000/products | jq .
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "DevopsPilot Hoodie",
+      "price_cents": 4900
+    },
+    {
+      "id": 2,
+      "name": "Kubernetes Mug",
+      "price_cents": 1800
+    },
+    {
+      "id": 3,
+      "name": "Terraform Sticker Pack",
+      "price_cents": 900
+    }
+  ]
+}
 ```
 
 How this works:
@@ -320,6 +414,7 @@ Make `report.sh` executable and generate `ecom-deploy/logs/report.json`:
 
 ```bash
 [labuser@container ~]$ chmod +x ecom-deploy/report.sh && ./ecom-deploy/report.sh
+REPORT_WRITTEN
 ```
 
 Inspect the generated JSON deployment report:

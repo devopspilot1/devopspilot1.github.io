@@ -27,6 +27,7 @@ Check a file that exists (`/etc/os-release`) and inspect the exit code with `$?`
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 Check a file that does not exist (`/etc/abc.txt`) and inspect the exit code (expect `1`):
@@ -37,6 +38,7 @@ Check a file that does not exist (`/etc/abc.txt`) and inspect the exit code (exp
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 Create `check_file_test.sh` using `test -f` inside an `if` statement. This script checks whether `/etc/os-release` exists as a regular file and prints a confirmation message if found:
@@ -55,6 +57,7 @@ Make it executable and run it:
 
 ```bash
 [labuser@container ~]$ chmod +x check_file_test.sh && ./check_file_test.sh
+/etc/os-release exists.
 ```
 
 How this works:
@@ -76,6 +79,7 @@ EOF
 
 ```bash
 [labuser@container ~]$ chmod +x check_file_single.sh && ./check_file_single.sh
+/etc/os-release exists.
 ```
 
 Or using Bash **double square brackets** (`[[ ... ]]`), which is recommended in modern Bash scripts because it avoids word-splitting bugs. This script performs the same file-existence check on `/etc/os-release`:
@@ -92,6 +96,7 @@ EOF
 
 ```bash
 [labuser@container ~]$ chmod +x check_file_double.sh && ./check_file_double.sh
+/etc/os-release exists.
 ```
 
 ## Task 2: File & Directory Test Operators
@@ -125,16 +130,19 @@ Run the script to verify `app.conf`:
 
 ```bash
 [labuser@container ~]$ chmod +x check_config.sh && ./check_config.sh
+CONFIG_OK
 ```
 
 Verify that it outputs `CONFIG_MISSING` and exits `1` for a missing file:
 
 ```bash
 [labuser@container ~]$ ./check_config.sh missing.conf
+CONFIG_MISSING
 ```
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 How this works:
@@ -154,10 +162,12 @@ Test `-z` and `-n` directly in your terminal:
 
 ```bash
 [labuser@container ~]$ [[ -z "" ]] && echo "EMPTY"
+EMPTY
 ```
 
 ```bash
 [labuser@container ~]$ [[ -n "prod" ]] && echo "NON_EMPTY"
+NON_EMPTY
 ```
 
 Now create `disk_gate.sh` that takes a percentage integer `$1` and prints a threshold status:
@@ -186,14 +196,17 @@ Run the script with sample disk usage values (`OK`, `WARN`, and `CRITICAL`):
 
 ```bash
 [labuser@container ~]$ chmod +x disk_gate.sh && ./disk_gate.sh 40
+OK
 ```
 
 ```bash
 [labuser@container ~]$ ./disk_gate.sh 80
+WARN
 ```
 
 ```bash
 [labuser@container ~]$ ./disk_gate.sh 95
+CRITICAL
 ```
 
 How this works:
@@ -234,16 +247,19 @@ Run the script with `status`:
 
 ```bash
 [labuser@container ~]$ chmod +x service_ctl.sh && ./service_ctl.sh status
+SERVICE_RUNNING
 ```
 
 Verify that an invalid subcommand prints `INVALID` and fails with exit code `1`:
 
 ```bash
 [labuser@container ~]$ ./service_ctl.sh restart
+INVALID
 ```
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 How this works:

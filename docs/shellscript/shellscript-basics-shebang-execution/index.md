@@ -33,6 +33,8 @@ Run the script explicitly with `bash` (no execute permission needed yet):
 
 ```bash
 [labuser@container ~]$ bash host_info.sh
+35f2204fa5ae
+2027-01-02
 ```
 
 Verify that the output prints the system hostname and today's date (`YYYY-MM-DD`).
@@ -51,12 +53,14 @@ Try running `./host_info.sh` directly first — notice it fails with `Permission
 
 ```bash
 [labuser@container ~]$ ./host_info.sh
+bash: line 1: ./host_info.sh: Permission denied
 ```
 
 Check the current permissions on `host_info.sh` (the `x` bit is missing):
 
 ```bash
 [labuser@container ~]$ ls -l host_info.sh
+-rw-r--r-- 1 labuser labuser 36 Jan  2 13:22 host_info.sh
 ```
 
 Add execute permission to `host_info.sh`:
@@ -69,12 +73,15 @@ Verify that the execute (`x`) permission bit is set:
 
 ```bash
 [labuser@container ~]$ ls -l host_info.sh
+-rwxr-xr-x 1 labuser labuser 36 Jan  2 13:22 host_info.sh
 ```
 
 Run the script directly without prefixing `bash`:
 
 ```bash
 [labuser@container ~]$ ./host_info.sh
+35f2204fa5ae
+2027-01-02
 ```
 
 ## Task 3: Run a Script Using Its Absolute Path
@@ -85,12 +92,15 @@ Check your current working directory:
 
 ```bash
 [labuser@container ~]$ pwd
+/workspace
 ```
 
 Run `host_info.sh` using its full absolute path:
 
 ```bash
 [labuser@container ~]$ /workspace/host_info.sh
+35f2204fa5ae
+2027-01-02
 ```
 
 Now switch to `/tmp`:
@@ -103,6 +113,8 @@ Run the script again using its absolute path:
 
 ```bash
 [labuser@container ~]$ /workspace/host_info.sh
+35f2204fa5ae
+2027-01-02
 ```
 
 Return back to `/workspace`:
@@ -125,12 +137,15 @@ Check its permissions (the execute bit is preserved):
 
 ```bash
 [labuser@container ~]$ ls -l host_info
+-rwxr-xr-x 1 labuser labuser 36 Jan  2 13:22 host_info
 ```
 
 Run the extensionless script directly:
 
 ```bash
 [labuser@container ~]$ ./host_info
+35f2204fa5ae
+2027-01-02
 ```
 
 ## Task 5: Choosing an Interpreter and Default Shell
@@ -143,6 +158,7 @@ You can check your user's default login shell using the `$SHELL` environment var
 
 ```bash
 [labuser@container ~]$ echo $SHELL
+/bin/bash
 ```
 
 Create a simple script named `no_shebang.sh` without any `#!` line. This script prints a short message using your default shell interpreter instead of an explicit shebang:
@@ -163,6 +179,7 @@ Run it directly:
 
 ```bash
 [labuser@container ~]$ ./no_shebang.sh
+Running with default shell
 ```
 
 Notice it still runs cleanly, though adding an explicit shebang is always best practice for predictable behavior across environments.

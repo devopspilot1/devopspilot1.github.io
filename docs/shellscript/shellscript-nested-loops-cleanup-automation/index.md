@@ -41,6 +41,10 @@ Make it executable and run it:
 
 ```bash
 [labuser@container ~]$ chmod +x nested_basics.sh && ./nested_basics.sh
+dev-api
+dev-web
+prod-api
+prod-web
 ```
 
 How this works:
@@ -57,6 +61,9 @@ Sample log files (`logs/huge.log` and `logs/small.log`) have been prepared in `/
 
 ```bash
 [labuser@container ~]$ ls -lh logs
+total 24K
+-rw-r--r-- 1 labuser labuser 20K Jan  2 13:22 huge.log
+-rw-r--r-- 1 labuser labuser   6 Jan  2 13:22 small.log
 ```
 
 Create `prune_large.sh` to scan `logs/` for files larger than `10240` bytes (`stat -c '%s'`):
@@ -91,24 +98,31 @@ Run in dry-run mode first:
 
 ```bash
 [labuser@container ~]$ chmod +x prune_large.sh && ./prune_large.sh --dry-run
+WOULD_DELETE:logs/huge.log
 ```
 
 Verify that `huge.log` is still intact before live pruning:
 
 ```bash
 [labuser@container ~]$ ls -lh logs
+total 24K
+-rw-r--r-- 1 labuser labuser 20K Jan  2 13:22 huge.log
+-rw-r--r-- 1 labuser labuser   6 Jan  2 13:22 small.log
 ```
 
 Now run the script without `--dry-run` to delete `huge.log`:
 
 ```bash
 [labuser@container ~]$ ./prune_large.sh
+DELETED:logs/huge.log
 ```
 
 Verify that `huge.log` has been removed while `small.log` remains:
 
 ```bash
 [labuser@container ~]$ ls -lh logs
+total 4.0K
+-rw-r--r-- 1 labuser labuser 6 Jan  2 13:22 small.log
 ```
 
 **Tip (`find -size`):** For quick one-liners without a loop, `find` can filter by size and extension directly — e.g. `find logs -type f -name "*.log" -size +10k -delete` (supports `k`, `M`, `G` suffixes).
@@ -134,6 +148,31 @@ Sample folders (`/tmp/log_files`, `/tmp/error_files`, and `/tmp/access_files`) w
 
 ```bash
 [labuser@container ~]$ ls -lh /tmp/log_files /tmp/error_files /tmp/access_files
+/tmp/access_files:
+total 0
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access.log
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access1.txt
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access2.txt
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access_new.log
+-rw-r--r-- 1 root root 0 Jan  2 13:22 keep.conf
+-rw-r--r-- 1 root root 0 Jan  2 13:17 test.txt
+
+/tmp/error_files:
+total 0
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access.log
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access1.txt
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access2.txt
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access_new.log
+-rw-r--r-- 1 root root 0 Jan  2 13:22 keep.conf
+-rw-r--r-- 1 root root 0 Jan  2 13:17 test.txt
+
+/tmp/log_files:
+total 0
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access.log
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access1.txt
+... (output truncated) ...
+-rw-r--r-- 1 root root 0 Jan  2 13:22 keep.conf
+-rw-r--r-- 1 root root 0 Jan  2 13:17 test.txt
 ```
 
 Create `clean_multi.sh` that loops over `TARGET_FOLDERS` and `FILE_EXTENSIONS` and deletes matching `.log` and `.txt` files older than `1` minute:
@@ -161,12 +200,40 @@ Run the cleanup script:
 
 ```bash
 [labuser@container ~]$ chmod +x clean_multi.sh && ./clean_multi.sh
+Deleting file extension .log in folder log_files
+find: cannot delete ‘/tmp/log_files/access_new.log’: Permission denied
+find: cannot delete ‘/tmp/log_files/access.log’: Permission denied
 ```
 
 Verify that the old `.log` and `.txt` files were removed while `keep.conf` remains:
 
 ```bash
 [labuser@container ~]$ ls -lh /tmp/log_files /tmp/error_files /tmp/access_files
+/tmp/access_files:
+total 0
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access.log
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access1.txt
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access2.txt
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access_new.log
+-rw-r--r-- 1 root root 0 Jan  2 13:22 keep.conf
+-rw-r--r-- 1 root root 0 Jan  2 13:17 test.txt
+
+/tmp/error_files:
+total 0
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access.log
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access1.txt
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access2.txt
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access_new.log
+-rw-r--r-- 1 root root 0 Jan  2 13:22 keep.conf
+-rw-r--r-- 1 root root 0 Jan  2 13:17 test.txt
+
+/tmp/log_files:
+total 0
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access.log
+-rw-r--r-- 1 root root 0 Jan  2 13:17 access1.txt
+... (output truncated) ...
+-rw-r--r-- 1 root root 0 Jan  2 13:22 keep.conf
+-rw-r--r-- 1 root root 0 Jan  2 13:17 test.txt
 ```
 
 How this works:

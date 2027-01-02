@@ -33,6 +33,7 @@ Run it and confirm it prints `Checking service: api`:
 
 ```bash
 [labuser@container ~]$ chmod +x var_demo.sh && ./var_demo.sh
+Checking service: api
 ```
 
 ## Task 2: Pass Command-Line Arguments ($1)
@@ -53,18 +54,21 @@ Run it with an argument (`auth`):
 
 ```bash
 [labuser@container ~]$ chmod +x arg_demo.sh && ./arg_demo.sh auth
+Checking service: auth
 ```
 
 Run the same script again with a different argument (`billing`) to see the output change dynamically:
 
 ```bash
 [labuser@container ~]$ ./arg_demo.sh billing
+Checking service: billing
 ```
 
 Now run it **without** any argument to see the problem — `$1` is empty, so it prints `Checking service: `:
 
 ```bash
 [labuser@container ~]$ ./arg_demo.sh
+Checking service:
 ```
 
 ## Task 3: Supply Default Values (${1:-default})
@@ -85,12 +89,14 @@ Run it without arguments to verify the fallback (`Checking service: api`):
 
 ```bash
 [labuser@container ~]$ chmod +x vars_demo.sh && ./vars_demo.sh
+Checking service: api
 ```
 
 Now pass `worker` to override the default:
 
 ```bash
 [labuser@container ~]$ ./vars_demo.sh worker
+Checking service: worker
 ```
 
 ## Task 4: Check Exit Codes and Default Failure Behavior
@@ -101,20 +107,24 @@ Run a successful command (`date`) and check its exit code (expect `0`):
 
 ```bash
 [labuser@container ~]$ date
+Sat Jan  2 13:22:40 UTC 2027
 ```
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 Run a nonexistent command (`cddd`) and check its exit code (expect `127`):
 
 ```bash
 [labuser@container ~]$ cddd
+bash: line 1: cddd: command not found
 ```
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 Run `false` (always fails) and check its exit code (expect `1`):
@@ -125,6 +135,7 @@ Run `false` (always fails) and check its exit code (expect `1`):
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 By default, a Bash script **ignores errors and keeps running** after a failed command. Create `default_behavior.sh` to see this. This script runs `pwd`, intentionally fails with `false`, and still prints `After Error`:
@@ -140,6 +151,8 @@ EOF
 
 ```bash
 [labuser@container ~]$ chmod +x default_behavior.sh && ./default_behavior.sh
+/workspace
+After Error
 ```
 
 Notice it still prints `After Error` even though `false` failed.
@@ -160,6 +173,7 @@ EOF
 
 ```bash
 [labuser@container ~]$ chmod +x stop_on_error.sh && ./stop_on_error.sh
+/workspace
 ```
 
 Notice `After Error` is **not** printed because `set -e` stopped the script when `false` exited non-zero.
@@ -184,12 +198,14 @@ Run it without setting `APP_ENV` — notice it fails immediately with `APP_ENV: 
 
 ```bash
 [labuser@container ~]$ chmod +x unset_demo.sh && ./unset_demo.sh
+./unset_demo.sh: line 3: APP_ENV: unbound variable
 ```
 
 Now pass `APP_ENV=prod` when running it and verify it succeeds:
 
 ```bash
 [labuser@container ~]$ APP_ENV=prod ./unset_demo.sh
+Env: prod
 ```
 
 ## Task 6: Catch Pipeline Failures with set -o pipefail
@@ -206,6 +222,7 @@ First, run a failing pipeline without `pipefail` and check `echo $?` (it prints 
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 Now create `pipefail_demo.sh` with `set -o pipefail`. This script runs `false | true` and returns a non-zero exit code instead of hiding the failure in the first command:
@@ -226,6 +243,7 @@ Run it and check `echo $?` — now it returns `1` instead of hiding the failure:
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 ## Task 7: Combine Strict Mode and Bypass Expected Failures
@@ -246,6 +264,7 @@ Test how `|| true` turns a failure into exit code `0`:
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 Create `safe_check.sh` using `set -euo pipefail` that safely checks an optional file with `|| true` and continues running:
@@ -270,16 +289,19 @@ First, confirm `optional.conf` does not exist (normally `ls` exits non-zero):
 
 ```bash
 [labuser@container ~]$ ls optional.conf
+ls: cannot access 'optional.conf': No such file or directory
 ```
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 Now run `safe_check.sh` — `|| true` prevents `set -euo pipefail` from aborting, so it prints `Script continued safely`:
 
 ```bash
 [labuser@container ~]$ ./safe_check.sh
+Script continued safely
 ```
 
 ## Task 8: Return Custom Exit Codes
@@ -308,16 +330,19 @@ Run the script with a valid argument:
 
 ```bash
 [labuser@container ~]$ chmod +x require_arg.sh && ./require_arg.sh prod
+OK: prod
 ```
 
 Verify that missing an argument prints an error and exits with status `2`:
 
 ```bash
 [labuser@container ~]$ ./require_arg.sh
+ERROR: target argument required
 ```
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 How this works:

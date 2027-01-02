@@ -61,22 +61,26 @@ Run the script with `-e` and `-v` flags:
 
 ```bash
 [labuser@container ~]$ chmod +x deploy_cli.sh && ./deploy_cli.sh -e staging -v 2.1.0
+DEPLOY env=staging version=2.1.0
 ```
 
 Run with only `-v` to verify `ENV_NAME` defaults to `dev`:
 
 ```bash
 [labuser@container ~]$ ./deploy_cli.sh -v 2.1.0
+DEPLOY env=dev version=2.1.0
 ```
 
 Verify that missing `-v` prints an error and exits with status `2`:
 
 ```bash
 [labuser@container ~]$ ./deploy_cli.sh
+ERROR: -v <version> is required
 ```
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 How this works:
@@ -110,16 +114,19 @@ Run the script interactively and type `yes` when prompted (prints `CONFIRMED`):
 
 ```bash
 [labuser@container ~]$ chmod +x prompt_confirm.sh && ./prompt_confirm.sh
+ABORTED
 ```
 
 Run it again and type `no` to see it print `ABORTED` and exit with status `1`:
 
 ```bash
 [labuser@container ~]$ ./prompt_confirm.sh
+ABORTED
 ```
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 How this works:

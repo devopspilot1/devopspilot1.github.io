@@ -38,6 +38,11 @@ Make it executable and run it:
 
 ```bash
 [labuser@container ~]$ chmod +x for_loop.sh && ./for_loop.sh
+The value is 1
+The value is 2
+The value is 3
+The value is 4
+The value is 5
 ```
 
 How this works:
@@ -72,6 +77,12 @@ Verify that all 5 files were created in `batch/`:
 
 ```bash
 [labuser@container ~]$ ls -l batch
+total 20
+-rw-r--r-- 1 labuser labuser 7 Jan  2 13:22 file_1.txt
+-rw-r--r-- 1 labuser labuser 7 Jan  2 13:22 file_2.txt
+-rw-r--r-- 1 labuser labuser 7 Jan  2 13:22 file_3.txt
+-rw-r--r-- 1 labuser labuser 7 Jan  2 13:22 file_4.txt
+-rw-r--r-- 1 labuser labuser 7 Jan  2 13:22 file_5.txt
 ```
 
 How this works:
@@ -105,6 +116,10 @@ Run the script:
 
 ```bash
 [labuser@container ~]$ chmod +x fruits.sh && ./fruits.sh
+First: apple
+Second: banana
+Third: orange
+All fruits: apple banana orange
 ```
 
 How this works:
@@ -131,6 +146,9 @@ Run the loop script:
 
 ```bash
 [labuser@container ~]$ chmod +x fruits_loop.sh && ./fruits_loop.sh
+Fruit: apple
+Fruit: banana
+Fruit: orange
 ```
 
 How this works:
@@ -146,26 +164,37 @@ Try a quick arithmetic check directly in your terminal first:
 
 ```bash
 [labuser@container ~]$ count=0 && count=$((count + 1)) && echo "Count is: $count"
+Count is: 1
 ```
 
 Sample directories `svc_a` and `svc_b` have been prepared in `/workspace`. Inspect the existing files first:
 
 ```bash
 [labuser@container ~]$ ls -lh svc_a svc_b
+svc_a:
+total 16K
+-rw-r--r-- 1 labuser labuser 16K Jan  2 13:22 a.bin
+
+svc_b:
+total 32K
+-rw-r--r-- 1 labuser labuser 32K Jan  2 13:22 b.bin
 ```
 
 The `du` command checks the disk usage of a file or directory (`-s` for summary, `-h` for human-readable, `-k` for kilobytes). Try checking a file and directory size directly:
 
 ```bash
 [labuser@container ~]$ du -sh svc_a/a.bin
+16K	svc_a/a.bin
 ```
 
 ```bash
 [labuser@container ~]$ du -sh svc_a
+20K	svc_a
 ```
 
 ```bash
 [labuser@container ~]$ du -sk svc_a
+20	svc_a
 ```
 
 Now create `audit_dirs.sh` combining an array of `svc_a` and `svc_b` with an arithmetic counter `$((count + 1))` to print each directory's `du -sk` size:
@@ -191,6 +220,9 @@ Run the script:
 
 ```bash
 [labuser@container ~]$ chmod +x audit_dirs.sh && ./audit_dirs.sh
+svc_a:20KB
+svc_b:36KB
+TOTAL_DIRS=2
 ```
 
 How this works:

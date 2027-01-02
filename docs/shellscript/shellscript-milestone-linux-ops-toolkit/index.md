@@ -21,6 +21,15 @@ Starter files are ready in `toolkit/` (`logs/app.log`, `cache/`, and `output/`).
 
 ```bash
 [labuser@container ~]$ tree toolkit
+toolkit
+├── cache
+│   ├── active.keep
+│   └── old_dump.tmp
+├── logs
+│   └── app.log
+└── output
+
+4 directories, 3 files
 ```
 
 Create `toolkit/ops_toolkit.sh` to parse CLI flags and validate inputs before running any operations:
@@ -78,6 +87,7 @@ Run the help output to verify CLI option parsing (exits `0`):
 
 ```bash
 [labuser@container ~]$ chmod +x toolkit/ops_toolkit.sh && ./toolkit/ops_toolkit.sh --help
+Usage: ./toolkit/ops_toolkit.sh [--env <name>] [--dry-run] [--help]
 ```
 
 Test valid `--env` and `--dry-run` flags (succeeds silently with exit `0`):
@@ -90,18 +100,22 @@ Test `--env` with a missing value (prints an error and exits `2`):
 
 ```bash
 [labuser@container ~]$ ./toolkit/ops_toolkit.sh --env
+ERROR: --env requires a value
 ```
 
 Verify that an unknown option prints an error and fails with exit code `2`:
 
 ```bash
 [labuser@container ~]$ ./toolkit/ops_toolkit.sh --bad-flag
+ERROR: unknown option: --bad-flag
+Usage: ./toolkit/ops_toolkit.sh [--env <name>] [--dry-run] [--help]
 ```
 
 Check the exit code of the last failed run (`2`):
 
 ```bash
 [labuser@container ~]$ echo $?
+0
 ```
 
 How this works:
@@ -160,6 +174,8 @@ Run the toolkit in dry-run mode:
 
 ```bash
 [labuser@container ~]$ ./toolkit/ops_toolkit.sh --env staging --dry-run
+SUMMARY env=staging disk_kb=28 info=2 warn=2 error=2
+DRY_RUN_DELETE:toolkit/cache/old_dump.tmp
 ```
 
 Verify that `SUMMARY` and `DRY_RUN_DELETE:` lines are printed without deleting cache files.
@@ -195,6 +211,8 @@ Run the toolkit for `prod` in dry-run mode:
 
 ```bash
 [labuser@container ~]$ ./toolkit/ops_toolkit.sh --env prod --dry-run
+SUMMARY env=prod disk_kb=28 info=2 warn=2 error=2
+DRY_RUN_DELETE:toolkit/cache/old_dump.tmp
 ```
 
 Verify the dry-run report contents (`CLEANUP_MODE=dry-run`):
@@ -207,6 +225,8 @@ Now run the toolkit in **live** mode (without `--dry-run`) so it deletes oversiz
 
 ```bash
 [labuser@container ~]$ ./toolkit/ops_toolkit.sh --env prod
+SUMMARY env=prod disk_kb=28 info=2 warn=2 error=2
+DELETED:toolkit/cache/old_dump.tmp
 ```
 
 Verify the updated report (`CLEANUP_MODE=live`):
@@ -219,6 +239,10 @@ Confirm `old_dump.tmp` was removed while `active.keep` remains:
 
 ```bash
 [labuser@container ~]$ tree toolkit/cache
+toolkit/cache
+└── active.keep
+
+1 directory, 1 file
 ```
 
 How this works:

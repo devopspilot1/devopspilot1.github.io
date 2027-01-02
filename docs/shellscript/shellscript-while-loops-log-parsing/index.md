@@ -51,6 +51,10 @@ Make it executable and run it:
 
 ```bash
 [labuser@container ~]$ chmod +x basic_while.sh && ./basic_while.sh
+The count value is 1
+The count value is 2
+The count value is 3
+The count value is 4
 ```
 
 How this works:
@@ -75,6 +79,10 @@ Run the single-line loop script:
 
 ```bash
 [labuser@container ~]$ chmod +x single_line_while.sh && ./single_line_while.sh
+The count value is 1
+The count value is 2
+The count value is 3
+The count value is 4
 ```
 
 How this works:
@@ -104,6 +112,19 @@ Make it executable and run it:
 
 ```bash
 [labuser@container ~]$ chmod +x read_file.sh && ./read_file.sh
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
 ```
 
 How this works:
@@ -202,6 +223,8 @@ Check running processes to confirm `wait_for_ready.sh` is still running in the b
 
 ```bash
 [labuser@container ~]$ ps -ef | grep wait_for_ready.sh | grep -v grep
+labuser      114       1  0 13:22 ?        00:00:00 bash -c cd /workspace && chmod +x wait_for_ready.sh && ./wait_for_ready.sh > wait.log 2>&1 &
+labuser      116     114  0 13:22 ?        00:00:00 /bin/bash ./wait_for_ready.sh
 ```
 
 Now create `ready.txt` so the loop detects the file and hits `break`:
@@ -214,6 +237,8 @@ Check the running processes again (wait a second if needed) to confirm the scrip
 
 ```bash
 [labuser@container ~]$ ps -ef | grep wait_for_ready.sh | grep -v grep
+labuser      114       1  0 13:22 ?        00:00:00 bash -c cd /workspace && chmod +x wait_for_ready.sh && ./wait_for_ready.sh > wait.log 2>&1 &
+labuser      116     114  0 13:22 ?        00:00:00 /bin/bash ./wait_for_ready.sh
 ```
 
 Inspect `wait.log` to see the script's exit message:

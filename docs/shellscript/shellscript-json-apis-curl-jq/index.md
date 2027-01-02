@@ -48,6 +48,11 @@ Verify that `tools.json` contains valid formatted JSON:
 
 ```bash
 [labuser@container ~]$ jq . tools.json
+{
+  "bash": "GNU bash, version 5.2.21(1)-release (aarch64-unknown-linux-gnu)",
+  "jq": "jq-1.7",
+  "curl": "8.5.0"
+}
 ```
 
 How this works:
@@ -63,6 +68,27 @@ A local service-health API is already running at `http://127.0.0.1:8000/api/v1/s
 
 ```bash
 [labuser@container ~]$ curl -fsS http://127.0.0.1:8000/api/v1/services | jq .
+{
+  "environment": "production",
+  "region": "ap-southeast-1",
+  "services": [
+    {
+      "name": "auth-api",
+      "status": "healthy",
+      "version": "2.4.1"
+    },
+    {
+      "name": "checkout-api",
+      "status": "healthy",
+      "version": "1.9.0"
+    },
+    {
+      "name": "billing-worker",
+      "status": "degraded",
+      "version": "1.3.2"
+    }
+  ]
+}
 ```
 
 Create `check_services.sh` to perform a real health and path sanity check against the API:
@@ -98,12 +124,17 @@ Make the script executable and run the health check (lists all 3 services and al
 
 ```bash
 [labuser@container ~]$ chmod +x check_services.sh && ./check_services.sh
+auth-api: healthy (v2.4.1)
+checkout-api: healthy (v1.9.0)
+billing-worker: degraded (v1.3.2)
+ALERT: 1 service(s) not healthy
 ```
 
 Test the path sanity check with a missing endpoint (prints a `404` error and exits non-zero):
 
 ```bash
 [labuser@container ~]$ ./check_services.sh http://127.0.0.1:8000 /api/v1/missing
+curl: (22) The requested URL returned error: 404
 ```
 
 How this works:

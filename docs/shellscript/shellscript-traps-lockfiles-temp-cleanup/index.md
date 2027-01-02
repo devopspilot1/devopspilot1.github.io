@@ -28,6 +28,7 @@ First, try `mktemp -d` directly in your terminal to see the unique directory pat
 
 ```bash
 [labuser@container ~]$ mktemp -d
+/tmp/tmp.H5addNM2sl
 ```
 
 Now create `safe_temp.sh`. This script creates a unique temp directory, saves its path to `last_tmp_path.txt`, writes a sample file inside it, and automatically deletes the temp directory when the script exits:
@@ -64,6 +65,7 @@ Verify that `trap` automatically deleted that temp directory when the script exi
 
 ```bash
 [labuser@container ~]$ ls -d "$(cat last_tmp_path.txt)"
+ls: cannot access '/tmp/tmp.fRUD98MsOJ': No such file or directory
 ```
 
 How this works:
@@ -106,6 +108,8 @@ Run the script normally once (takes 10 seconds, prints `Job completed successful
 
 ```bash
 [labuser@container ~]$ chmod +x locked_job.sh && ./locked_job.sh
+Running job...
+Job completed successfully
 ```
 
 Now test **two copies running at the same time** step by step:
@@ -114,18 +118,21 @@ Now test **two copies running at the same time** step by step:
 
 ```bash
 [labuser@container ~]$ ./locked_job.sh &
+Running job...
 ```
 
 2. Within 10 seconds, try starting a second copy — it immediately prints `Already locked: another instance is running` and exits `1`:
 
 ```bash
 [labuser@container ~]$ ./locked_job.sh
+Already locked: another instance is running
 ```
 
 3. Wait 10 seconds until the background job prints `Job completed successfully` (releasing the lock). Now run it again — since the lock is free, it acquires the lock and runs the job (press **Enter** first if you want a fresh prompt line):
 
 ```bash
 [labuser@container ~]$ ./locked_job.sh
+Already locked: another instance is running
 ```
 
 How this works:
